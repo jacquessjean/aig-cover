@@ -1,0 +1,16 @@
+# 4-input NAND tree: tests INV, NAND2, both NAND3 variants, and internal ANDs
+.inputs a b c d
+.node t1 AND2 a b
+.node t2 AND2 c d
+.node t3 AND2 t1 t2
+.node t4 INV t3
+.root t4
+
+# Expected Matches
+# - t1:AND(a, b)
+# - t2:AND(c, d)
+# - t3:AND(t1, t2)
+# - t4:INV(t3)
+# - NAND2(t1, t2)
+# - NAND3(a, b, t2)
+# - NAND3(t1, c, d)

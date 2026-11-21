@@ -3,13 +3,25 @@ from pprint import pprint
 masks = {
     "INV": [[1, 0]], # INV(a)
     "NAND2": [[1, 2, 0, 0]], # INV(AND(a,b))
-    "AND": [[2, 0, 0]], # AND(a,b)
+    "AND2": [[2, 0, 0]], # AND(a,b)
     "NOR2": [[2, 1, 0, 1, 0]], # AND(INV(a), INV(b))
     "NAND3": [[1, 2, 2, 0, 0, 0], [1, 2, 0, 2, 0, 0]], # INV(AND(AND(a,b), c)) or INV(AND(c, AND(a,b)))
     "AOI21": [[2, 1, 0, 1, 2, 0, 0], [2, 1, 2, 0, 0, 1, 0]], # AND(INV(a), INV(AND(b,c))) or AND(INV(AND(b,c)), INV(a))
     "OAI21": [[1, 2, 1, 2, 1, 0, 1, 0, 0], [1, 2, 0, 1, 2, 1, 0, 1, 0]], # INV(AND(INV(AND(INV(a), INV(b))), c)) or INV(AND(c, INV(AND(INV(a), INV(b)))))
-    "XNOR2": [[2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0]], # AND(INV(AND(a, INV(b))), INV(AND(INV(a), b)))
+    "XNOR2": [[2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0], [2, 1, 2, 1, 0, 0, 1, 2, 1, 0, 0], [2, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0], [2, 1, 2, 1, 0, 0, 1, 2, 0, 1, 0]], # AND(INV(AND(a, INV(b))), INV(AND(INV(a), b)))
     "XOR2": [[1, 2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0]] # INV(AND(INV(AND(a, INV(b))), INV(AND(INV(a), b))))
+}
+
+input_sizes = {
+    "INV": 1,
+    "NAND2": 2,
+    "AND2": 2,
+    "NOR2": 2,
+    "NAND3": 3,
+    "AOI21": 3,
+    "OAI21": 3,
+    "XNOR2": 4,
+    "XOR2": 4
 }
 
 class AIG:
@@ -33,42 +45,64 @@ class AIG:
                         self.graph[i] = None
                 elif line.startswith('.root'):
                     self.root = line.split()[1]
-                else:
+                elif line.startswith('.node'):
                     line_elements = line.split()
                     node = line_elements[1]
                     self.nodes.append(node)
                     self.graph[node] = line_elements[3:]
 
 
-    def match(self, root, mask):
+    def match(self, root, mask, mask_sequence):
         node_types = {
             0: "PI",
             1: "INV",
             2: "AND2"
         }
-        mask_sequences = masks[mask]
         stack = [root]
-        out = set()
-        """[2, 1, 0, 1, 2, 0, 0]"""
-        for sequence in mask_sequences:
-            print("OPTION ", sequence)
-            for node in sequence:
-                if not stack:
-                    break
-                current = stack.pop()
-                children = self.graph[current]
-                print(f"{current} {node_types[node]} ({node}) {children}")
+        out = []
 
-                if children and len(children) != node:
-                    print(children, node)
-                    stack = [root]
-                    out = set()
-                    print("break", out)
-                    break
-                if node == 0:
-                    out.add(current)
-                stack = stack + children if children else stack
-            print(out)
+        for node in mask_sequence:
+            if not stack:
+                break
+            current = stack.pop()
+            children = self.graph[current]
+            # print(f"{current} {node_types[node]} ({node}) {children}")
+
+            if node == 0:
+                out.append(current)
+                # print(f"appended {current}")
+
+            if children and len(children) != node:
+                # print("continue")
+                continue
+            stack = stack + children if children else stack
+
+        if input_sizes[mask] == 4:
+            if len(out) != 4:
+                return None
+            out = list(set(out))
+            if len(out) != 2:
+                return None
+            return out[::-1]
+        # print(out) if len(out) == input_sizes[mask] else None
+        return out[::-1] if len(out) == input_sizes[mask] else None
+
+    def match_graph(self):
+        matches = []
+        # print(self.graph)
+        for name, children in self.graph.items():
+            if children:    
+                for mask, sequences in masks.items():
+                    for variant in sequences:
+                        # print(name, mask, variant)
+                        match = self.match(name, mask, variant)
+                        if match:
+                            entry = (name, mask, match)
+                            if entry not in matches:
+                                matches.append((name, mask, match))
+        return matches
+
+    
 
 
     def print_graph(self):
@@ -89,33 +123,9 @@ class AIG:
 
 
 if __name__ == "__main__":
-    # print("AOI21")
-    # aig = AIG("aoi21.txt")
-    # aig.parse()
-    # # aig.print_graph()
-    # aig.match(aig.root, "AOI21")
-
-    # print("NAND2")
-    # aig = AIG("nand2.txt")
-    # aig.parse()
-    # aig.print_graph()
-    # aig.match(aig.root, "NAND2")
-
-    # print("NOR2")
-    # aig = AIG("nor2.txt")
-    # aig.parse()
-    # # aig.print_graph()
-    # aig.match(aig.root, "NOR2")
-
-    # print("XOR2")
-    # aig = AIG("xor2.txt")
-    # aig.parse()
-    # # aig.print_graph()
-    # aig.match(aig.root, "XOR2")
-
-    print("XNOR2")
-    aig = AIG("notxor.txt")
+    aig = AIG("tests/cover/visible/test_match_2.txt")
     aig.parse()
-    aig.print_graph()
-    aig.match(aig.root, "XNOR2")    
+    #aig.print_graph()
+    matches = aig.match_graph()
+    pprint(matches)
     

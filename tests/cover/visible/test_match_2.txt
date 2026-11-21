@@ -1,0 +1,124 @@
+# Multi-cover subject tree: tests all 9 library cells, symmetry variants, overlapping covers, and child-order sensitivity
+.inputs a b c d f g h i j k l m p q
+.node n1 INV b
+.node n2 AND2 a n1
+.node n3 INV n2
+.node n4 INV a
+.node n5 AND2 n4 b
+.node n6 INV n5
+.node n7 AND2 n3 n6
+.node n8 INV n7
+.node n9 INV c
+.node n10 INV d
+.node n11 AND2 n9 n10
+.node n12 INV n11
+.node n13 AND2 f g
+.node n14 AND2 n13 h
+.node n15 INV n14
+.node n16 AND2 n12 n15
+.node n17 INV n16
+.node n18 AND2 j k
+.node n19 AND2 i n18
+.node n20 INV n19
+.node n21 INV l
+.node n22 INV m
+.node n23 AND2 n21 n22
+.node n24 INV n23
+.node n25 AND2 n20 n24
+.node n26 INV n25
+.node n27 INV p
+.node n28 AND2 n27 q
+.node n29 INV n28
+.node n30 INV q
+.node n31 AND2 p n30
+.node n32 INV n31
+.node n33 AND2 n29 n32
+.node n34 INV n33
+.node n35 AND2 n8 n17
+.node n36 AND2 n26 n34
+.node n37 AND2 n35 n36
+.node n38 INV n37
+.root n38
+
+# Expected Matches
+# - n1:INV(b)
+# - n2:AND(a, n1)
+# - n3:INV(n2)
+# - n3:NAND2(a, n1)
+# - n4:INV(a)
+# - n5:AND(n4, b)
+# - n6:INV(n5)
+# - n6: NAND2(n4, b)
+# - n7:AND(n3, n6)
+# - n7:NOR2(n2, n5)
+# - n7:AOI21(n2, n4, b)
+# - n7:AOI21(a, n1, n5)
+# - n7:XNOR2(a, b, a, b)
+# - n8:INV(n7)
+# - n8:NAND2(n3, n6)
+# - n8:XOR2(a, b, a, b)
+# - n9:INV(c)
+# - n10:INV(d)
+# - n11:AND(n9, n10)
+# - n11:NOR2(c, d)
+# - n12:INV(n11)
+# - n12:NAND2(n9, n10)
+# - n13:AND(f, g)
+# - n14:AND(n13, h)
+# - n15:INV(n14)
+# - n15:NAND2(n13, h)
+# - n15:NAND3(f, g, h)
+# - n16:AND(n12, n15)
+# - n16:NOR2(n11, n14)
+# - n16:AOI21(n11, n13, h)
+# - n16:AOI21(n9, n10, n14)
+# - n17:INV(n16)
+# - n17:NAND2(n12, n15)
+# - n17:OAI21(c, d, n15)
+# - n18:AND(j, k)
+# - n19:AND(i, n18)
+# - n20:INV(n19)
+# - n20:NAND2(i, n18)
+# - n20:NAND3(i, j, k)
+# - n21:INV(l)
+# - n22:INV(m)
+# - n23:AND(n21, n22)
+# - n23:NOR2(l, m)
+# - n24:INV(n23)
+# - n24:NAND2(n21, n22)
+# - n25:AND(n20, n24)
+# - n25:NOR2(n19, n23)
+# - n25:AOI21(n19, n21, n22)
+# - n25:AOI21(i, n18, n23)
+# - n26:INV(n25)
+# - n26:NAND2(n20, n24)
+# - n26:OAI21(n20, l, m)
+# - n27:INV(p)
+# - n28:AND(n27, q)
+# - n29:INV(n28)
+# - n29:NAND2(n27, q)
+# - n30:INV(q)
+# - n31:AND(p, n30)
+# - n32:INV(n31)
+# - n32:NAND2(p, n30)
+# - n33:AND(n29, n32)
+# - n33:NOR2(n28, n31)
+# - n33:AOI21(n28, p, n30)
+# - n33:AOI21(n27, q, n31)
+# - n34:INV(n33)
+# - n34:NAND2(n29, n32)
+# - n35:AND(n8, n17)
+# - n35:NOR2(n7, n16)
+# - n35:AOI21(n7, n12, n15)
+# - n35:AOI21(n3, n6, n16)
+# - n35:XNOR2(n3, n5, n11, n15)
+# - n36:AND(n26, n34)
+# - n36:NOR2(n25, n33)
+# - n36:AOI21(n25, n29, n32)
+# - n36:AOI21(n20, n24, n33)
+# - n36:OAI21(n20, n23, n28)
+# - n37:AND(n35, n36)
+# - n38:INV(n37)
+# - n38:NAND2(n35, n36)
+# - n38:NAND3(n8, n17, n36)
+# - n38:NAND3(n35, n26, n34)

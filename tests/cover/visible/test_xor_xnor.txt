@@ -1,0 +1,64 @@
+# Focused XNOR2/XOR2 test:
+# - t7/t8: true XNOR2(a, b) and XOR2(a, b)
+# - t15/t16: identical gate shape with 4 distinct inputs (c, d, e, f) -> must NOT match XNOR2/XOR2
+# - t17/t18: joins both subtrees -> must NOT match XNOR2/XOR2
+.inputs a b c d e f
+.node t1 INV b
+.node t2 AND2 a t1
+.node t3 INV t2
+.node t4 INV a
+.node t5 AND2 t4 b
+.node t6 INV t5
+.node t7 AND2 t3 t6
+.node t8 INV t7
+.node t9 INV d
+.node t10 AND2 c t9
+.node t11 INV t10
+.node t12 INV e
+.node t13 AND2 t12 f
+.node t14 INV t13
+.node t15 AND2 t11 t14
+.node t16 INV t15
+.node t17 AND2 t8 t16
+.node t18 INV t17
+.root t18
+
+# Expected Matches
+# - t1:INV(b)
+# - t2:AND(a, t1)
+# - t3:INV(t2)
+# - NAND2(a, t1)
+# - t4:INV(a)
+# - t5:AND(t4, b)
+# - t6:INV(t5)
+# - NAND2(t4, b)
+# - t7:AND(t3, t6)
+# - NOR2(t2, t5)
+# - AOI21(t2, t4, b)
+# - AOI21(a, t1, t5)
+# - XNOR2(a, b)
+# - t8:INV(t7)
+# - NAND2(t3, t6)
+# - XOR2(a, b)
+# - t9:INV(d)
+# - t10:AND(c, t9)
+# - t11:INV(t10)
+# - NAND2(c, t9)
+# - t12:INV(e)
+# - t13:AND(t12, f)
+# - t14:INV(t13)
+# - NAND2(t12, f)
+# - t15:AND(t11, t14)
+# - NOR2(t10, t13)
+# - AOI21(t10, t12, f)
+# - AOI21(c, t9, t13)
+# - t16:INV(t15)
+# - NAND2(t11, t14)
+# - t17:AND(t8, t16)
+# - NOR2(t7, t15)
+# - AOI21(t7, t11, t14)
+# - AOI21(t3, t6, t15)
+# - t18:INV(t17)
+# - NAND2(t8, t16)
+# - OAI21(t2, t5, t16)
+# - OAI21(t8, t10, t13)
