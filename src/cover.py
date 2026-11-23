@@ -66,7 +66,8 @@ class AIG:
         self.graph = {}
         self.parse()
         self.matches = self.match_graph()
-        self.area, self.path = self.dp()
+        self.area, self.path = self.dp_area()
+        self.write_area()
         
 
     def parse(self):
@@ -134,17 +135,17 @@ class AIG:
         matches_dict = {k: matches_dict[k] for k in self.nodes if k in matches_dict}
         return matches_dict
 
-    def dp(self):
+    def dp_area(self):
         # pprint(self.matches)
         cost = {}
         cost_info = {}
         for i in self.inputs:
             cost[i] = 0
-            cost_info[i] = ["", [], 0]
+            cost_info[i] = ["", "", [], 0]
     
         for node in self.nodes:
             # print(f"node: {node}")
-            cost_info[node] = ["EMPTY", [], 9999999]
+            cost_info[node] = ["NODE", "CELL", [], 9999999]
             for option in self.matches[node]:
                 # print(f"option: {option}")
                 cell_name = option[0]
@@ -156,25 +157,36 @@ class AIG:
                 inputs_cost = 0
                 for i in cell_inputs:
                     # print(f"{i}: {cost[i]}")
-                    inputs_cost += cost_info[i][2]
+                    inputs_cost += cost_info[i][3]
                 cell_cost = cell_area + inputs_cost
-                if cost_info[node][2] > cell_cost:
-                    cost_info[node] = [cell_name, cell_inputs, cell_cost]
+                if cost_info[node][3] > cell_cost:
+                    cost_info[node] = [node, cell_name, cell_inputs, cell_cost]
             # print(f"Node cost is {cost[node]}")
-        area = cost_info[self.root][2]
+        area = cost_info[self.root][3]
         # print(f"AREA {area}")
         path = []
         stack = [cost_info[self.root]]
         while stack:
             current = stack.pop()
-            for i in current[1]:
-                if cost_info[i][0]:
+            # print(current)
+            for i in current[2]:
+                # print(i)
+                if cost_info[i][1]:
                     stack.append(cost_info[i]) 
-            current_formatted = f"{current[0]}({", ".join(current[1])})"
+            # current_formatted = f"{current[0]}: {current[1]}({", ".join(current[2])})"
+            current_formatted = f"{current[1]} {current[0]}"
             path.append(current_formatted)
-
+        path.sort()
         return area, path
 
+    
+    def write_area(self):
+        output_file = self.fileName.split('/')[-1].split('.')[0] + "_area.out"
+        output_file = "tests/my_tests/out/" + output_file
+        with open(output_file, 'w') as file:
+            file.write(f"AREA {self.area}\n")
+            for line in self.path:
+                file.write(f"{line}\n")
 
     
 
@@ -197,7 +209,5 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/cover/visible/test_area_2.txt")
-    print(aig.area)
-    pprint(aig.path)
-    
+    aig = AIG("tests/my_tests/test_area_2.txt")
+    aig = AIG("tests/my_tests/test_area_2.txt")
