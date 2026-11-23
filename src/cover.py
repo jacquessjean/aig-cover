@@ -88,7 +88,6 @@ class AIG:
                     self.nodes.append(node)
                     self.graph[node] = line_elements[3:]
 
-
     def match(self, root, mask, mask_sequence):
         stack = [root]
         out = []
@@ -208,4 +207,4 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/cover/visible/notxor.txt")
+    aig = AIG("tests/cover/visible/xor2.txt")
