@@ -1,0 +1,40 @@
+# Minimum-area tree covering test case (optimal root area = 32)
+.inputs a b c d e f g h i j
+.node t1 INV b
+.node t2 AND2 a t1
+.node t3 INV t2
+.node t4 INV a
+.node t5 AND2 t4 b
+.node t6 INV t5
+.node t7 AND2 t3 t6
+.node t8 INV t7
+.node t9 INV c
+.node t10 INV d
+.node t11 AND2 t9 t10
+.node t12 INV t11
+.node t13 AND2 t12 e
+.node t14 INV t13
+.node t15 INV f
+.node t16 AND2 g h
+.node t17 INV t16
+.node t18 AND2 t15 t17
+.node t19 INV j
+.node t20 AND2 i t19
+.node t21 INV t20
+.node t22 INV i
+.node t23 AND2 t22 j
+.node t24 INV t23
+.node t25 AND2 t21 t24
+.node t26 AND2 t8 t14
+.node t27 AND2 t26 t18
+.node t28 AND2 t27 t25
+.node t29 INV t28
+.root t29
+
+# Selected Cells (6 gates, total area = 32)
+# - t8:  XOR2(a, b)           [area = 8]
+# - t14: OAI21(c, d, e)       [area = 4]
+# - t18: AOI21(f, g, h)       [area = 4]
+# - t25: XNOR2(i, j)          [area = 8]
+# - t26: AND2(t8, t14)        [area = 4]
+# - t29: NAND3(t26, t18, t25) [area = 4]

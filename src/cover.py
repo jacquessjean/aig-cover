@@ -1,27 +1,60 @@
 from pprint import pprint
 
 masks = {
-    "INV": [[1, 0]], # INV(a)
-    "NAND2": [[1, 2, 0, 0]], # INV(AND(a,b))
-    "AND2": [[2, 0, 0]], # AND(a,b)
-    "NOR2": [[2, 1, 0, 1, 0]], # AND(INV(a), INV(b))
-    "NAND3": [[1, 2, 2, 0, 0, 0], [1, 2, 0, 2, 0, 0]], # INV(AND(AND(a,b), c)) or INV(AND(c, AND(a,b)))
-    "AOI21": [[2, 1, 0, 1, 2, 0, 0], [2, 1, 2, 0, 0, 1, 0]], # AND(INV(a), INV(AND(b,c))) or AND(INV(AND(b,c)), INV(a))
-    "OAI21": [[1, 2, 1, 2, 1, 0, 1, 0, 0], [1, 2, 0, 1, 2, 1, 0, 1, 0]], # INV(AND(INV(AND(INV(a), INV(b))), c)) or INV(AND(c, INV(AND(INV(a), INV(b)))))
-    "XNOR2": [[2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0], [2, 1, 2, 1, 0, 0, 1, 2, 1, 0, 0], [2, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0], [2, 1, 2, 1, 0, 0, 1, 2, 0, 1, 0]], # AND(INV(AND(a, INV(b))), INV(AND(INV(a), b)))
-    "XOR2": [[1, 2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0]] # INV(AND(INV(AND(a, INV(b))), INV(AND(INV(a), b))))
-}
-
-input_sizes = {
-    "INV": 1,
-    "NAND2": 2,
-    "AND2": 2,
-    "NOR2": 2,
-    "NAND3": 3,
-    "AOI21": 3,
-    "OAI21": 3,
-    "XNOR2": 4,
-    "XOR2": 4
+    "INV": {
+        "patterns": [[1, 0]],
+        "input_size": 1,
+        "area": 2,
+        "delay": 1
+    },
+    "NAND2": {
+        "patterns": [[1, 2, 0, 0]],
+        "input_size": 2,
+        "area": 3,
+        "delay": 1
+    },
+    "AND2": {
+        "patterns": [[2, 0, 0]],
+        "input_size": 2,
+        "area": 4,
+        "delay": 2
+    },
+    "NOR2": {
+        "patterns": [[2, 1, 0, 1, 0]],
+        "input_size": 2,
+        "area": 3,
+        "delay": 2
+    },
+    "NAND3": {
+        "patterns": [[1, 2, 2, 0, 0, 0], [1, 2, 0, 2, 0, 0]],
+        "input_size": 3,
+        "area": 4,
+        "delay": 2
+    },
+    "AOI21": {
+        "patterns": [[2, 1, 0, 1, 2, 0, 0], [2, 1, 2, 0, 0, 1, 0]],
+        "input_size": 3,
+        "area": 4,
+        "delay": 2
+    },
+    "OAI21": {
+        "patterns": [[1, 2, 1, 2, 1, 0, 1, 0, 0], [1, 2, 0, 1, 2, 1, 0, 1, 0]],
+        "input_size": 3,
+        "area": 4,
+        "delay": 2
+    },
+    "XNOR2": {
+        "patterns": [[2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0], [2, 1, 2, 1, 0, 0, 1, 2, 1, 0, 0], [2, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0], [2, 1, 2, 1, 0, 0, 1, 2, 0, 1, 0]],
+        "input_size": 4,
+        "area": 8,
+        "delay": 3
+    },
+    "XOR2": {
+        "patterns": [[1, 2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0]],
+        "input_size": 4,
+        "area": 8,
+        "delay": 3
+    }
 }
 
 class AIG:
@@ -31,6 +64,9 @@ class AIG:
         self.nodes = []
         self.inputs = []
         self.graph = {}
+        self.parse()
+        self.matches = self.match_graph()
+        self.area, self.path = self.dp()
         
 
     def parse(self):
@@ -53,11 +89,6 @@ class AIG:
 
 
     def match(self, root, mask, mask_sequence):
-        node_types = {
-            0: "PI",
-            1: "INV",
-            2: "AND2"
-        }
         stack = [root]
         out = []
 
@@ -77,30 +108,73 @@ class AIG:
                 continue
             stack = stack + children if children else stack
 
-        if input_sizes[mask] == 4:
+        if masks[mask]["input_size"] == 4:
             if len(out) != 4:
                 return None
             out = list(set(out))
             if len(out) != 2:
                 return None
             return out[::-1]
-        # print(out) if len(out) == input_sizes[mask] else None
-        return out[::-1] if len(out) == input_sizes[mask] else None
+        # print(out) if len(out) == masks[mask]["input_size"] else None
+        return out[::-1] if len(out) == masks[mask]["input_size"] else None
 
     def match_graph(self):
-        matches = []
+        matches_dict = {key: [] for key in self.nodes}
         # print(self.graph)
         for name, children in self.graph.items():
             if children:    
-                for mask, sequences in masks.items():
-                    for variant in sequences:
+                for mask, mask_info in masks.items():
+                    for variant in mask_info["patterns"]:
                         # print(name, mask, variant)
                         match = self.match(name, mask, variant)
                         if match:
                             entry = (name, mask, match)
-                            if entry not in matches:
-                                matches.append((name, mask, match))
-        return matches
+                            if entry not in matches_dict[name]:
+                                matches_dict[name].append((mask, match))
+        matches_dict = {k: matches_dict[k] for k in self.nodes if k in matches_dict}
+        return matches_dict
+
+    def dp(self):
+        # pprint(self.matches)
+        cost = {}
+        cost_info = {}
+        for i in self.inputs:
+            cost[i] = 0
+            cost_info[i] = ["", [], 0]
+    
+        for node in self.nodes:
+            # print(f"node: {node}")
+            cost_info[node] = ["EMPTY", [], 9999999]
+            for option in self.matches[node]:
+                # print(f"option: {option}")
+                cell_name = option[0]
+                cell_inputs = option[1]
+                # print(f"node {node}")
+                # print(f"Cell name: {cell_name} - Cell inputs: {cell_inputs}")
+                cell_area = masks[cell_name]["area"]
+                # print(f"Cell area: {cell_area}")
+                inputs_cost = 0
+                for i in cell_inputs:
+                    # print(f"{i}: {cost[i]}")
+                    inputs_cost += cost_info[i][2]
+                cell_cost = cell_area + inputs_cost
+                if cost_info[node][2] > cell_cost:
+                    cost_info[node] = [cell_name, cell_inputs, cell_cost]
+            # print(f"Node cost is {cost[node]}")
+        area = cost_info[self.root][2]
+        # print(f"AREA {area}")
+        path = []
+        stack = [cost_info[self.root]]
+        while stack:
+            current = stack.pop()
+            for i in current[1]:
+                if cost_info[i][0]:
+                    stack.append(cost_info[i]) 
+            current_formatted = f"{current[0]}({", ".join(current[1])})"
+            path.append(current_formatted)
+
+        return area, path
+
 
     
 
@@ -123,9 +197,7 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/cover/visible/test_match_2.txt")
-    aig.parse()
-    #aig.print_graph()
-    matches = aig.match_graph()
-    pprint(matches)
+    aig = AIG("tests/cover/visible/test_area_2.txt")
+    print(aig.area)
+    pprint(aig.path)
     
