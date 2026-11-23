@@ -173,8 +173,7 @@ class AIG:
                 # print(i)
                 if cost_info[i][1]:
                     stack.append(cost_info[i]) 
-            # current_formatted = f"{current[0]}: {current[1]}({", ".join(current[2])})"
-            current_formatted = f"{current[1]} {current[0]}"
+            current_formatted = [current[1], current[0]]
             path.append(current_formatted)
         path.sort()
         return area, path
@@ -186,7 +185,7 @@ class AIG:
         with open(output_file, 'w') as file:
             file.write(f"AREA {self.area}\n")
             for line in self.path:
-                file.write(f"{line}\n")
+                file.write(f"{line[0]} {line[1]}\n")
 
     
 
@@ -209,5 +208,4 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/my_tests/test_area_2.txt")
-    aig = AIG("tests/my_tests/test_area_2.txt")
+    aig = AIG("tests/cover/visible/notxor.txt")
