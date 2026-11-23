@@ -20,15 +20,8 @@ def main():
         for pair in path:
             print(pair[0], pair[1])
 
-    elif command == "delay":
-        delay = calculate_delay(input_file)
-        area = calculate_area(input_file)
-        mappings = calculate_mappings(input_file)
+    # elif command == "delay":
 
-        print(f"DELAY {delay}")
-        print(f"AREA {area}")
-        for cell_name, root_name in sorted(mappings):
-            print(cell_name, root_name)
 
 if __name__ == "__main__":
     main()
