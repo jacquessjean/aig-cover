@@ -64,6 +64,7 @@ class AIG:
         self.nodes = []
         self.inputs = []
         self.graph = {}
+        self.arrival_times = {}
         self.parse()
         self.matches = self.match_graph()
         self.area, self.path = self.dp_area()
@@ -78,6 +79,7 @@ class AIG:
                     continue
                 elif line.startswith('.inputs'):
                     self.inputs += line.split()[1:]
+                    self.arrival_times = dict.fromkeys(self.inputs, 0)
                     for i in self.inputs:
                         self.graph[i] = None
                 elif line.startswith('.root'):
@@ -87,6 +89,11 @@ class AIG:
                     node = line_elements[1]
                     self.nodes.append(node)
                     self.graph[node] = line_elements[3:]
+                elif line.startswith('.arrival'):
+                    line_elements = line.split()
+                    node = line_elements[1]
+                    delay = line_elements[2]
+                    self.arrival_times[node] = delay
 
     def match(self, root, mask, mask_sequence):
         stack = [root]
@@ -140,11 +147,11 @@ class AIG:
         cost_info = {}
         for i in self.inputs:
             cost[i] = 0
-            cost_info[i] = ["", "", [], 0]
+            cost_info[i] = ["", [], 0]
     
         for node in self.nodes:
             # print(f"node: {node}")
-            cost_info[node] = ["NODE", "CELL", [], 9999999]
+            cost_info[node] = ["CELL", [], 9999999]
             for option in self.matches[node]:
                 # print(f"option: {option}")
                 cell_name = option[0]
@@ -156,23 +163,25 @@ class AIG:
                 inputs_cost = 0
                 for i in cell_inputs:
                     # print(f"{i}: {cost[i]}")
-                    inputs_cost += cost_info[i][3]
+                    # print(cost_info[i])
+                    inputs_cost += cost_info[i][2]
                 cell_cost = cell_area + inputs_cost
-                if cost_info[node][3] > cell_cost:
-                    cost_info[node] = [node, cell_name, cell_inputs, cell_cost]
+                if cost_info[node][2] > cell_cost:
+                    cost_info[node] = [cell_name, cell_inputs, cell_cost]
             # print(f"Node cost is {cost[node]}")
-        area = cost_info[self.root][3]
+        area = cost_info[self.root][2]
         # print(f"AREA {area}")
         path = []
-        stack = [cost_info[self.root]]
+        stack = [self.root]
         while stack:
-            current = stack.pop()
+            current_node = stack.pop()
+            current = cost_info[current_node]
             # print(current)
-            for i in current[2]:
+            for i in current[1]:
                 # print(i)
-                if cost_info[i][1]:
-                    stack.append(cost_info[i]) 
-            current_formatted = [current[1], current[0]]
+                if cost_info[i][0]:
+                    stack.append(i) 
+            current_formatted = [current[0], current_node]
             path.append(current_formatted)
         path.sort()
         return area, path
@@ -185,9 +194,6 @@ class AIG:
             file.write(f"AREA {self.area}\n")
             for line in self.path:
                 file.write(f"{line[0]} {line[1]}\n")
-
-    
-
 
     def print_graph(self):
         stack = [self.root]
@@ -207,4 +213,5 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/cover/visible/xor2.txt")
+    aig = AIG("tests/my_tests/test_delay_1.txt")
+    aig.dp_delay()
