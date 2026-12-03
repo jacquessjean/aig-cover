@@ -1,0 +1,17 @@
+# Timing-mode test case with late input c (arrival = 5)
+# - Area mode:   AREA 10, root arrival = 10
+# - Delay mode:  DELAY 7, AREA 13
+.inputs a b c d e
+.arrival c 5
+.node t1 INV a
+.node t2 INV b
+.node t3 AND2 t1 t2
+.node t4 INV t3
+.node t5 INV c
+.node t6 AND2 d e
+.node t7 INV t6
+.node t8 AND2 t5 t7
+.node t9 INV t8
+.node t10 AND2 t4 t9
+.node t11 INV t10
+.root t11
