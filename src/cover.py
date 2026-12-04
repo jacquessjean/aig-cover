@@ -172,6 +172,13 @@ class AIG:
         for i in self.inputs:
             cost[i] = 0
             cost_info[i] = ["", [], 0]
+
+        def _signature(tuple):
+            string = tuple[0] + "("
+            for i in tuple[1]:
+                string += cost_info[i][0] + "("
+            string += ")" * (1 + len(tuple[1]))
+            return string
     
         for node in self.nodes: # Iterate over all nodes
             cost_info[node] = ["CELL", [], 9999999]
@@ -183,8 +190,13 @@ class AIG:
                 for i in cell_inputs: # Accumulate the inputs cost
                     inputs_cost += cost_info[i][2]
                 cell_cost = cell_area + inputs_cost
-                if cost_info[node][2] > cell_cost: # If this cell has a smaller area than the stored option, keep this option
+                s1 = _signature(cost_info[node])
+                s2 = _signature(option)
+                if cost_info[node][2] == cell_cost and s1 > s2:
+                    cost_info[node] = [cell_name, cell_inputs, cell_cost]  
+                elif cost_info[node][2] > cell_cost: # If this cell has a smaller area than the stored option, keep this option
                     cost_info[node] = [cell_name, cell_inputs, cell_cost]
+
         area = cost_info[self.root][2]
         path = []
         stack = [self.root]
