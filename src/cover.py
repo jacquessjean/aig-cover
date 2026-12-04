@@ -1,5 +1,6 @@
 from pprint import pprint
 import itertools
+import os
 
 masks = {
     "INV": {
@@ -51,7 +52,7 @@ masks = {
         "delay": 3
     },
     "XOR2": {
-        "patterns": [[1, 2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0]],
+        "patterns": [[1, 2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0], [1, 2, 1, 2, 1, 0, 0, 1, 2, 1, 0, 0], [1, 2, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0], [1, 2, 1, 2, 1, 0, 0, 1, 2, 0, 1, 0]],
         "input_size": 4,
         "area": 8,
         "delay": 3
@@ -70,8 +71,6 @@ class AIG:
         self.matches = self.match_graph()
         self.area_mode = self.dp_area()
         self.delay_mode = self.dp_delay()
-        self.write_output(True)
-        self.write_output(False)
 
     def _dfs(self):
         nodes_in_order = []
@@ -322,6 +321,7 @@ class AIG:
 
     
     def write_output(self, area_mode=True):
+        os.makedirs("tests/my_tests/out", exist_ok=True)
         output_file_prefix = "_area.out" if area_mode else "_delay.out"
         output_file = self.fileName.split('/')[-1].split('.')[0] + output_file_prefix
         output_file = "tests/my_tests/out/" + output_file
