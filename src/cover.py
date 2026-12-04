@@ -102,7 +102,8 @@ class AIG:
             for line in data.splitlines():
                 if line.startswith('#'):
                     continue
-                elif line.startswith('.inputs'):
+                line.split('#')[0]
+                if line.startswith('.inputs'):
                     self.inputs += line.split()[1:]
                     self.arrival_times = dict.fromkeys(self.inputs, 0)
                     for i in self.inputs:
