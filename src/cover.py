@@ -102,7 +102,7 @@ class AIG:
             for line in data.splitlines():
                 if line.startswith('#'):
                     continue
-                line.split('#')[0]
+                line = line.split('#')[0]
                 if line.startswith('.inputs'):
                     self.inputs += line.split()[1:]
                     self.arrival_times = dict.fromkeys(self.inputs, 0)
@@ -144,8 +144,12 @@ class AIG:
         if masks[mask]["input_size"] == 4:
             if len(out) != 4:
                 return None
+            if out[0] != out[2]:
+                return None
+            if out[1] != out[3]:
+                return None
             out = list(set(out))
-            if len(out) != 2:
+            if len(out) > 2:
                 return None
             return out[::-1]
         # print(out) if len(out) == masks[mask]["input_size"] else None
@@ -172,17 +176,21 @@ class AIG:
         cost_info = {}
         for i in self.inputs:
             cost[i] = 0
-            cost_info[i] = ["", [], 0]
+            cost_info[i] = ["", [], 0, ""]
 
         def _signature(tuple):
             string = tuple[0] + "("
+            inputs_strings = []
             for i in tuple[1]:
-                string += cost_info[i][0] + "("
-            string += ")" * (1 + len(tuple[1]))
+                if cost_info[i][0]:
+                    inputs_strings.append(cost_info[i][3])
+            inputs_strings.sort()
+            inputs_strings = ",".join(inputs_strings)
+            string += inputs_strings + ")"
             return string
     
         for node in self.nodes: # Iterate over all nodes
-            cost_info[node] = ["CELL", [], 9999999]
+            cost_info[node] = ["CELL", [], 9999999, ""]
             for option in self.matches[node]: # Check every match that has this node as its root
                 cell_name = option[0]
                 cell_inputs = option[1]
@@ -191,12 +199,14 @@ class AIG:
                 for i in cell_inputs: # Accumulate the inputs cost
                     inputs_cost += cost_info[i][2]
                 cell_cost = cell_area + inputs_cost
-                s1 = _signature(cost_info[node])
-                s2 = _signature(option)
-                if cost_info[node][2] == cell_cost and s1 > s2:
-                    cost_info[node] = [cell_name, cell_inputs, cell_cost]  
+                candidate = [cell_name, cell_inputs, cell_cost, ""]
+                cost_info_signature = _signature(cost_info[node])
+                # print(cost_info_signature)
+                cell_signature = _signature(candidate)
+                if cost_info[node][2] == cell_cost and cost_info_signature > cell_signature:
+                    cost_info[node] = [cell_name, cell_inputs, cell_cost, cell_signature]  
                 elif cost_info[node][2] > cell_cost: # If this cell has a smaller area than the stored option, keep this option
-                    cost_info[node] = [cell_name, cell_inputs, cell_cost]
+                    cost_info[node] = [cell_name, cell_inputs, cell_cost, cell_signature]
 
         area = cost_info[self.root][2]
         path = []
@@ -218,10 +228,14 @@ class AIG:
         for p in permutations:
             area = 0
             delay = 0
+            signature_parts = []
             for i in p:
                 area += i[0]
                 delay = max(delay, i[1])
-            actual_metadata.append((area, delay))
+                signature_parts.append(i[2] + "()")
+            signature_parts.sort()
+            string = ",".join(signature_parts)
+            actual_metadata.append((area, delay, string))
         # print("HELPER FN")
         # print(input_metadata)
         # print(actual_metadata)
@@ -231,7 +245,7 @@ class AIG:
     def dp_delay(self):
         cost_info = {}
         for i in self.inputs:
-            cost_info[i] = [["", [], 0, self.arrival_times[i]]]
+            cost_info[i] = [["", [], 0, self.arrival_times[i], ""]]
 
         for node in self.nodes:
             # print(f"node: {node}")
@@ -252,7 +266,7 @@ class AIG:
                     temp_metadata = []
                     for i_option in cost_info[i]:
                         # print(i_option)
-                        temp_metadata.append((i_option[2], i_option[3]))
+                        temp_metadata.append((i_option[2], i_option[3], i_option[0]))
 
                     input_metadata.append(temp_metadata)
 
@@ -262,7 +276,7 @@ class AIG:
                 critical_path_area = 0
                 for i in actual_metadata:
                     if i[1] <= critical_path:
-                        critical_path_area, critical_path = i
+                        critical_path_area, critical_path, signature = i
 
                 # print(critical_path)
                 input_options = []
@@ -272,29 +286,35 @@ class AIG:
                     elif o[0] < critical_path_area:
                         input_options.append(o)
                         # print(f"{o} is slower but smaller than {(critical_path_area, critical_path)}")
+                    elif o[1] == critical_path and o[0] == critical_path_area and signature < o[2]:
+                        input_options.append(o)
 
                 # print("COST INFO UPDATE")
                 # print(input_options)
                 for i in input_options:
                     option_delay = cell_delay + i[1]
                     option_area = cell_area + i[0]
+                    option_signature = cell_name + "(" + i[2] + ")"
                     # print(f"COST INFO {cost_info[node]}")
                     found = False
                     for cost_info_option in cost_info[node]:
-                        # print(f"cost_info_option: {cost_info_option} and {[cell_name, cell_inputs, option_area, option_delay]}")
+                        # print(f"cost_info_option: {cost_info_option} and {[cell_name, cell_inputs, option_area, option_delay, option_signature]}")
                         # print(f"compare {cost_info_option[3]} < {option_delay} and {cost_info_option[2]} >= {option_area}")
                         if cost_info_option[3] == option_delay:
-                            if cost_info_option[2] >= option_area:
-                                found = True
-                                # print(f"Replacing {cost_info_option} with {[cell_name, cell_inputs, option_area, option_delay]}")
+                            if cost_info_option[2] == option_area and cost_info_option[4] > option_signature:
                                 cost_info[node].remove(cost_info_option)
-                                cost_info[node].append([cell_name, cell_inputs, option_area, option_delay])
+                                cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
+                            elif cost_info_option[2] > option_area:
+                                found = True
+                                # print(f"Replacing {cost_info_option} with {[cell_name, cell_inputs, option_area, option_delay, option_signature]}")
+                                cost_info[node].remove(cost_info_option)
+                                cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
                             else:
                                 found = True
-                                # print(f"Not adding {[cell_name, cell_inputs, option_area, option_delay]} to {node} because {cost_info_option} is better")
+                                # print(f"Not adding {[cell_name, cell_inputs, option_area, option_delay, option_signature]} to {node} because {cost_info_option} is better")
                     if not found:
-                        # print(f"Adding {[cell_name, cell_inputs, option_area, option_delay]} to {node}")
-                        cost_info[node].append([cell_name, cell_inputs, option_area, option_delay])
+                        # print(f"Adding {[cell_name, cell_inputs, option_area, option_delay, option_signature]} to {node}")
+                        cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
 
         # print("BACKTRACK")
         # pprint(cost_info)
@@ -315,11 +335,13 @@ class AIG:
             # print("NODE" , current_node_name)
             # print("TIME BUDGET", time_budget)
             current = cost_info[current_node_name]
-            temp_option = ["", [], 999999999, 999999999]
+            temp_option = ["", [], 999999999, 999999999, ""]
             for i in current:
                 # print(i, time_budget, temp_option)
                 if i[3] <= time_budget and i[2] < temp_option[2]:
                     # print("temp is now", i)
+                    temp_option = i
+                elif i[3] <= time_budget and i[2] == temp_option[2] and i[4] < temp_option[4]:
                     temp_option = i
             # print("OPTION", temp_option)
             current_formatted = [temp_option[0], current_node_name]
@@ -366,5 +388,5 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/cover/visible/late.txt")
-    aig.dp_delay()
+    aig = AIG("tests/my_tests/notxor_2.txt")
+    print(aig.area_mode)
