@@ -1,0 +1,14 @@
+# Delay-mode backtracking test
+.inputs a b c
+.arrival a 4
+.arrival b 0
+.arrival c 1
+.node m1 INV b
+.node m2 AND2 a m1
+.node m3 INV m2
+.node m4 INV c
+.node m5 AND2 m3 m4
+.node m6 INV m5
+.node m7 AND2 m6 c
+.node m8 INV m7
+.root m8

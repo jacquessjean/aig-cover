@@ -68,9 +68,34 @@ class AIG:
         self.arrival_times = {}
         self.parse()
         self.matches = self.match_graph()
-        self.area, self.path = self.dp_area()
-        self.write_area()
-        
+        self.area_mode = self.dp_area()
+        self.delay_mode = self.dp_delay()
+        self.write_output(True)
+        self.write_output(False)
+
+    def _dfs(self):
+        nodes_in_order = []
+        # print(self.graph)
+        graph_traversal = self.graph.copy()
+        stack = [self.root]
+        while len(stack) > 0:
+            # print(stack)
+            temp = stack[-1]
+            # print("T", temp)
+            # print("CHILDREN", graph_traversal[temp])
+            children = graph_traversal[temp]
+            if children:
+                stack += children
+                graph_traversal[temp] = []
+            else:
+                if temp not in nodes_in_order and temp not in self.inputs:
+                    nodes_in_order.append(temp)
+                s = stack.pop()
+                # print("POP", s)
+
+        # print(nodes_in_order)
+        self.nodes = nodes_in_order
+
 
     def parse(self):
         with open(self.fileName, 'r') as file:
@@ -88,13 +113,13 @@ class AIG:
                 elif line.startswith('.node'):
                     line_elements = line.split()
                     node = line_elements[1]
-                    self.nodes.append(node)
                     self.graph[node] = line_elements[3:]
                 elif line.startswith('.arrival'):
                     line_elements = line.split()
                     node = line_elements[1]
                     delay = line_elements[2]
                     self.arrival_times[node] = int(delay)
+        self._dfs()
 
     def match(self, root, mask, mask_sequence):
         stack = [root]
@@ -259,11 +284,8 @@ class AIG:
                         # print(f"Adding {[cell_name, cell_inputs, option_area, option_delay]} to {node}")
                         cost_info[node].append([cell_name, cell_inputs, option_area, option_delay])
 
-
-                
-
-        print("BACKTRACK")
-        pprint(cost_info)
+        # print("BACKTRACK")
+        # pprint(cost_info)
         root = cost_info[self.root][0]
         for opt in cost_info[self.root]:
             if opt[3] < root[3]:
@@ -271,32 +293,47 @@ class AIG:
 
         area = root[2]
         delay = root[3]
-        print(f"AREA {area}")
-        print(f"DELAY {delay}")
-        # # path = []
-        # # stack = [root]
-        # # while stack:
-        # #     current_node = stack.pop()
-        # #     print(current_node)
-        # #     current = cost_info[current_node]
-        # #     print(current)
-        # #     for i in current[1]:
-        # #         print(i)
-        # #         if cost_info[i][0]:
-        # #             stack.append(i) 
-        # #     current_formatted = [current[0], current_node]
-        # #     path.append(current_formatted)
-        # # path.sort()
-        # # return delay, area, path
+        # print(f"AREA {area}")
+        # print(f"DELAY {delay}")
+        path = []
+        time_budget = delay
+        stack = [(self.root, time_budget)]
+        while stack:
+            current_node_name, time_budget = stack.pop()
+            # print("NODE" , current_node_name)
+            # print("TIME BUDGET", time_budget)
+            current = cost_info[current_node_name]
+            temp_option = ["", [], 999999999, 999999999]
+            for i in current:
+                # print(i, time_budget, temp_option)
+                if i[3] <= time_budget and i[2] < temp_option[2]:
+                    # print("temp is now", i)
+                    temp_option = i
+            # print("OPTION", temp_option)
+            current_formatted = [temp_option[0], current_node_name]
+            time_budget -= masks[temp_option[0]]["delay"]
+            for i in temp_option[1]:
+                if cost_info[i][0][0]:
+                    stack.append((i, time_budget))
+                    # print("Added to stack", i, time_budget)
+            path.append(current_formatted)
+        path.sort()
+        return area, path, delay
 
     
-    def write_area(self):
-        output_file = self.fileName.split('/')[-1].split('.')[0] + "_area.out"
+    def write_output(self, area_mode=True):
+        output_file_prefix = "_area.out" if area_mode else "_delay.out"
+        output_file = self.fileName.split('/')[-1].split('.')[0] + output_file_prefix
         output_file = "tests/my_tests/out/" + output_file
+        content = self.area_mode if area_mode else self.delay_mode
         with open(output_file, 'w') as file:
-            file.write(f"AREA {self.area}\n")
-            for line in self.path:
+            if not area_mode:
+                file.write(f"DELAY {content[2]}\n")
+            file.write(f"AREA {content[0]}\n")
+            for line in content[1]:
                 file.write(f"{line[0]} {line[1]}\n")
+
+
 
     def print_graph(self):
         stack = [self.root]
@@ -316,5 +353,5 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/my_tests/test_map_xor.txt")
+    aig = AIG("tests/cover/visible/late.txt")
     aig.dp_delay()

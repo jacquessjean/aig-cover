@@ -12,16 +12,20 @@ def main():
     aig = AIG(input_file)
 
     if command == "map":
-        area = aig.area
-        path = aig.path
+        area, path = aig.area_mode
         
         print(f"AREA {area}")
         
         for pair in path:
             print(pair[0], pair[1])
 
-    # elif command == "delay":
+    elif command == "delay":
+        area, path, delay = aig.delay_mode
 
+        print(f"DELAY {delay}")
+        print(f"AREA {area}")
+        for pair in path:
+            print(pair[0], pair[1])
 
 if __name__ == "__main__":
     main()
