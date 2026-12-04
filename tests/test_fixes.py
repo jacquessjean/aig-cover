@@ -250,71 +250,71 @@ class Issue2SignatureTieBreak(FreshRepo):
         self.check("delay", DELAY_TIES)
 
 
-# Delay-mode ties that are decided below the child's cell name, so they need each
-# child's full signature (e.g. NAND3(AND2(),INV()) vs NAND3(AND2(INV()))).
-# Expected outputs were checked to be the same for many AND2 operand orders.
+# Delay-mode ties between covers whose signatures differ deeper in the tree, e.g.
+# ...NAND3(AND2(),INV())... vs ...NAND3(AND2(INV()))...; they need each child's
+# full signature, with primary inputs contributing nothing. Each case was checked to
+# have exactly one optimal set of cells (no tie the handout's rule leaves open).
 DELAY_DEEP_TIES = [
-    (""".inputs i0 i1 i2 i3
-.arrival i2 1
-.arrival i3 5
-.node n1 AND2 i3 i2
-.node n2 AND2 i0 n1
-.node n3 AND2 n2 i3
-.node n4 AND2 i0 i0
-.node n5 INV n4
-.node n6 AND2 i2 i1
-.node n7 INV n6
-.node n8 AND2 n5 n7
-.node n9 AND2 n3 n8
-.root n9
-""", ['DELAY 13', 'AREA 24', 'AND2 n1', 'AND2 n2', 'AND2 n3', 'AND2 n4', 'AND2 n9', 'AOI21 n8']),
-    (""".inputs i0 i1 i2 i3
-.arrival i0 2
-.node n1 AND2 i2 i1
-.node n2 INV n1
-.node n3 AND2 i2 i1
-.node n4 INV n3
-.node n5 AND2 n2 n4
-.node n6 INV i0
-.node n7 AND2 i1 n6
-.node n8 INV n7
-.node n9 INV i0
-.node n10 AND2 n8 n9
-.node n11 AND2 n5 n10
-.root n11
-""", ['DELAY 7', 'AREA 18', 'AND2 n1', 'AND2 n11', 'AOI21 n10', 'AOI21 n5', 'INV n6']),
-    (""".inputs i0 i1 i2 i3
-.arrival i3 0
-.node n1 INV i2
-.node n2 AND2 i2 i2
-.node n3 AND2 n1 n2
-.node n4 INV n3
-.node n5 AND2 i2 i2
-.node n6 AND2 i3 i0
-.node n7 AND2 n5 n6
-.node n8 INV n7
-.node n9 AND2 n8 i3
-.node n10 INV n9
-.node n11 AND2 n4 n10
-.root n11
-""", ['DELAY 6', 'AREA 22', 'AND2 n2', 'AND2 n3', 'AND2 n5', 'AOI21 n11', 'INV n1', 'NAND3 n8']),
-    (""".inputs i0 i1 i2 i3
-.arrival i0 4
-.arrival i2 0
-.arrival i3 2
+    (""".inputs i0 i1
+.arrival i1 2
 .node n1 INV i0
 .node n2 INV n1
-.node n3 AND2 i1 n2
-.node n4 INV n3
-.node n5 AND2 i2 i1
-.node n6 AND2 i1 i2
-.node n7 AND2 n5 n6
-.node n8 INV n7
-.node n9 AND2 i1 i1
+.node n3 AND2 i1 i0
+.node n4 INV i1
+.node n5 AND2 i0 n4
+.node n6 AND2 n3 n5
+.node n7 INV n6
+.node n8 AND2 i0 i1
+.node n9 INV i1
+.node n10 INV i0
+.node n11 AND2 n9 n10
+.node n12 AND2 n8 n11
+.node n13 INV i1
+.node n14 AND2 n12 n13
+.node n15 AND2 n7 n14
+.node n16 AND2 i1 i1
+.node n17 INV n16
+.node n18 INV n17
+.node n19 AND2 i0 i0
+.node n20 INV n19
+.node n21 AND2 n18 n20
+.node n22 AND2 i0 i0
+.node n23 AND2 n21 n22
+.node n24 INV n23
+.node n25 AND2 n15 n24
+.node n26 INV n25
+.node n27 AND2 n2 n26
+.root n27
+""", ['DELAY 12', 'AREA 48', 'AND2 n12', 'AND2 n14', 'AND2 n15', 'AND2 n3', 'AND2 n8', 'AOI21 n21', 'AOI21 n27', 'INV n1', 'INV n13', 'INV n4', 'NAND2 n17', 'NAND3 n24', 'NAND3 n7', 'NOR2 n11']),
+    (""".inputs i0 i1
+.arrival i0 3
+.node n1 INV i0
+.node n2 AND2 i1 n1
+.node n3 INV i1
+.node n4 AND2 i0 n3
+.node n5 INV n2
+.node n6 INV n4
+.node n7 AND2 n6 n5
+.node n8 INV i0
+.node n9 AND2 i0 i0
 .node n10 AND2 n8 n9
-.node n11 AND2 n4 n10
-.root n11
-""", ['DELAY 9', 'AREA 27', 'AND2 n10', 'AND2 n11', 'AND2 n6', 'AND2 n9', 'INV n1', 'INV n2', 'NAND2 n4', 'NAND3 n8']),
+.node n11 INV n10
+.node n12 INV n11
+.node n13 AND2 n7 n12
+.node n14 INV n13
+.node n15 INV i0
+.node n16 AND2 n14 n15
+.node n17 AND2 i0 i1
+.node n18 AND2 i1 i0
+.node n19 INV n18
+.node n20 AND2 n17 n19
+.node n21 AND2 i1 i0
+.node n22 AND2 n20 n21
+.node n23 INV n22
+.node n24 AND2 n16 n23
+.node n25 INV n24
+.root n25
+""", ['DELAY 10', 'AREA 38', 'AND2 n17', 'AND2 n21', 'AOI21 n16', 'INV n12', 'INV n8', 'NAND2 n19', 'NAND2 n25', 'NAND3 n11', 'NAND3 n23', 'XNOR2 n7']),
 ]
 
 DELAY_SAME_ARRIVAL = [

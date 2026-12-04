@@ -235,20 +235,25 @@ class AIG:
         path.sort()
         return area, path
 
-    def _combine_input_metadata(self, input_metadata):
+    def _combine_input_metadata(self, cell_name, input_metadata):
         permutations = list(itertools.product(*input_metadata))
         actual_metadata = []
         for p in permutations:
             area = 0
             delay = 0
             signature_parts = []
+            string = cell_name + "("
             for i in p:
+                # print("i", i)
                 area += i[0]
                 delay = max(delay, i[1])
                 if i[2]:
-                    signature_parts.append(i[2] + "()")
+                    # print(i[2])
+                    signature_parts.append(i[2])
             signature_parts.sort()
-            string = ",".join(signature_parts)
+            # print("SIGNATURE PARTS", signature_parts)
+            inputs_string = ",".join(signature_parts)
+            string += inputs_string + ")"
             actual_metadata.append((area, delay, string))
         # print("HELPER FN")
         # print(input_metadata)
@@ -280,11 +285,11 @@ class AIG:
                     temp_metadata = []
                     for i_option in cost_info[i]:
                         # print(i_option)
-                        temp_metadata.append((i_option[2], i_option[3], i_option[0]))
+                        temp_metadata.append((i_option[2], i_option[3], i_option[4]))
 
                     input_metadata.append(temp_metadata)
 
-                actual_metadata = self._combine_input_metadata(input_metadata)
+                actual_metadata = self._combine_input_metadata(cell_name, input_metadata)
                 # [(area1, delay1), (area2, delay2), ...]
                 critical_path = 9999999999
                 critical_path_area = 0
@@ -309,7 +314,7 @@ class AIG:
                     # print(i)
                     option_delay = cell_delay + i[1]
                     option_area = cell_area + i[0]
-                    option_signature = cell_name + "(" + i[2] + ")"
+                    option_signature = i[2]
                     # print(i)
                     # print(option_signature)
                     # print(f"COST INFO {cost_info[node]}")
