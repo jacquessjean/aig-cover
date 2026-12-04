@@ -1,0 +1,6969 @@
+{
+ "about": "Expected results. 'lines' is null when the handout's tie rule leaves several optimal covers open (or the tree is too large to enumerate them); then only the header and signature are checked, together with the cover's validity.",
+ "cases": [
+  {
+   "name": "visible/aoi21",
+   "source": "visible",
+   "nodes": 4,
+   "path": "tests/cover/visible/aoi21.txt",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "AOI21()",
+    "lines": [
+     "AOI21 t4"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "AOI21()",
+    "lines": [
+     "AOI21 t4"
+    ]
+   }
+  },
+  {
+   "name": "visible/late",
+   "source": "visible",
+   "nodes": 10,
+   "path": "tests/cover/visible/late.txt",
+   "map": {
+    "header": [
+     "AREA 11"
+    ],
+    "signature": "NOR2(XNOR2())",
+    "lines": [
+     "NOR2 n10",
+     "XNOR2 n07"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 14"
+    ],
+    "signature": "AOI21(NAND2(INV()),NAND2(INV()))",
+    "lines": [
+     "AOI21 n10",
+     "INV n01",
+     "INV n04",
+     "NAND2 n03",
+     "NAND2 n06"
+    ]
+   }
+  },
+  {
+   "name": "visible/nand2",
+   "source": "visible",
+   "nodes": 2,
+   "path": "tests/cover/visible/nand2.txt",
+   "map": {
+    "header": [
+     "AREA 3"
+    ],
+    "signature": "NAND2()",
+    "lines": [
+     "NAND2 n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 1",
+     "AREA 3"
+    ],
+    "signature": "NAND2()",
+    "lines": [
+     "NAND2 n2"
+    ]
+   }
+  },
+  {
+   "name": "visible/nor2",
+   "source": "visible",
+   "nodes": 3,
+   "path": "tests/cover/visible/nor2.txt",
+   "map": {
+    "header": [
+     "AREA 3"
+    ],
+    "signature": "NOR2()",
+    "lines": [
+     "NOR2 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 3"
+    ],
+    "signature": "NOR2()",
+    "lines": [
+     "NOR2 n3"
+    ]
+   }
+  },
+  {
+   "name": "visible/notxor",
+   "source": "visible",
+   "nodes": 8,
+   "path": "tests/cover/visible/notxor.txt",
+   "map": {
+    "header": [
+     "AREA 13"
+    ],
+    "signature": "NAND2(NAND2(INV()),NAND2(INV()))",
+    "lines": [
+     "INV i1",
+     "INV i3",
+     "NAND2 i2",
+     "NAND2 i4",
+     "NAND2 r"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 13"
+    ],
+    "signature": "NAND2(NAND2(INV()),NAND2(INV()))",
+    "lines": [
+     "INV i1",
+     "INV i3",
+     "NAND2 i2",
+     "NAND2 i4",
+     "NAND2 r"
+    ]
+   }
+  },
+  {
+   "name": "visible/xor2",
+   "source": "visible",
+   "nodes": 8,
+   "path": "tests/cover/visible/xor2.txt",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 r"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 r"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/notxor_2",
+   "source": "my_tests",
+   "nodes": 8,
+   "path": "tests/my_tests/notxor_2.txt",
+   "map": {
+    "header": [
+     "AREA 13"
+    ],
+    "signature": "NAND2(NAND2(INV()),NAND2(INV()))",
+    "lines": [
+     "INV i1",
+     "INV i3",
+     "NAND2 i2",
+     "NAND2 i4",
+     "NAND2 r"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 13"
+    ],
+    "signature": "NAND2(NAND2(INV()),NAND2(INV()))",
+    "lines": [
+     "INV i1",
+     "INV i3",
+     "NAND2 i2",
+     "NAND2 i4",
+     "NAND2 r"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_area_1",
+   "source": "my_tests",
+   "nodes": 29,
+   "path": "tests/my_tests/test_area_1.txt",
+   "map": {
+    "header": [
+     "AREA 32"
+    ],
+    "signature": "NAND3(AND2(OAI21(),XOR2()),AOI21(),XNOR2())",
+    "lines": [
+     "AND2 t26",
+     "AOI21 t18",
+     "NAND3 t29",
+     "OAI21 t14",
+     "XNOR2 t25",
+     "XOR2 t8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 32"
+    ],
+    "signature": "NAND3(AND2(OAI21(),XOR2()),AOI21(),XNOR2())",
+    "lines": [
+     "AND2 t26",
+     "AOI21 t18",
+     "NAND3 t29",
+     "OAI21 t14",
+     "XNOR2 t25",
+     "XOR2 t8"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_area_2",
+   "source": "my_tests",
+   "nodes": 44,
+   "path": "tests/my_tests/test_area_2.txt",
+   "map": {
+    "header": [
+     "AREA 50"
+    ],
+    "signature": "NAND3(AND2(OAI21(AOI21()),XNOR2()),NOR2(AOI21(AOI21()),XNOR2()),NOR2(INV(INV())))",
+    "lines": [
+     "AND2 n40",
+     "AOI21 n11",
+     "AOI21 n21",
+     "AOI21 n25",
+     "INV n35",
+     "INV n36",
+     "NAND3 n44",
+     "NOR2 n39",
+     "NOR2 n41",
+     "OAI21 n17",
+     "XNOR2 n33",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 50"
+    ],
+    "signature": "NAND3(AND2(OAI21(AOI21()),XNOR2()),NOR2(AOI21(AOI21()),XNOR2()),NOR2(INV(INV())))",
+    "lines": [
+     "AND2 n40",
+     "AOI21 n11",
+     "AOI21 n21",
+     "AOI21 n25",
+     "INV n35",
+     "INV n36",
+     "NAND3 n44",
+     "NOR2 n39",
+     "NOR2 n41",
+     "OAI21 n17",
+     "XNOR2 n33",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_delay_1",
+   "source": "my_tests",
+   "nodes": 6,
+   "path": "tests/my_tests/test_delay_1.txt",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "OAI21()",
+    "lines": [
+     "OAI21 s6"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 4"
+    ],
+    "signature": "OAI21()",
+    "lines": [
+     "OAI21 s6"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_delay_2",
+   "source": "my_tests",
+   "nodes": 11,
+   "path": "tests/my_tests/test_delay_2.txt",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "OAI21(INV(AOI21()))",
+    "lines": [
+     "AOI21 t8",
+     "INV t9",
+     "OAI21 t11"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 13"
+    ],
+    "signature": "OAI21(AND2(),INV(NOR2()))",
+    "lines": [
+     "AND2 t6",
+     "INV t4",
+     "NOR2 t3",
+     "OAI21 t11"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_delay_3",
+   "source": "my_tests",
+   "nodes": 23,
+   "path": "tests/my_tests/test_delay_3.txt",
+   "map": {
+    "header": [
+     "AREA 23"
+    ],
+    "signature": "OAI21(NAND2(XNOR2(),XOR2()))",
+    "lines": [
+     "NAND2 w6",
+     "OAI21 w8",
+     "XNOR2 v7",
+     "XOR2 u8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 27"
+    ],
+    "signature": "NAND2(INV(NOR2()),NAND2(XNOR2(),XOR2()))",
+    "lines": [
+     "INV w4",
+     "NAND2 w6",
+     "NAND2 w8",
+     "NOR2 w3",
+     "XNOR2 v7",
+     "XOR2 u8"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_delay_bt",
+   "source": "my_tests",
+   "nodes": 8,
+   "path": "tests/my_tests/test_delay_bt.txt",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "OAI21(AND2(INV()))",
+    "lines": [
+     "AND2 m2",
+     "INV m1",
+     "OAI21 m8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 13"
+    ],
+    "signature": "NAND2(NAND2(INV(),NAND2(INV())))",
+    "lines": [
+     "INV m1",
+     "INV m4",
+     "NAND2 m3",
+     "NAND2 m6",
+     "NAND2 m8"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_map_xor",
+   "source": "my_tests",
+   "nodes": 8,
+   "path": "tests/my_tests/test_map_xor.txt",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 x8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 x8"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_match_1",
+   "source": "my_tests",
+   "nodes": 4,
+   "path": "tests/my_tests/test_match_1.txt",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "NAND3(AND2())",
+    "lines": null
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 11"
+    ],
+    "signature": "NAND2(AND2(),AND2())",
+    "lines": [
+     "AND2 t1",
+     "AND2 t2",
+     "NAND2 t4"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_match_2",
+   "source": "my_tests",
+   "nodes": 38,
+   "path": "tests/my_tests/test_match_2.txt",
+   "map": {
+    "header": [
+     "AREA 40"
+    ],
+    "signature": "NAND3(AND2(OAI21(NAND3()),XOR2()),OAI21(NAND3()),XOR2())",
+    "lines": null
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 45"
+    ],
+    "signature": "NAND2(AOI21(INV(NOR2()),NAND3(),XNOR2()),AOI21(INV(NOR2()),NAND3(),XNOR2()))",
+    "lines": [
+     "AOI21 n35",
+     "AOI21 n36",
+     "INV n12",
+     "INV n24",
+     "NAND2 n38",
+     "NAND3 n15",
+     "NAND3 n20",
+     "NOR2 n11",
+     "NOR2 n23",
+     "XNOR2 n33",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "my_tests/test_xor_xnor",
+   "source": "my_tests",
+   "nodes": 18,
+   "path": "tests/my_tests/test_xor_xnor.txt",
+   "map": {
+    "header": [
+     "AREA 24"
+    ],
+    "signature": "INV(AOI21(NAND2(INV()),NAND2(INV()),XNOR2()))",
+    "lines": [
+     "AOI21 t17",
+     "INV t12",
+     "INV t18",
+     "INV t9",
+     "NAND2 t11",
+     "NAND2 t14",
+     "XNOR2 t7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 24"
+    ],
+    "signature": "NAND2(NAND2(NAND2(INV()),NAND2(INV())),XOR2())",
+    "lines": [
+     "INV t12",
+     "INV t9",
+     "NAND2 t11",
+     "NAND2 t14",
+     "NAND2 t16",
+     "NAND2 t18",
+     "XOR2 t8"
+    ]
+   }
+  },
+  {
+   "name": "edge/single_inv",
+   "source": "edge",
+   "nodes": 1,
+   "text": ".inputs a\n.node n1 INV a\n.root n1\n",
+   "map": {
+    "header": [
+     "AREA 2"
+    ],
+    "signature": "INV()",
+    "lines": [
+     "INV n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 1",
+     "AREA 2"
+    ],
+    "signature": "INV()",
+    "lines": [
+     "INV n1"
+    ]
+   }
+  },
+  {
+   "name": "edge/single_and",
+   "source": "edge",
+   "nodes": 1,
+   "text": ".inputs a b\n.node n1 AND2 a b\n.root n1\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   }
+  },
+  {
+   "name": "edge/and_same_input",
+   "source": "edge",
+   "nodes": 1,
+   "text": ".inputs a\n.node n1 AND2 a a\n.root n1\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   }
+  },
+  {
+   "name": "edge/nand_same_input",
+   "source": "edge",
+   "nodes": 2,
+   "text": ".inputs a\n.node n1 AND2 a a\n.node n2 INV n1\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 3"
+    ],
+    "signature": "NAND2()",
+    "lines": [
+     "NAND2 n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 1",
+     "AREA 3"
+    ],
+    "signature": "NAND2()",
+    "lines": [
+     "NAND2 n2"
+    ]
+   }
+  },
+  {
+   "name": "edge/double_inv",
+   "source": "edge",
+   "nodes": 2,
+   "text": ".inputs a\n.node n1 INV a\n.node n2 INV n1\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "edge/inv_chain_40",
+   "source": "edge",
+   "nodes": 40,
+   "text": ".inputs a\n.node n1 INV a\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV n4\n.node n6 INV n5\n.node n7 INV n6\n.node n8 INV n7\n.node n9 INV n8\n.node n10 INV n9\n.node n11 INV n10\n.node n12 INV n11\n.node n13 INV n12\n.node n14 INV n13\n.node n15 INV n14\n.node n16 INV n15\n.node n17 INV n16\n.node n18 INV n17\n.node n19 INV n18\n.node n20 INV n19\n.node n21 INV n20\n.node n22 INV n21\n.node n23 INV n22\n.node n24 INV n23\n.node n25 INV n24\n.node n26 INV n25\n.node n27 INV n26\n.node n28 INV n27\n.node n29 INV n28\n.node n30 INV n29\n.node n31 INV n30\n.node n32 INV n31\n.node n33 INV n32\n.node n34 INV n33\n.node n35 INV n34\n.node n36 INV n35\n.node n37 INV n36\n.node n38 INV n37\n.node n39 INV n38\n.node n40 INV n39\n.root n40\n",
+   "map": {
+    "header": [
+     "AREA 80"
+    ],
+    "signature": "INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV())))))))))))))))))))))))))))))))))))))))",
+    "lines": [
+     "INV n1",
+     "INV n10",
+     "INV n11",
+     "INV n12",
+     "INV n13",
+     "INV n14",
+     "INV n15",
+     "INV n16",
+     "INV n17",
+     "INV n18",
+     "INV n19",
+     "INV n2",
+     "INV n20",
+     "INV n21",
+     "INV n22",
+     "INV n23",
+     "INV n24",
+     "INV n25",
+     "INV n26",
+     "INV n27",
+     "INV n28",
+     "INV n29",
+     "INV n3",
+     "INV n30",
+     "INV n31",
+     "INV n32",
+     "INV n33",
+     "INV n34",
+     "INV n35",
+     "INV n36",
+     "INV n37",
+     "INV n38",
+     "INV n39",
+     "INV n4",
+     "INV n40",
+     "INV n5",
+     "INV n6",
+     "INV n7",
+     "INV n8",
+     "INV n9"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 40",
+     "AREA 80"
+    ],
+    "signature": "INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV(INV())))))))))))))))))))))))))))))))))))))))",
+    "lines": [
+     "INV n1",
+     "INV n10",
+     "INV n11",
+     "INV n12",
+     "INV n13",
+     "INV n14",
+     "INV n15",
+     "INV n16",
+     "INV n17",
+     "INV n18",
+     "INV n19",
+     "INV n2",
+     "INV n20",
+     "INV n21",
+     "INV n22",
+     "INV n23",
+     "INV n24",
+     "INV n25",
+     "INV n26",
+     "INV n27",
+     "INV n28",
+     "INV n29",
+     "INV n3",
+     "INV n30",
+     "INV n31",
+     "INV n32",
+     "INV n33",
+     "INV n34",
+     "INV n35",
+     "INV n36",
+     "INV n37",
+     "INV n38",
+     "INV n39",
+     "INV n4",
+     "INV n40",
+     "INV n5",
+     "INV n6",
+     "INV n7",
+     "INV n8",
+     "INV n9"
+    ]
+   }
+  },
+  {
+   "name": "edge/unused_inputs",
+   "source": "edge",
+   "nodes": 2,
+   "text": ".inputs a b c d e\n.node n1 AND2 a c\n.node n2 INV n1\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 3"
+    ],
+    "signature": "NAND2()",
+    "lines": [
+     "NAND2 n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 1",
+     "AREA 3"
+    ],
+    "signature": "NAND2()",
+    "lines": [
+     "NAND2 n2"
+    ]
+   }
+  },
+  {
+   "name": "edge/xor_same_input",
+   "source": "edge",
+   "nodes": 8,
+   "text": ".inputs a\n.node i1 INV a\n.node n1 AND2 a i1\n.node i2 INV n1\n.node i3 INV a\n.node n2 AND2 i3 a\n.node i4 INV n2\n.node n3 AND2 i2 i4\n.node r INV n3\n.root r\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 r"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 r"
+    ]
+   }
+  },
+  {
+   "name": "edge/all_late",
+   "source": "edge",
+   "nodes": 3,
+   "text": ".inputs a b c\n.arrival a 7\n.arrival b 7\n.arrival c 7\n.node n1 AND2 a b\n.node n2 AND2 n1 c\n.node n3 INV n2\n.root n3\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "NAND3()",
+    "lines": [
+     "NAND3 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 4"
+    ],
+    "signature": "NAND3()",
+    "lines": [
+     "NAND3 n3"
+    ]
+   }
+  },
+  {
+   "name": "edge/nodes_out_of_order",
+   "source": "edge",
+   "nodes": 4,
+   "text": ".inputs a b c\n.root n4\n.node n4 INV n3\n.node n3 AND2 n2 c\n.node n2 INV n1\n.node n1 AND2 a b\n",
+   "map": {
+    "header": [
+     "AREA 6"
+    ],
+    "signature": "NAND2(NAND2())",
+    "lines": [
+     "NAND2 n2",
+     "NAND2 n4"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 6"
+    ],
+    "signature": "NAND2(NAND2())",
+    "lines": [
+     "NAND2 n2",
+     "NAND2 n4"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_xnor",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 3\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/oai21",
+   "source": "edge",
+   "nodes": 6,
+   "text": ".inputs a b c\n.node i1 INV a\n.node i2 INV b\n.node n1 AND2 i1 i2\n.node i3 INV n1\n.node n2 AND2 i3 c\n.node r INV n2\n.root r\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "OAI21()",
+    "lines": [
+     "OAI21 r"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "OAI21()",
+    "lines": [
+     "OAI21 r"
+    ]
+   }
+  },
+  {
+   "name": "shape/nor2_of_nands",
+   "source": "edge",
+   "nodes": 7,
+   "text": ".inputs a b c d\n.node n1 AND2 a b\n.node n2 AND2 c d\n.node i1 INV n1\n.node i2 INV n2\n.node i3 INV i1\n.node i4 INV i2\n.node n3 AND2 i3 i4\n.root n3\n",
+   "map": {
+    "header": [
+     "AREA 9"
+    ],
+    "signature": "NOR2(NAND2(),NAND2())",
+    "lines": [
+     "NAND2 i1",
+     "NAND2 i2",
+     "NOR2 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 9"
+    ],
+    "signature": "NOR2(NAND2(),NAND2())",
+    "lines": [
+     "NAND2 i1",
+     "NAND2 i2",
+     "NOR2 n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_00",
+   "source": "generated",
+   "nodes": 2,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i0\n.node n2 INV n1\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_01",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i3 2\n.node n1 INV i0\n.node n2 INV n1\n.node n3 AND2 n2 i0\n.node n4 INV i0\n.node n5 INV n4\n.node n6 AND2 n3 n5\n.node n7 INV n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "NAND3(INV(INV()),INV(INV()))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n4",
+     "INV n5",
+     "NAND3 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 12"
+    ],
+    "signature": "NAND3(INV(INV()),INV(INV()))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n4",
+     "INV n5",
+     "NAND3 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_02",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i1\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV n4\n.node n6 AND2 n5 i0\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 14"
+    ],
+    "signature": "AND2(INV(INV(INV(INV(INV())))))",
+    "lines": [
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 14"
+    ],
+    "signature": "AND2(INV(INV(INV(INV(INV())))))",
+    "lines": [
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_03",
+   "source": "generated",
+   "nodes": 1,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 4\n.node n1 INV i3\n.root n1\n",
+   "map": {
+    "header": [
+     "AREA 2"
+    ],
+    "signature": "INV()",
+    "lines": [
+     "INV n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 1",
+     "AREA 2"
+    ],
+    "signature": "INV()",
+    "lines": [
+     "INV n1"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_04",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i2 5\n.node n1 AND2 i0 i1\n.node n2 INV n1\n.node n3 INV n2\n.node n4 AND2 i3 i1\n.node n5 AND2 i0 n4\n.node n6 AND2 n3 n5\n.node n7 AND2 n6 i3\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 21"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),INV(NAND2())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "INV n3",
+     "NAND2 n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 21"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),INV(NAND2())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "INV n3",
+     "NAND2 n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_05",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i2 1\n.arrival i3 3\n.node n1 INV i3\n.node n2 AND2 i3 i1\n.node n3 AND2 n1 n2\n.node n4 INV n3\n.node n5 INV i3\n.node n6 INV n5\n.node n7 INV n6\n.node n8 AND2 n4 n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 14"
+    ],
+    "signature": "AOI21(AND2(),INV(),INV(INV()))",
+    "lines": [
+     "AND2 n2",
+     "AOI21 n8",
+     "INV n1",
+     "INV n5",
+     "INV n6"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 14"
+    ],
+    "signature": "AOI21(AND2(),INV(),INV(INV()))",
+    "lines": [
+     "AND2 n2",
+     "AOI21 n8",
+     "INV n1",
+     "INV n5",
+     "INV n6"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_06",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i3 0\n.node n1 AND2 i3 i1\n.node n2 AND2 i3 n1\n.node n3 INV n2\n.node n4 AND2 i2 n3\n.node n5 AND2 i3 i2\n.node n6 AND2 n5 i0\n.node n7 AND2 n4 n6\n.node n8 AND2 n7 i1\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),AND2(NAND3())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "AND2 n8",
+     "NAND3 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),AND2(NAND3())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "AND2 n8",
+     "NAND3 n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_07",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i3 5\n.node n1 INV i0\n.node n2 AND2 i1 i0\n.node n3 AND2 n2 i2\n.node n4 AND2 n1 n3\n.node n5 AND2 i1 i3\n.node n6 AND2 n5 i1\n.node n7 AND2 n4 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 22"
+    ],
+    "signature": "NAND3(AND2(),AND2(AND2(AND2()),INV()))",
+    "lines": [
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4",
+     "AND2 n5",
+     "INV n1",
+     "NAND3 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 22"
+    ],
+    "signature": "NAND3(AND2(),AND2(AND2(AND2()),INV()))",
+    "lines": [
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4",
+     "AND2 n5",
+     "INV n1",
+     "NAND3 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_08",
+   "source": "generated",
+   "nodes": 3,
+   "text": ".inputs i0 i1\n.arrival i0 0\n.arrival i1 0\n.node n1 INV i0\n.node n2 INV n1\n.node n3 AND2 n2 i0\n.root n3\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "AND2(INV(INV()))",
+    "lines": [
+     "AND2 n3",
+     "INV n1",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 8"
+    ],
+    "signature": "AND2(INV(INV()))",
+    "lines": [
+     "AND2 n3",
+     "INV n1",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_09",
+   "source": "generated",
+   "nodes": 1,
+   "text": ".inputs i0 i1 i2\n.node n1 AND2 i0 i2\n.root n1\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_10",
+   "source": "generated",
+   "nodes": 2,
+   "text": ".inputs i0 i1 i2\n.arrival i1 4\n.arrival i2 5\n.node n1 INV i0\n.node n2 AND2 i0 n1\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 6"
+    ],
+    "signature": "AND2(INV())",
+    "lines": [
+     "AND2 n2",
+     "INV n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 6"
+    ],
+    "signature": "AND2(INV())",
+    "lines": [
+     "AND2 n2",
+     "INV n1"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_11",
+   "source": "generated",
+   "nodes": 2,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 4\n.arrival i2 6\n.node n1 INV i1\n.node n2 INV n1\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_12",
+   "source": "generated",
+   "nodes": 4,
+   "text": ".inputs i0 i1 i2\n.arrival i2 2\n.node n1 AND2 i1 i1\n.node n2 AND2 i0 n1\n.node n3 AND2 i2 n2\n.node n4 AND2 i0 n3\n.root n4\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "AND2(AND2(AND2(AND2())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 16"
+    ],
+    "signature": "AND2(AND2(AND2(AND2())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_13",
+   "source": "generated",
+   "nodes": 3,
+   "text": ".inputs i0 i1 i2\n.arrival i0 4\n.arrival i2 6\n.node n1 AND2 i1 i1\n.node n2 INV n1\n.node n3 INV n2\n.root n3\n",
+   "map": {
+    "header": [
+     "AREA 5"
+    ],
+    "signature": "INV(NAND2())",
+    "lines": [
+     "INV n3",
+     "NAND2 n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 5"
+    ],
+    "signature": "INV(NAND2())",
+    "lines": [
+     "INV n3",
+     "NAND2 n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_14",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2\n.node n1 AND2 i2 i2\n.node n2 AND2 n1 i0\n.node n3 INV n2\n.node n4 INV i2\n.node n5 AND2 n4 i2\n.node n6 AND2 i2 i2\n.node n7 INV n6\n.node n8 AND2 n5 n7\n.node n9 AND2 n3 n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 21"
+    ],
+    "signature": "AND2(AND2(AND2(INV()),NAND2()),NAND3())",
+    "lines": [
+     "AND2 n5",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n4",
+     "NAND2 n7",
+     "NAND3 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 21"
+    ],
+    "signature": "AND2(AND2(AND2(INV()),NAND2()),NAND3())",
+    "lines": [
+     "AND2 n5",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n4",
+     "NAND2 n7",
+     "NAND3 n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_15",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1\n.arrival i0 5\n.arrival i1 2\n.node n1 INV i0\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_16",
+   "source": "generated",
+   "nodes": 5,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 1\n.arrival i1 0\n.arrival i2 4\n.node n1 INV i0\n.node n2 AND2 i2 n1\n.node n3 AND2 i3 i0\n.node n4 INV n3\n.node n5 AND2 n2 n4\n.root n5\n",
+   "map": {
+    "header": [
+     "AREA 13"
+    ],
+    "signature": "AND2(AND2(INV()),NAND2())",
+    "lines": [
+     "AND2 n2",
+     "AND2 n5",
+     "INV n1",
+     "NAND2 n4"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 13"
+    ],
+    "signature": "AND2(AND2(INV()),NAND2())",
+    "lines": [
+     "AND2 n2",
+     "AND2 n5",
+     "INV n1",
+     "NAND2 n4"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_17",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1 i2\n.arrival i1 2\n.node n1 INV i2\n.node n2 INV n1\n.node n3 INV n2\n.node n4 AND2 i1 n3\n.node n5 AND2 i2 i2\n.node n6 AND2 n4 n5\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 18"
+    ],
+    "signature": "AND2(AND2(),AND2(INV(INV(INV()))))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 18"
+    ],
+    "signature": "AND2(AND2(),AND2(INV(INV(INV()))))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_18",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1\n.arrival i0 0\n.arrival i1 1\n.node n1 AND2 i0 i1\n.node n2 AND2 i0 i1\n.node n3 AND2 n1 n2\n.node n4 INV i0\n.node n5 INV n4\n.node n6 AND2 n3 n5\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "AND2(AND2(AND2(),AND2()),INV(INV()))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n6",
+     "INV n4",
+     "INV n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 20"
+    ],
+    "signature": "AND2(AND2(AND2(),AND2()),INV(INV()))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n6",
+     "INV n4",
+     "INV n5"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_19",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i0\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV i2\n.node n6 INV n5\n.node n7 AND2 n6 i0\n.node n8 AND2 n4 n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "NAND3(INV(INV()),INV(INV(INV(INV()))))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5",
+     "INV n6",
+     "NAND3 n9"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 19"
+    ],
+    "signature": "NAND2(AND2(INV(INV())),INV(INV(INV(INV()))))",
+    "lines": [
+     "AND2 n7",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5",
+     "INV n6",
+     "NAND2 n9"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_20",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.arrival i1 4\n.node n1 INV i1\n.node n2 AND2 i2 i2\n.node n3 INV n2\n.node n4 AND2 i2 n3\n.node n5 INV n4\n.node n6 INV n5\n.node n7 AND2 n1 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 9"
+    ],
+    "signature": "NOR2(NAND2(NAND2()))",
+    "lines": [
+     "NAND2 n3",
+     "NAND2 n5",
+     "NOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 9"
+    ],
+    "signature": "NOR2(NAND2(NAND2()))",
+    "lines": [
+     "NAND2 n3",
+     "NAND2 n5",
+     "NOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_21",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1\n.arrival i0 3\n.node n1 AND2 i1 i0\n.node n2 INV i0\n.node n3 INV n2\n.node n4 AND2 n1 n3\n.node n5 INV n4\n.node n6 AND2 i0 n5\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "AND2(NAND3(INV(INV())))",
+    "lines": [
+     "AND2 n6",
+     "INV n2",
+     "INV n3",
+     "NAND3 n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 15"
+    ],
+    "signature": "AND2(NAND2(AND2(),INV(INV())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n6",
+     "INV n2",
+     "INV n3",
+     "NAND2 n5"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_22",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2\n.arrival i2 0\n.node n1 AND2 i0 i2\n.node n2 AND2 n1 i0\n.node n3 AND2 i1 n2\n.node n4 INV n3\n.node n5 AND2 i2 i0\n.node n6 AND2 i2 n5\n.node n7 INV n6\n.node n8 INV n7\n.node n9 AND2 n4 n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "AOI21(AND2(AND2()),NAND3())",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AOI21 n9",
+     "NAND3 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 16"
+    ],
+    "signature": "AOI21(AND2(AND2()),NAND3())",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AOI21 n9",
+     "NAND3 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_23",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.arrival i2 2\n.node n1 INV i1\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 AND2 n4 i0\n.node n6 AND2 n5 i2\n.node n7 INV n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "NAND3(INV(INV(INV(INV()))))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "NAND3 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 12"
+    ],
+    "signature": "NAND3(INV(INV(INV(INV()))))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "NAND3 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_24",
+   "source": "generated",
+   "nodes": 5,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 4\n.arrival i1 0\n.node n1 AND2 i1 i0\n.node n2 AND2 i3 n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV n4\n.root n5\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "INV(INV(NAND3()))",
+    "lines": [
+     "INV n4",
+     "INV n5",
+     "NAND3 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 8"
+    ],
+    "signature": "INV(INV(NAND3()))",
+    "lines": [
+     "INV n4",
+     "INV n5",
+     "NAND3 n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_25",
+   "source": "generated",
+   "nodes": 1,
+   "text": ".inputs i0 i1 i2\n.arrival i0 1\n.arrival i2 0\n.node n1 INV i1\n.root n1\n",
+   "map": {
+    "header": [
+     "AREA 2"
+    ],
+    "signature": "INV()",
+    "lines": [
+     "INV n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 1",
+     "AREA 2"
+    ],
+    "signature": "INV()",
+    "lines": [
+     "INV n1"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_26",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1 i2\n.arrival i0 4\n.arrival i1 2\n.node n1 INV i1\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 AND2 i1 n4\n.node n6 INV n5\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 11"
+    ],
+    "signature": "NAND2(INV(INV(INV(INV()))))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "NAND2 n6"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 11"
+    ],
+    "signature": "NAND2(INV(INV(INV(INV()))))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "NAND2 n6"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_27",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 5\n.node n1 INV i1\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_28",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1\n.arrival i1 0\n.node n1 INV i1\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 n2 n3\n.node n5 INV n4\n.node n6 INV n5\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "INV(NAND3(INV(),INV()))",
+    "lines": [
+     "INV n1",
+     "INV n3",
+     "INV n6",
+     "NAND3 n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 10"
+    ],
+    "signature": "INV(NAND3(INV(),INV()))",
+    "lines": [
+     "INV n1",
+     "INV n3",
+     "INV n6",
+     "NAND3 n5"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_29",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1 i2\n.arrival i1 4\n.node n1 INV i1\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV i1\n.node n5 AND2 i1 n4\n.node n6 AND2 n3 n5\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "AND2(AND2(INV()),INV(INV(INV())))",
+    "lines": [
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 16"
+    ],
+    "signature": "AND2(AND2(INV()),INV(INV(INV())))",
+    "lines": [
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_30",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i0 5\n.arrival i1 2\n.node n1 INV i0\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_31",
+   "source": "generated",
+   "nodes": 10,
+   "text": ".inputs i0 i1 i2\n.arrival i1 0\n.arrival i2 1\n.node n1 INV i0\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV i0\n.node n5 AND2 i2 i2\n.node n6 AND2 n4 n5\n.node n7 AND2 n3 n6\n.node n8 INV i0\n.node n9 INV n8\n.node n10 AND2 n7 n9\n.root n10\n",
+   "map": {
+    "header": [
+     "AREA 28"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(),INV()),INV(INV(INV()))),INV(INV()))",
+    "lines": [
+     "AND2 n10",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n8",
+     "INV n9"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 28"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(),INV()),INV(INV(INV()))),INV(INV()))",
+    "lines": [
+     "AND2 n10",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n8",
+     "INV n9"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_32",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1\n.arrival i0 3\n.arrival i1 2\n.node n1 AND2 i0 i0\n.node n2 AND2 i1 n1\n.node n3 AND2 i1 i1\n.node n4 AND2 i1 n3\n.node n5 INV n4\n.node n6 INV n5\n.node n7 INV n6\n.node n8 AND2 n2 n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "AND2(AND2(AND2()),INV(INV(NAND3())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n8",
+     "INV n6",
+     "INV n7",
+     "NAND3 n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 20"
+    ],
+    "signature": "AND2(AND2(AND2()),INV(INV(NAND3())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n8",
+     "INV n6",
+     "INV n7",
+     "NAND3 n5"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_33",
+   "source": "generated",
+   "nodes": 5,
+   "text": ".inputs i0 i1\n.arrival i0 4\n.arrival i1 3\n.node n1 INV i1\n.node n2 INV i1\n.node n3 AND2 i1 n2\n.node n4 INV n3\n.node n5 AND2 n1 n4\n.root n5\n",
+   "map": {
+    "header": [
+     "AREA 6"
+    ],
+    "signature": "AOI21(INV())",
+    "lines": [
+     "AOI21 n5",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 6"
+    ],
+    "signature": "AOI21(INV())",
+    "lines": [
+     "AOI21 n5",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_34",
+   "source": "generated",
+   "nodes": 2,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 0\n.node n1 AND2 i2 i3\n.node n2 AND2 n1 i2\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "AND2(AND2())",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 8"
+    ],
+    "signature": "AND2(AND2())",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_35",
+   "source": "generated",
+   "nodes": 3,
+   "text": ".inputs i0 i1 i2\n.arrival i1 1\n.arrival i2 4\n.node n1 INV i0\n.node n2 INV n1\n.node n3 AND2 n2 i2\n.root n3\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "AND2(INV(INV()))",
+    "lines": [
+     "AND2 n3",
+     "INV n1",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 8"
+    ],
+    "signature": "AND2(INV(INV()))",
+    "lines": [
+     "AND2 n3",
+     "INV n1",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_36",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1\n.arrival i1 2\n.node n1 INV i1\n.node n2 AND2 n1 i0\n.node n3 INV n2\n.node n4 AND2 n3 i0\n.node n5 AND2 i0 i1\n.node n6 AND2 i0 n5\n.node n7 AND2 n6 i1\n.node n8 AND2 n4 n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 21"
+    ],
+    "signature": "NAND3(AND2(AND2()),AND2(NAND2(INV())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "NAND2 n3",
+     "NAND3 n9"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 21"
+    ],
+    "signature": "NAND3(AND2(AND2()),AND2(NAND2(INV())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "NAND2 n3",
+     "NAND3 n9"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_37",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 4\n.arrival i1 4\n.arrival i2 5\n.node n1 INV i3\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 i3 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_38",
+   "source": "generated",
+   "nodes": 3,
+   "text": ".inputs i0 i1 i2\n.arrival i0 4\n.node n1 INV i0\n.node n2 INV n1\n.node n3 INV n2\n.root n3\n",
+   "map": {
+    "header": [
+     "AREA 6"
+    ],
+    "signature": "INV(INV(INV()))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 6"
+    ],
+    "signature": "INV(INV(INV()))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_39",
+   "source": "generated",
+   "nodes": 5,
+   "text": ".inputs i0 i1 i2\n.arrival i2 4\n.node n1 INV i0\n.node n2 AND2 i0 i0\n.node n3 INV n2\n.node n4 INV n3\n.node n5 AND2 n1 n4\n.root n5\n",
+   "map": {
+    "header": [
+     "AREA 6"
+    ],
+    "signature": "NOR2(NAND2())",
+    "lines": [
+     "NAND2 n3",
+     "NOR2 n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 6"
+    ],
+    "signature": "NOR2(NAND2())",
+    "lines": [
+     "NAND2 n3",
+     "NOR2 n5"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_40",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 5\n.node n1 AND2 i0 i2\n.node n2 AND2 i1 n1\n.node n3 AND2 n2 i1\n.node n4 INV n3\n.node n5 INV n4\n.node n6 AND2 n5 i0\n.node n7 INV n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 13"
+    ],
+    "signature": "NAND2(INV(NAND3(AND2())))",
+    "lines": [
+     "AND2 n1",
+     "INV n5",
+     "NAND2 n7",
+     "NAND3 n4"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 11",
+     "AREA 13"
+    ],
+    "signature": "NAND2(INV(NAND3(AND2())))",
+    "lines": [
+     "AND2 n1",
+     "INV n5",
+     "NAND2 n7",
+     "NAND3 n4"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_41",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1\n.node n1 INV i0\n.node n2 INV n1\n.node n3 INV i1\n.node n4 INV n3\n.node n5 AND2 n2 n4\n.node n6 INV n5\n.node n7 INV n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 11"
+    ],
+    "signature": "INV(INV(NOR2(INV(),INV())))",
+    "lines": [
+     "INV n1",
+     "INV n3",
+     "INV n6",
+     "INV n7",
+     "NOR2 n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 13"
+    ],
+    "signature": "INV(NAND2(INV(INV()),INV(INV())))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n7",
+     "NAND2 n6"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_42",
+   "source": "generated",
+   "nodes": 3,
+   "text": ".inputs i0 i1\n.node n1 INV i1\n.node n2 INV n1\n.node n3 AND2 n2 i0\n.root n3\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "AND2(INV(INV()))",
+    "lines": [
+     "AND2 n3",
+     "INV n1",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 8"
+    ],
+    "signature": "AND2(INV(INV()))",
+    "lines": [
+     "AND2 n3",
+     "INV n1",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_43",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1 i2\n.arrival i0 3\n.arrival i2 5\n.node n1 INV i0\n.node n2 AND2 n1 i2\n.node n3 AND2 n2 i0\n.node n4 INV n3\n.node n5 INV n4\n.node n6 AND2 i1 n5\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "AND2(INV(NAND3(INV())))",
+    "lines": [
+     "AND2 n6",
+     "INV n1",
+     "INV n5",
+     "NAND3 n4"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 10",
+     "AREA 12"
+    ],
+    "signature": "AND2(INV(NAND3(INV())))",
+    "lines": [
+     "AND2 n6",
+     "INV n1",
+     "INV n5",
+     "NAND3 n4"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_44",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2\n.arrival i0 6\n.node n1 INV i1\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 AND2 i2 i2\n.node n9 AND2 n7 n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "AND2(AND2(),XNOR2())",
+    "lines": [
+     "AND2 n8",
+     "AND2 n9",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 16"
+    ],
+    "signature": "AND2(AND2(),XNOR2())",
+    "lines": [
+     "AND2 n8",
+     "AND2 n9",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_45",
+   "source": "generated",
+   "nodes": 5,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i1\n.node n2 INV i1\n.node n3 AND2 n1 n2\n.node n4 AND2 n3 i0\n.node n5 INV n4\n.root n5\n",
+   "map": {
+    "header": [
+     "AREA 6"
+    ],
+    "signature": "NAND2(NOR2())",
+    "lines": [
+     "NAND2 n5",
+     "NOR2 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 6"
+    ],
+    "signature": "NAND2(NOR2())",
+    "lines": [
+     "NAND2 n5",
+     "NOR2 n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_46",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2\n.arrival i0 6\n.node n1 INV i1\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 10",
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_47",
+   "source": "generated",
+   "nodes": 1,
+   "text": ".inputs i0 i1 i2\n.node n1 AND2 i2 i0\n.root n1\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_48",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1\n.arrival i0 6\n.node n1 AND2 i1 i0\n.node n2 INV i1\n.node n3 INV i0\n.node n4 INV n3\n.node n5 AND2 n2 n4\n.node n6 INV n5\n.node n7 INV n6\n.node n8 AND2 n1 n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 13"
+    ],
+    "signature": "NAND3(INV(INV(NOR2(INV()))))",
+    "lines": [
+     "INV n3",
+     "INV n6",
+     "INV n7",
+     "NAND3 n9",
+     "NOR2 n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 11",
+     "AREA 18"
+    ],
+    "signature": "NAND2(AND2(),INV(NAND2(INV(),INV(INV()))))",
+    "lines": [
+     "AND2 n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n7",
+     "NAND2 n6",
+     "NAND2 n9"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_49",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1\n.arrival i1 5\n.node n1 AND2 i0 i1\n.node n2 AND2 i0 n1\n.node n3 AND2 n2 i0\n.node n4 INV i0\n.node n5 AND2 n3 n4\n.node n6 INV i0\n.node n7 INV n6\n.node n8 AND2 n5 n7\n.node n9 AND2 n8 i1\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 30"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(AND2(AND2())),INV()),INV(INV())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n5",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n4",
+     "INV n6",
+     "INV n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 17",
+     "AREA 30"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(AND2(AND2())),INV()),INV(INV())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n5",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n4",
+     "INV n6",
+     "INV n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_00",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i0 0\n.arrival i1 0\n.node n1 INV i4\n.node n2 AND2 i5 n1\n.node n3 INV i5\n.node n4 AND2 i4 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_01",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i0 6\n.arrival i1 4\n.node n1 INV i1\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_02",
+   "source": "generated",
+   "nodes": 22,
+   "text": ".inputs i0 i1 i2\n.arrival i0 5\n.node n1 INV i0\n.node n2 INV n1\n.node n3 INV i1\n.node n4 AND2 n2 n3\n.node n5 INV i1\n.node n6 AND2 n5 i2\n.node n7 INV i2\n.node n8 AND2 n7 i1\n.node n9 INV n6\n.node n10 INV n8\n.node n11 AND2 n10 n9\n.node n12 INV n11\n.node n13 AND2 n4 n12\n.node n14 INV i1\n.node n15 AND2 n14 i0\n.node n16 INV i0\n.node n17 AND2 i1 n16\n.node n18 INV n15\n.node n19 INV n17\n.node n20 AND2 n19 n18\n.node n21 AND2 i2 n20\n.node n22 AND2 n13 n21\n.root n22\n",
+   "map": {
+    "header": [
+     "AREA 33"
+    ],
+    "signature": "AND2(AND2(NOR2(INV()),XOR2()),AND2(XNOR2()))",
+    "lines": [
+     "AND2 n13",
+     "AND2 n21",
+     "AND2 n22",
+     "INV n1",
+     "NOR2 n4",
+     "XNOR2 n20",
+     "XOR2 n12"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 12",
+     "AREA 33"
+    ],
+    "signature": "AND2(AND2(NOR2(INV()),XOR2()),AND2(XNOR2()))",
+    "lines": [
+     "AND2 n13",
+     "AND2 n21",
+     "AND2 n22",
+     "INV n1",
+     "NOR2 n4",
+     "XNOR2 n20",
+     "XOR2 n12"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_03",
+   "source": "generated",
+   "nodes": 15,
+   "text": ".inputs i0 i1 i2\n.arrival i2 1\n.node n1 INV i1\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 AND2 i1 i2\n.node n10 AND2 i1 n9\n.node n11 INV n10\n.node n12 INV n11\n.node n13 INV n12\n.node n14 INV n13\n.node n15 AND2 n8 n14\n.root n15\n",
+   "map": {
+    "header": [
+     "AREA 19"
+    ],
+    "signature": "NOR2(INV(INV(NAND3())),XNOR2())",
+    "lines": [
+     "INV n12",
+     "INV n13",
+     "NAND3 n11",
+     "NOR2 n15",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 19"
+    ],
+    "signature": "NOR2(INV(INV(NAND3())),XNOR2())",
+    "lines": [
+     "INV n12",
+     "INV n13",
+     "NAND3 n11",
+     "NOR2 n15",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_04",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2 i3\n.node n1 INV i1\n.node n2 AND2 i3 n1\n.node n3 INV i3\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_05",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i0 0\n.arrival i1 1\n.arrival i4 4\n.node n1 INV i2\n.node n2 AND2 n1 i5\n.node n3 INV i5\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_06",
+   "source": "generated",
+   "nodes": 10,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i3 3\n.node n1 INV i2\n.node n2 AND2 i3 n1\n.node n3 INV i3\n.node n4 AND2 i2 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.node n10 INV n9\n.root n10\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_07",
+   "source": "generated",
+   "nodes": 14,
+   "text": ".inputs i0 i1\n.node n1 INV i0\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 AND2 i0 i1\n.node n10 AND2 n9 i1\n.node n11 INV i1\n.node n12 AND2 n10 n11\n.node n13 INV n12\n.node n14 AND2 n8 n13\n.root n14\n",
+   "map": {
+    "header": [
+     "AREA 22"
+    ],
+    "signature": "AND2(NAND3(AND2(),INV()),XOR2())",
+    "lines": [
+     "AND2 n14",
+     "AND2 n9",
+     "INV n11",
+     "NAND3 n13",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 22"
+    ],
+    "signature": "AND2(NAND3(AND2(),INV()),XOR2())",
+    "lines": [
+     "AND2 n14",
+     "AND2 n9",
+     "INV n11",
+     "NAND3 n13",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_08",
+   "source": "generated",
+   "nodes": 32,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i1 3\n.arrival i2 0\n.node n1 AND2 i1 i3\n.node n2 INV n1\n.node n3 INV n2\n.node n4 AND2 i3 i1\n.node n5 INV n4\n.node n6 INV n5\n.node n7 AND2 i5 i1\n.node n8 INV i0\n.node n9 AND2 n8 i0\n.node n10 AND2 n9 i2\n.node n11 INV i5\n.node n12 AND2 n11 i3\n.node n13 INV i3\n.node n14 AND2 i5 n13\n.node n15 INV n12\n.node n16 INV n14\n.node n17 AND2 n16 n15\n.node n18 AND2 n10 n17\n.node n19 INV n18\n.node n20 INV n19\n.node n21 AND2 n7 n20\n.node n22 INV n21\n.node n23 AND2 n6 n22\n.node n24 INV n23\n.node n25 INV n24\n.node n26 INV n25\n.node n27 AND2 n3 n26\n.node n28 INV i0\n.node n29 INV n28\n.node n30 AND2 i0 n29\n.node n31 AND2 n27 n30\n.node n32 INV n31\n.root n32\n",
+   "map": {
+    "header": [
+     "AREA 48"
+    ],
+    "signature": "NAND3(INV(INV()),NOR2(INV(NAND2(INV(NAND2()),NAND3(INV(NAND3(AND2(INV()),XNOR2()))))),NAND2()))",
+    "lines": [
+     "AND2 n9",
+     "INV n20",
+     "INV n25",
+     "INV n28",
+     "INV n29",
+     "INV n6",
+     "INV n8",
+     "NAND2 n2",
+     "NAND2 n24",
+     "NAND2 n5",
+     "NAND3 n19",
+     "NAND3 n22",
+     "NAND3 n32",
+     "NOR2 n27",
+     "XNOR2 n17"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 12",
+     "AREA 54"
+    ],
+    "signature": "NAND2(AND2(INV(INV())),NOR2(INV(NAND2(INV(NAND2()),NAND2(AND2(),INV(NAND3(AND2(INV()),XNOR2()))))),NAND2()))",
+    "lines": [
+     "AND2 n30",
+     "AND2 n7",
+     "AND2 n9",
+     "INV n20",
+     "INV n25",
+     "INV n28",
+     "INV n29",
+     "INV n6",
+     "INV n8",
+     "NAND2 n2",
+     "NAND2 n22",
+     "NAND2 n24",
+     "NAND2 n32",
+     "NAND2 n5",
+     "NAND3 n19",
+     "NOR2 n27",
+     "XNOR2 n17"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_09",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i2 6\n.arrival i3 5\n.node n1 INV i1\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 AND2 n8 i3\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "AND2(XOR2())",
+    "lines": [
+     "AND2 n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 12"
+    ],
+    "signature": "AND2(XOR2())",
+    "lines": [
+     "AND2 n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_10",
+   "source": "generated",
+   "nodes": 17,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i1 2\n.arrival i4 2\n.node n1 INV i2\n.node n2 AND2 i2 i3\n.node n3 INV n2\n.node n4 AND2 n1 n3\n.node n5 INV n4\n.node n6 INV n5\n.node n7 AND2 n6 i5\n.node n8 INV n7\n.node n9 INV i4\n.node n10 INV n9\n.node n11 AND2 n10 i2\n.node n12 INV n11\n.node n13 INV i4\n.node n14 INV i1\n.node n15 AND2 n13 n14\n.node n16 AND2 n12 n15\n.node n17 AND2 n8 n16\n.root n17\n",
+   "map": {
+    "header": [
+     "AREA 29"
+    ],
+    "signature": "AND2(AND2(NAND2(INV(INV())),NOR2()),NAND2(INV(INV(AOI21()))))",
+    "lines": [
+     "AND2 n16",
+     "AND2 n17",
+     "AOI21 n4",
+     "INV n10",
+     "INV n5",
+     "INV n6",
+     "INV n9",
+     "NAND2 n12",
+     "NAND2 n8",
+     "NOR2 n15"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 29"
+    ],
+    "signature": "AND2(AND2(NAND2(INV(INV())),NOR2()),NAND2(INV(INV(AOI21()))))",
+    "lines": [
+     "AND2 n16",
+     "AND2 n17",
+     "AOI21 n4",
+     "INV n10",
+     "INV n5",
+     "INV n6",
+     "INV n9",
+     "NAND2 n12",
+     "NAND2 n8",
+     "NOR2 n15"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_11",
+   "source": "generated",
+   "nodes": 10,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i0 5\n.arrival i1 2\n.arrival i3 3\n.node n1 INV i3\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 n3 i3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.node n10 INV n9\n.root n10\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_12",
+   "source": "generated",
+   "nodes": 10,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 0\n.arrival i1 0\n.node n1 INV i1\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV n8\n.node n10 INV n9\n.root n10\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_13",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i0 0\n.arrival i3 4\n.node n1 INV i5\n.node n2 AND2 n1 i4\n.node n3 INV i4\n.node n4 AND2 n3 i5\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_14",
+   "source": "generated",
+   "nodes": 12,
+   "text": ".inputs i0 i1 i2\n.arrival i1 4\n.node n1 INV i2\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 i2 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 AND2 i2 i1\n.node n9 INV n8\n.node n10 INV n9\n.node n11 AND2 n7 n10\n.node n12 INV n11\n.root n12\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "NAND2(INV(NAND2()),XNOR2())",
+    "lines": [
+     "INV n10",
+     "NAND2 n12",
+     "NAND2 n9",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 16"
+    ],
+    "signature": "NAND2(INV(NAND2()),XNOR2())",
+    "lines": [
+     "INV n10",
+     "NAND2 n12",
+     "NAND2 n9",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_15",
+   "source": "generated",
+   "nodes": 13,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i0 3\n.arrival i3 4\n.node n1 INV i2\n.node n2 AND2 i1 n1\n.node n3 AND2 i4 i4\n.node n4 AND2 n2 n3\n.node n5 INV i1\n.node n6 AND2 n5 i2\n.node n7 INV i2\n.node n8 AND2 n7 i1\n.node n9 INV n6\n.node n10 INV n8\n.node n11 AND2 n9 n10\n.node n12 INV n11\n.node n13 AND2 n4 n12\n.root n13\n",
+   "map": {
+    "header": [
+     "AREA 26"
+    ],
+    "signature": "AND2(AND2(AND2(),AND2(INV())),XOR2())",
+    "lines": [
+     "AND2 n13",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4",
+     "INV n1",
+     "XOR2 n12"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 26"
+    ],
+    "signature": "AND2(AND2(AND2(),AND2(INV())),XOR2())",
+    "lines": [
+     "AND2 n13",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4",
+     "INV n1",
+     "XOR2 n12"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_16",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i3 1\n.node n1 INV i4\n.node n2 AND2 n1 i2\n.node n3 INV i2\n.node n4 AND2 i4 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_17",
+   "source": "generated",
+   "nodes": 10,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i3 1\n.node n1 INV i3\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 i3 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV n8\n.node n10 INV n9\n.root n10\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_18",
+   "source": "generated",
+   "nodes": 21,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 5\n.arrival i3 3\n.node n1 INV i1\n.node n2 AND2 n1 i3\n.node n3 INV i3\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV i1\n.node n10 AND2 n9 i2\n.node n11 INV i2\n.node n12 AND2 i1 n11\n.node n13 INV n10\n.node n14 INV n12\n.node n15 AND2 n14 n13\n.node n16 AND2 i0 i0\n.node n17 INV n16\n.node n18 INV n17\n.node n19 AND2 n15 n18\n.node n20 AND2 n8 n19\n.node n21 INV n20\n.root n21\n",
+   "map": {
+    "header": [
+     "AREA 25"
+    ],
+    "signature": "NAND3(INV(NAND2()),XNOR2(),XOR2())",
+    "lines": [
+     "INV n18",
+     "NAND2 n17",
+     "NAND3 n21",
+     "XNOR2 n15",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 10",
+     "AREA 25"
+    ],
+    "signature": "NAND3(INV(NAND2()),XNOR2(),XOR2())",
+    "lines": [
+     "INV n18",
+     "NAND2 n17",
+     "NAND3 n21",
+     "XNOR2 n15",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_19",
+   "source": "generated",
+   "nodes": 32,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i0 6\n.arrival i2 1\n.arrival i4 2\n.node n1 INV i3\n.node n2 AND2 i4 n1\n.node n3 INV i4\n.node n4 AND2 n3 i3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV i2\n.node n10 AND2 n9 i4\n.node n11 INV i4\n.node n12 AND2 i2 n11\n.node n13 INV n10\n.node n14 INV n12\n.node n15 AND2 n14 n13\n.node n16 INV n15\n.node n17 INV n16\n.node n18 AND2 n8 n17\n.node n19 INV i2\n.node n20 AND2 n19 i0\n.node n21 INV n20\n.node n22 INV n21\n.node n23 AND2 n22 i2\n.node n24 INV n23\n.node n25 AND2 i0 i0\n.node n26 AND2 n25 i4\n.node n27 INV i1\n.node n28 AND2 n26 n27\n.node n29 INV n28\n.node n30 INV n29\n.node n31 AND2 n24 n30\n.node n32 AND2 n18 n31\n.root n32\n",
+   "map": {
+    "header": [
+     "AREA 44"
+    ],
+    "signature": "AND2(AOI21(INV(NAND2(INV())),NAND3(AND2(),INV())),NOR2(XNOR2(),XOR2()))",
+    "lines": [
+     "AND2 n25",
+     "AND2 n32",
+     "AOI21 n31",
+     "INV n19",
+     "INV n22",
+     "INV n27",
+     "NAND2 n21",
+     "NAND3 n29",
+     "NOR2 n18",
+     "XNOR2 n7",
+     "XOR2 n16"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 14",
+     "AREA 44"
+    ],
+    "signature": "AND2(AOI21(INV(NAND2(INV())),NAND3(AND2(),INV())),NOR2(XNOR2(),XOR2()))",
+    "lines": [
+     "AND2 n25",
+     "AND2 n32",
+     "AOI21 n31",
+     "INV n19",
+     "INV n22",
+     "INV n27",
+     "NAND2 n21",
+     "NAND3 n29",
+     "NOR2 n18",
+     "XNOR2 n7",
+     "XOR2 n16"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_20",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3 i4\n.node n1 INV i4\n.node n2 AND2 i3 n1\n.node n3 INV i3\n.node n4 AND2 i4 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_21",
+   "source": "generated",
+   "nodes": 34,
+   "text": ".inputs i0 i1 i2\n.arrival i0 6\n.arrival i1 0\n.arrival i2 0\n.node n1 INV i0\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV i0\n.node n10 AND2 i2 i1\n.node n11 AND2 n9 n10\n.node n12 AND2 i1 n11\n.node n13 AND2 i1 i2\n.node n14 INV n13\n.node n15 AND2 i2 n14\n.node n16 INV n15\n.node n17 INV n16\n.node n18 AND2 n12 n17\n.node n19 INV n18\n.node n20 AND2 n8 n19\n.node n21 INV n20\n.node n22 INV i0\n.node n23 AND2 i2 n22\n.node n24 INV n23\n.node n25 INV i2\n.node n26 AND2 n25 i1\n.node n27 INV i1\n.node n28 AND2 i2 n27\n.node n29 INV n26\n.node n30 INV n28\n.node n31 AND2 n30 n29\n.node n32 INV n31\n.node n33 AND2 n24 n32\n.node n34 AND2 n21 n33\n.root n34\n",
+   "map": {
+    "header": [
+     "AREA 51"
+    ],
+    "signature": "AND2(AOI21(INV(),XNOR2()),NAND2(NAND3(AND2(AND2(),INV()),INV(NAND2(NAND2()))),XOR2()))",
+    "lines": [
+     "AND2 n10",
+     "AND2 n11",
+     "AND2 n34",
+     "AOI21 n33",
+     "INV n17",
+     "INV n22",
+     "INV n9",
+     "NAND2 n14",
+     "NAND2 n16",
+     "NAND2 n21",
+     "NAND3 n19",
+     "XNOR2 n31",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 14",
+     "AREA 51"
+    ],
+    "signature": "AND2(AOI21(INV(),XNOR2()),NAND2(NAND3(AND2(AND2(),INV()),INV(NAND2(NAND2()))),XOR2()))",
+    "lines": [
+     "AND2 n10",
+     "AND2 n11",
+     "AND2 n34",
+     "AOI21 n33",
+     "INV n17",
+     "INV n22",
+     "INV n9",
+     "NAND2 n14",
+     "NAND2 n16",
+     "NAND2 n21",
+     "NAND3 n19",
+     "XNOR2 n31",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_22",
+   "source": "generated",
+   "nodes": 10,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 0\n.arrival i3 6\n.node n1 INV i0\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.node n10 INV n9\n.root n10\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_23",
+   "source": "generated",
+   "nodes": 16,
+   "text": ".inputs i0 i1 i2\n.arrival i1 2\n.arrival i2 1\n.node n1 INV i1\n.node n2 INV n1\n.node n3 AND2 i1 n2\n.node n4 INV n3\n.node n5 AND2 i1 i1\n.node n6 INV i0\n.node n7 AND2 n5 n6\n.node n8 INV i0\n.node n9 INV n8\n.node n10 INV n9\n.node n11 AND2 n7 n10\n.node n12 INV n11\n.node n13 INV n12\n.node n14 INV n13\n.node n15 INV n14\n.node n16 AND2 n4 n15\n.root n16\n",
+   "map": {
+    "header": [
+     "AREA 28"
+    ],
+    "signature": "AOI21(INV(INV()),INV(INV(NAND3(AND2(),INV(),INV(INV(INV()))))))",
+    "lines": [
+     "AND2 n5",
+     "AOI21 n16",
+     "INV n1",
+     "INV n10",
+     "INV n13",
+     "INV n14",
+     "INV n2",
+     "INV n6",
+     "INV n8",
+     "INV n9",
+     "NAND3 n12"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 10",
+     "AREA 28"
+    ],
+    "signature": "AOI21(INV(INV()),INV(INV(NAND3(AND2(),INV(),INV(INV(INV()))))))",
+    "lines": [
+     "AND2 n5",
+     "AOI21 n16",
+     "INV n1",
+     "INV n10",
+     "INV n13",
+     "INV n14",
+     "INV n2",
+     "INV n6",
+     "INV n8",
+     "INV n9",
+     "NAND3 n12"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_24",
+   "source": "generated",
+   "nodes": 16,
+   "text": ".inputs i0 i1\n.node n1 AND2 i0 i1\n.node n2 INV i0\n.node n3 AND2 i0 n2\n.node n4 INV i1\n.node n5 AND2 n4 i0\n.node n6 INV i0\n.node n7 AND2 n6 i1\n.node n8 INV n5\n.node n9 INV n7\n.node n10 AND2 n8 n9\n.node n11 INV n10\n.node n12 INV n11\n.node n13 AND2 n3 n12\n.node n14 AND2 n1 n13\n.node n15 INV n14\n.node n16 INV n15\n.root n16\n",
+   "map": {
+    "header": [
+     "AREA 26"
+    ],
+    "signature": "INV(NAND3(AND2(),AND2(INV()),INV(XOR2())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n3",
+     "INV n12",
+     "INV n16",
+     "INV n2",
+     "NAND3 n15",
+     "XOR2 n11"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 26"
+    ],
+    "signature": "INV(NAND3(AND2(),AND2(INV()),INV(XOR2())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n3",
+     "INV n12",
+     "INV n16",
+     "INV n2",
+     "NAND3 n15",
+     "XOR2 n11"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_25",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i2 4\n.arrival i4 4\n.node n1 INV i1\n.node n2 AND2 i4 n1\n.node n3 INV i4\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_26",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i1 3\n.arrival i3 2\n.arrival i4 3\n.node n1 INV i3\n.node n2 AND2 n1 i2\n.node n3 INV i2\n.node n4 AND2 n3 i3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_27",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i4 1\n.node n1 INV i4\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 i4 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_28",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i3 5\n.arrival i4 5\n.node n1 INV i0\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_29",
+   "source": "generated",
+   "nodes": 13,
+   "text": ".inputs i0 i1 i2\n.arrival i0 5\n.arrival i1 6\n.arrival i2 4\n.node n1 INV i2\n.node n2 INV i0\n.node n3 AND2 i2 n2\n.node n4 INV i2\n.node n5 AND2 n4 i0\n.node n6 INV n3\n.node n7 INV n5\n.node n8 AND2 n7 n6\n.node n9 AND2 n1 n8\n.node n10 AND2 n9 i0\n.node n11 AND2 i2 n10\n.node n12 INV n11\n.node n13 INV n12\n.root n13\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "INV(NAND3(AND2(INV(),XNOR2())))",
+    "lines": [
+     "AND2 n9",
+     "INV n1",
+     "INV n13",
+     "NAND3 n12",
+     "XNOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 13",
+     "AREA 20"
+    ],
+    "signature": "INV(NAND3(AND2(INV(),XNOR2())))",
+    "lines": [
+     "AND2 n9",
+     "INV n1",
+     "INV n13",
+     "NAND3 n12",
+     "XNOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_30",
+   "source": "generated",
+   "nodes": 14,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i2 2\n.arrival i3 1\n.arrival i4 2\n.node n1 INV i0\n.node n2 AND2 i3 n1\n.node n3 INV n2\n.node n4 AND2 i0 i1\n.node n5 AND2 i0 n4\n.node n6 AND2 n3 n5\n.node n7 INV i2\n.node n8 AND2 i4 n7\n.node n9 INV i4\n.node n10 AND2 n9 i2\n.node n11 INV n8\n.node n12 INV n10\n.node n13 AND2 n11 n12\n.node n14 AND2 n6 n13\n.root n14\n",
+   "map": {
+    "header": [
+     "AREA 29"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),NAND2(INV())),XNOR2())",
+    "lines": [
+     "AND2 n14",
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "NAND2 n3",
+     "XNOR2 n13"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 29"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),NAND2(INV())),XNOR2())",
+    "lines": [
+     "AND2 n14",
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "NAND2 n3",
+     "XNOR2 n13"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_31",
+   "source": "generated",
+   "nodes": 19,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i3 0\n.arrival i4 1\n.node n1 INV i0\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV i1\n.node n9 AND2 n8 i0\n.node n10 INV i0\n.node n11 AND2 n10 i1\n.node n12 INV n9\n.node n13 INV n11\n.node n14 AND2 n13 n12\n.node n15 INV n14\n.node n16 INV i4\n.node n17 INV n16\n.node n18 AND2 n15 n17\n.node n19 AND2 n7 n18\n.root n19\n",
+   "map": {
+    "header": [
+     "AREA 25"
+    ],
+    "signature": "AND2(NOR2(INV(),XNOR2()),XNOR2())",
+    "lines": [
+     "AND2 n19",
+     "INV n16",
+     "NOR2 n18",
+     "XNOR2 n14",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 28"
+    ],
+    "signature": "AND2(AOI21(INV(),NAND2(INV()),NAND2(INV())),XNOR2())",
+    "lines": [
+     "AND2 n19",
+     "AOI21 n18",
+     "INV n10",
+     "INV n16",
+     "INV n8",
+     "NAND2 n12",
+     "NAND2 n13",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_32",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i1 2\n.arrival i3 5\n.arrival i4 0\n.node n1 INV i2\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_33",
+   "source": "generated",
+   "nodes": 16,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i0 6\n.arrival i4 2\n.node n1 INV i1\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV i1\n.node n9 AND2 n8 i0\n.node n10 INV i0\n.node n11 AND2 i1 n10\n.node n12 INV n9\n.node n13 INV n11\n.node n14 AND2 n13 n12\n.node n15 INV n14\n.node n16 AND2 n7 n15\n.root n16\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n7",
+     "XOR2 n15"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 11",
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n7",
+     "XOR2 n15"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_34",
+   "source": "generated",
+   "nodes": 18,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 3\n.arrival i2 3\n.arrival i3 1\n.node n1 INV i2\n.node n2 INV n1\n.node n3 AND2 i1 i3\n.node n4 AND2 n2 n3\n.node n5 INV i0\n.node n6 AND2 n5 i2\n.node n7 INV n6\n.node n8 AND2 n4 n7\n.node n9 AND2 n8 i3\n.node n10 INV i3\n.node n11 AND2 n10 i1\n.node n12 INV i1\n.node n13 AND2 n12 i3\n.node n14 INV n11\n.node n15 INV n13\n.node n16 AND2 n14 n15\n.node n17 INV n16\n.node n18 AND2 n9 n17\n.root n18\n",
+   "map": {
+    "header": [
+     "AREA 37"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(AND2(),INV(INV())),NAND2(INV()))),XOR2())",
+    "lines": [
+     "AND2 n18",
+     "AND2 n3",
+     "AND2 n4",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n1",
+     "INV n2",
+     "INV n5",
+     "NAND2 n7",
+     "XOR2 n17"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 13",
+     "AREA 37"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(AND2(),INV(INV())),NAND2(INV()))),XOR2())",
+    "lines": [
+     "AND2 n18",
+     "AND2 n3",
+     "AND2 n4",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n1",
+     "INV n2",
+     "INV n5",
+     "NAND2 n7",
+     "XOR2 n17"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_35",
+   "source": "generated",
+   "nodes": 11,
+   "text": ".inputs i0 i1 i2\n.arrival i0 6\n.arrival i1 1\n.node n1 INV i1\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV i2\n.node n10 AND2 n8 n9\n.node n11 INV n10\n.root n11\n",
+   "map": {
+    "header": [
+     "AREA 13"
+    ],
+    "signature": "INV(NOR2(XNOR2()))",
+    "lines": [
+     "INV n11",
+     "NOR2 n10",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 13"
+    ],
+    "signature": "NAND2(INV(),XOR2())",
+    "lines": [
+     "INV n9",
+     "NAND2 n11",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_36",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 3\n.node n1 INV i3\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_37",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i1 5\n.arrival i5 0\n.node n1 INV i4\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i4\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_38",
+   "source": "generated",
+   "nodes": 28,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i0 2\n.arrival i2 6\n.arrival i4 5\n.node n1 AND2 i4 i1\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV i3\n.node n6 AND2 i1 n5\n.node n7 INV i1\n.node n8 AND2 n7 i3\n.node n9 INV n6\n.node n10 INV n8\n.node n11 AND2 n10 n9\n.node n12 INV n11\n.node n13 INV i3\n.node n14 AND2 n13 i2\n.node n15 AND2 i0 n14\n.node n16 AND2 n12 n15\n.node n17 AND2 n4 n16\n.node n18 AND2 i1 n17\n.node n19 INV i5\n.node n20 AND2 i5 n19\n.node n21 INV i5\n.node n22 AND2 n21 i5\n.node n23 INV n20\n.node n24 INV n22\n.node n25 AND2 n24 n23\n.node n26 INV n25\n.node n27 AND2 n18 n26\n.node n28 INV n27\n.root n28\n",
+   "map": {
+    "header": [
+     "AREA 45"
+    ],
+    "signature": "NAND3(AND2(AND2(AND2(AND2(INV())),XOR2()),INV(INV(NAND2()))),XOR2())",
+    "lines": [
+     "AND2 n14",
+     "AND2 n15",
+     "AND2 n16",
+     "AND2 n17",
+     "INV n13",
+     "INV n3",
+     "INV n4",
+     "NAND2 n2",
+     "NAND3 n28",
+     "XOR2 n12",
+     "XOR2 n26"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 16",
+     "AREA 45"
+    ],
+    "signature": "NAND3(AND2(AND2(AND2(AND2(INV())),XOR2()),INV(INV(NAND2()))),XOR2())",
+    "lines": [
+     "AND2 n14",
+     "AND2 n15",
+     "AND2 n16",
+     "AND2 n17",
+     "INV n13",
+     "INV n3",
+     "INV n4",
+     "NAND2 n2",
+     "NAND3 n28",
+     "XOR2 n12",
+     "XOR2 n26"
+    ]
+   }
+  },
+  {
+   "name": "gen/medium_39",
+   "source": "generated",
+   "nodes": 25,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i0 3\n.node n1 INV i0\n.node n2 AND2 i4 n1\n.node n3 INV i4\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV i0\n.node n9 AND2 i4 i2\n.node n10 INV n9\n.node n11 INV n10\n.node n12 AND2 n8 n11\n.node n13 INV i1\n.node n14 AND2 n13 i0\n.node n15 INV i0\n.node n16 AND2 n15 i1\n.node n17 INV n14\n.node n18 INV n16\n.node n19 AND2 n18 n17\n.node n20 INV n19\n.node n21 AND2 n20 i2\n.node n22 AND2 n12 n21\n.node n23 INV n22\n.node n24 AND2 n7 n23\n.node n25 INV n24\n.root n25\n",
+   "map": {
+    "header": [
+     "AREA 29"
+    ],
+    "signature": "NAND2(NAND3(NOR2(NAND2()),XOR2()),XNOR2())",
+    "lines": [
+     "NAND2 n10",
+     "NAND2 n25",
+     "NAND3 n23",
+     "NOR2 n12",
+     "XNOR2 n7",
+     "XOR2 n20"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 29"
+    ],
+    "signature": "NAND2(NAND3(NOR2(NAND2()),XOR2()),XNOR2())",
+    "lines": [
+     "NAND2 n10",
+     "NAND2 n25",
+     "NAND3 n23",
+     "NOR2 n12",
+     "XNOR2 n7",
+     "XOR2 n20"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_00",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 2\n.node n1 INV i0\n.node n2 AND2 n1 i2\n.node n3 INV i2\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_01",
+   "source": "generated",
+   "nodes": 13,
+   "text": ".inputs i0 i1\n.arrival i0 6\n.arrival i1 6\n.node n1 INV i0\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV i0\n.node n10 INV n9\n.node n11 INV n10\n.node n12 INV n11\n.node n13 AND2 n8 n12\n.root n13\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NOR2(INV(INV(INV())),XNOR2())",
+    "lines": [
+     "INV n10",
+     "INV n11",
+     "INV n9",
+     "NOR2 n13",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 11",
+     "AREA 17"
+    ],
+    "signature": "NOR2(INV(INV(INV())),XNOR2())",
+    "lines": [
+     "INV n10",
+     "INV n11",
+     "INV n9",
+     "NOR2 n13",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_02",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i0\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_03",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.arrival i0 2\n.arrival i1 0\n.arrival i2 2\n.node n1 INV i2\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 i2 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_04",
+   "source": "generated",
+   "nodes": 15,
+   "text": ".inputs i0 i1 i2\n.arrival i1 4\n.arrival i2 0\n.node n1 INV i0\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV i0\n.node n9 AND2 n8 i2\n.node n10 INV i2\n.node n11 AND2 i0 n10\n.node n12 INV n9\n.node n13 INV n11\n.node n14 AND2 n13 n12\n.node n15 AND2 n7 n14\n.root n15\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XNOR2())",
+    "lines": [
+     "AND2 n15",
+     "XNOR2 n14",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XNOR2())",
+    "lines": [
+     "AND2 n15",
+     "XNOR2 n14",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_05",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i2 2\n.node n1 INV i0\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_06",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i0 6\n.arrival i1 3\n.node n1 INV i0\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_07",
+   "source": "generated",
+   "nodes": 16,
+   "text": ".inputs i0 i1\n.arrival i0 2\n.node n1 INV i1\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV i1\n.node n10 AND2 i1 n9\n.node n11 INV i1\n.node n12 AND2 i1 n11\n.node n13 INV n10\n.node n14 INV n12\n.node n15 AND2 n14 n13\n.node n16 AND2 n8 n15\n.root n16\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n15",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n15",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_08",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1\n.node n1 INV i1\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_09",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i2 6\n.node n1 INV i2\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_10",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i0 3\n.arrival i2 0\n.node n1 INV i2\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 i2 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_11",
+   "source": "generated",
+   "nodes": 16,
+   "text": ".inputs i0 i1 i2\n.arrival i0 1\n.node n1 INV i0\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV i1\n.node n10 AND2 n9 i0\n.node n11 INV i0\n.node n12 AND2 n11 i1\n.node n13 INV n10\n.node n14 INV n12\n.node n15 AND2 n14 n13\n.node n16 AND2 n8 n15\n.root n16\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n15",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n15",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_12",
+   "source": "generated",
+   "nodes": 17,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 4\n.arrival i1 6\n.node n1 INV i1\n.node n2 AND2 i3 n1\n.node n3 INV i3\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV i3\n.node n9 INV i1\n.node n10 AND2 i2 n9\n.node n11 INV i2\n.node n12 AND2 n11 i1\n.node n13 INV n10\n.node n14 INV n12\n.node n15 AND2 n13 n14\n.node n16 AND2 n8 n15\n.node n17 AND2 n7 n16\n.root n17\n",
+   "map": {
+    "header": [
+     "AREA 26"
+    ],
+    "signature": "AND2(AND2(INV(),XNOR2()),XNOR2())",
+    "lines": [
+     "AND2 n16",
+     "AND2 n17",
+     "INV n8",
+     "XNOR2 n15",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 13",
+     "AREA 26"
+    ],
+    "signature": "AND2(AND2(INV(),XNOR2()),XNOR2())",
+    "lines": [
+     "AND2 n16",
+     "AND2 n17",
+     "INV n8",
+     "XNOR2 n15",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_13",
+   "source": "generated",
+   "nodes": 16,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 1\n.arrival i2 0\n.node n1 INV i2\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV i3\n.node n9 AND2 i2 n8\n.node n10 INV i2\n.node n11 AND2 n10 i3\n.node n12 INV n9\n.node n13 INV n11\n.node n14 AND2 n13 n12\n.node n15 INV n14\n.node n16 AND2 n7 n15\n.root n16\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n7",
+     "XOR2 n15"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n7",
+     "XOR2 n15"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_14",
+   "source": "generated",
+   "nodes": 13,
+   "text": ".inputs i0 i1\n.node n1 INV i0\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV i0\n.node n10 AND2 n9 i0\n.node n11 INV i1\n.node n12 AND2 n10 n11\n.node n13 AND2 n8 n12\n.root n13\n",
+   "map": {
+    "header": [
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(AND2(INV()),INV()),XOR2())",
+    "lines": [
+     "AND2 n10",
+     "AND2 n12",
+     "AND2 n13",
+     "INV n11",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(AND2(INV()),INV()),XOR2())",
+    "lines": [
+     "AND2 n10",
+     "AND2 n12",
+     "AND2 n13",
+     "INV n11",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_15",
+   "source": "generated",
+   "nodes": 16,
+   "text": ".inputs i0 i1\n.node n1 INV i0\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV i0\n.node n9 AND2 i1 n8\n.node n10 INV i1\n.node n11 AND2 i0 n10\n.node n12 INV n9\n.node n13 INV n11\n.node n14 AND2 n12 n13\n.node n15 INV n14\n.node n16 AND2 n7 n15\n.root n16\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n7",
+     "XOR2 n15"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 20"
+    ],
+    "signature": "AND2(XNOR2(),XOR2())",
+    "lines": [
+     "AND2 n16",
+     "XNOR2 n7",
+     "XOR2 n15"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_16",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i0\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_17",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.arrival i2 1\n.node n1 INV i1\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_18",
+   "source": "generated",
+   "nodes": 17,
+   "text": ".inputs i0 i1\n.arrival i0 5\n.node n1 AND2 i0 i1\n.node n2 INV n1\n.node n3 INV n2\n.node n4 AND2 i0 i1\n.node n5 AND2 n4 i1\n.node n6 AND2 i0 i0\n.node n7 INV n6\n.node n8 AND2 n5 n7\n.node n9 AND2 n3 n8\n.node n10 INV i1\n.node n11 AND2 n10 i0\n.node n12 INV i0\n.node n13 AND2 i1 n12\n.node n14 INV n11\n.node n15 INV n13\n.node n16 AND2 n14 n15\n.node n17 AND2 n9 n16\n.root n17\n",
+   "map": {
+    "header": [
+     "AREA 36"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(AND2()),NAND2()),INV(NAND2())),XNOR2())",
+    "lines": [
+     "AND2 n17",
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n3",
+     "NAND2 n2",
+     "NAND2 n7",
+     "XNOR2 n16"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 15",
+     "AREA 36"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(AND2()),NAND2()),INV(NAND2())),XNOR2())",
+    "lines": [
+     "AND2 n17",
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n3",
+     "NAND2 n2",
+     "NAND2 n7",
+     "XNOR2 n16"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_19",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i1 5\n.arrival i2 4\n.node n1 INV i1\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_20",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.arrival i0 6\n.node n1 INV i1\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_21",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.arrival i1 6\n.arrival i2 3\n.node n1 INV i2\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_22",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i2\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_23",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.arrival i0 2\n.arrival i1 2\n.arrival i2 2\n.node n1 INV i1\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/xor_heavy_24",
+   "source": "generated",
+   "nodes": 10,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 1\n.node n1 INV i3\n.node n2 AND2 n1 i2\n.node n3 INV i2\n.node n4 AND2 i3 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV i1\n.node n9 INV n8\n.node n10 AND2 n7 n9\n.root n10\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "AND2(INV(INV()),XNOR2())",
+    "lines": [
+     "AND2 n10",
+     "INV n8",
+     "INV n9",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 16"
+    ],
+    "signature": "AND2(INV(INV()),XNOR2())",
+    "lines": [
+     "AND2 n10",
+     "INV n8",
+     "INV n9",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_00",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i0\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_01",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4\n.node n1 INV i4\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i4 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_02",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4\n.node n1 INV i2\n.node n2 AND2 i3 n1\n.node n3 INV i3\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_03",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1\n.node n1 INV i1\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_04",
+   "source": "generated",
+   "nodes": 22,
+   "text": ".inputs i0 i1 i2 i3\n.node n1 INV i1\n.node n2 AND2 i2 n1\n.node n3 INV n2\n.node n4 AND2 i2 n3\n.node n5 INV i0\n.node n6 AND2 i0 i0\n.node n7 AND2 n5 n6\n.node n8 INV i0\n.node n9 AND2 i3 n8\n.node n10 INV n9\n.node n11 INV i3\n.node n12 INV n11\n.node n13 AND2 n10 n12\n.node n14 INV n13\n.node n15 INV n14\n.node n16 INV n15\n.node n17 INV n16\n.node n18 AND2 n7 n17\n.node n19 INV n18\n.node n20 AND2 i3 n19\n.node n21 INV n20\n.node n22 AND2 n4 n21\n.root n22\n",
+   "map": {
+    "header": [
+     "AREA 42"
+    ],
+    "signature": "AND2(AND2(NAND2(INV())),NAND2(NAND3(AND2(),INV(),INV(INV(INV(INV(AOI21(INV(),INV()))))))))",
+    "lines": [
+     "AND2 n22",
+     "AND2 n4",
+     "AND2 n6",
+     "AOI21 n13",
+     "INV n1",
+     "INV n11",
+     "INV n14",
+     "INV n15",
+     "INV n16",
+     "INV n17",
+     "INV n5",
+     "INV n8",
+     "NAND2 n21",
+     "NAND2 n3",
+     "NAND3 n19"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 10",
+     "AREA 47"
+    ],
+    "signature": "AND2(AND2(NAND2(INV())),NAND2(NAND2(AND2(AND2(),INV()),INV(INV(INV(NAND2(INV(INV()),NAND2(INV()))))))))",
+    "lines": [
+     "AND2 n22",
+     "AND2 n4",
+     "AND2 n6",
+     "AND2 n7",
+     "INV n1",
+     "INV n11",
+     "INV n12",
+     "INV n15",
+     "INV n16",
+     "INV n17",
+     "INV n5",
+     "INV n8",
+     "NAND2 n10",
+     "NAND2 n14",
+     "NAND2 n19",
+     "NAND2 n21",
+     "NAND2 n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_05",
+   "source": "generated",
+   "nodes": 17,
+   "text": ".inputs i0 i1 i2 i3 i4\n.node n1 INV i1\n.node n2 AND2 i3 n1\n.node n3 INV i3\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV i1\n.node n10 AND2 i3 n9\n.node n11 INV i3\n.node n12 AND2 n11 i1\n.node n13 INV n10\n.node n14 INV n12\n.node n15 AND2 n14 n13\n.node n16 INV n15\n.node n17 AND2 n8 n16\n.root n17\n",
+   "map": {
+    "header": [
+     "AREA 19"
+    ],
+    "signature": "NOR2(XNOR2(),XNOR2())",
+    "lines": [
+     "NOR2 n17",
+     "XNOR2 n15",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 19"
+    ],
+    "signature": "NOR2(XNOR2(),XNOR2())",
+    "lines": [
+     "NOR2 n17",
+     "XNOR2 n15",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_06",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1\n.node n1 INV i0\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_07",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i2\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_08",
+   "source": "generated",
+   "nodes": 20,
+   "text": ".inputs i0 i1 i2 i3 i4\n.node n1 INV i3\n.node n2 INV i3\n.node n3 AND2 n1 n2\n.node n4 INV n3\n.node n5 INV n4\n.node n6 INV i0\n.node n7 AND2 i3 n6\n.node n8 INV i3\n.node n9 AND2 i0 n8\n.node n10 INV n7\n.node n11 INV n9\n.node n12 AND2 n10 n11\n.node n13 INV n12\n.node n14 AND2 n5 n13\n.node n15 INV i3\n.node n16 INV n15\n.node n17 INV n16\n.node n18 INV n17\n.node n19 AND2 n14 n18\n.node n20 INV n19\n.root n20\n",
+   "map": {
+    "header": [
+     "AREA 27"
+    ],
+    "signature": "NAND2(INV(INV(INV(INV()))),NOR2(INV(NOR2()),XNOR2()))",
+    "lines": [
+     "INV n15",
+     "INV n16",
+     "INV n17",
+     "INV n18",
+     "INV n4",
+     "NAND2 n20",
+     "NOR2 n14",
+     "NOR2 n3",
+     "XNOR2 n12"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 32"
+    ],
+    "signature": "NAND2(AOI21(NAND2(INV()),NAND2(INV()),NAND2(INV(),INV())),INV(INV(INV(INV()))))",
+    "lines": [
+     "AOI21 n14",
+     "INV n1",
+     "INV n15",
+     "INV n16",
+     "INV n17",
+     "INV n18",
+     "INV n2",
+     "INV n6",
+     "INV n8",
+     "NAND2 n10",
+     "NAND2 n11",
+     "NAND2 n20",
+     "NAND2 n4"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_09",
+   "source": "generated",
+   "nodes": 13,
+   "text": ".inputs i0 i1\n.node n1 INV i1\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 AND2 i0 i1\n.node n10 INV n9\n.node n11 AND2 n8 n10\n.node n12 INV n11\n.node n13 INV n12\n.root n13\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "INV(INV(AOI21(XNOR2())))",
+    "lines": [
+     "AOI21 n11",
+     "INV n12",
+     "INV n13",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 16"
+    ],
+    "signature": "INV(NAND2(NAND2(),XOR2()))",
+    "lines": [
+     "INV n13",
+     "NAND2 n10",
+     "NAND2 n12",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_10",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2 i3\n.node n1 AND2 i2 i1\n.node n2 AND2 n1 i3\n.node n3 AND2 i3 n2\n.node n4 AND2 i3 n3\n.node n5 INV i1\n.node n6 INV i0\n.node n7 AND2 n5 n6\n.node n8 AND2 n4 n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 19"
+    ],
+    "signature": "NAND3(AND2(AND2(AND2())),NOR2())",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "NAND3 n9",
+     "NOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 19"
+    ],
+    "signature": "NAND3(AND2(AND2(AND2())),NOR2())",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "NAND3 n9",
+     "NOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_11",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3\n.node n1 INV i2\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_12",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2 i3\n.node n1 AND2 i1 i0\n.node n2 AND2 n1 i3\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV i3\n.node n6 AND2 i3 n5\n.node n7 AND2 n4 n6\n.node n8 INV i2\n.node n9 AND2 n7 n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 22"
+    ],
+    "signature": "AND2(AND2(AND2(INV()),INV(NAND3())),INV())",
+    "lines": [
+     "AND2 n6",
+     "AND2 n7",
+     "AND2 n9",
+     "INV n4",
+     "INV n5",
+     "INV n8",
+     "NAND3 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 22"
+    ],
+    "signature": "AND2(AND2(AND2(INV()),INV(NAND3())),INV())",
+    "lines": [
+     "AND2 n6",
+     "AND2 n7",
+     "AND2 n9",
+     "INV n4",
+     "INV n5",
+     "INV n8",
+     "NAND3 n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_13",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.node n1 INV i2\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/no_arrivals_14",
+   "source": "generated",
+   "nodes": 16,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i0\n.node n2 AND2 n1 i2\n.node n3 AND2 i2 n2\n.node n4 AND2 n3 i1\n.node n5 AND2 i2 i0\n.node n6 INV i0\n.node n7 AND2 n6 i1\n.node n8 INV i1\n.node n9 AND2 n8 i0\n.node n10 INV n7\n.node n11 INV n9\n.node n12 AND2 n10 n11\n.node n13 INV n12\n.node n14 AND2 n5 n13\n.node n15 AND2 n4 n14\n.node n16 INV n15\n.root n16\n",
+   "map": {
+    "header": [
+     "AREA 30"
+    ],
+    "signature": "NAND3(AND2(),AND2(AND2(AND2(INV()))),XOR2())",
+    "lines": [
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4",
+     "AND2 n5",
+     "INV n1",
+     "NAND3 n16",
+     "XOR2 n13"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 30"
+    ],
+    "signature": "NAND3(AND2(AND2(),XOR2()),AND2(AND2(INV())))",
+    "lines": [
+     "AND2 n14",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n5",
+     "INV n1",
+     "NAND3 n16",
+     "XOR2 n13"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_00",
+   "source": "generated",
+   "nodes": 10,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7 i8 i9\n.arrival i1 2\n.arrival i6 1\n.node n1 INV i0\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.node n10 INV n9\n.root n10\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_01",
+   "source": "generated",
+   "nodes": 25,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7 i8 i9 i10\n.arrival i1 6\n.arrival i2 5\n.arrival i4 2\n.arrival i7 3\n.arrival i8 1\n.arrival i9 0\n.arrival i10 5\n.node n1 INV i5\n.node n2 AND2 i4 n1\n.node n3 INV i4\n.node n4 AND2 i5 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV i6\n.node n10 AND2 i6 n9\n.node n11 AND2 i2 n10\n.node n12 AND2 i1 n11\n.node n13 INV n12\n.node n14 INV n13\n.node n15 INV i5\n.node n16 AND2 n15 i0\n.node n17 INV i0\n.node n18 AND2 i5 n17\n.node n19 INV n16\n.node n20 INV n18\n.node n21 AND2 n20 n19\n.node n22 AND2 n14 n21\n.node n23 INV n22\n.node n24 INV n23\n.node n25 AND2 n8 n24\n.root n25\n",
+   "map": {
+    "header": [
+     "AREA 34"
+    ],
+    "signature": "NOR2(NAND2(INV(NAND3(AND2(INV()))),XNOR2()),XNOR2())",
+    "lines": [
+     "AND2 n10",
+     "INV n14",
+     "INV n9",
+     "NAND2 n23",
+     "NAND3 n13",
+     "NOR2 n25",
+     "XNOR2 n21",
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 12",
+     "AREA 34"
+    ],
+    "signature": "NOR2(NAND2(INV(NAND3(AND2(INV()))),XNOR2()),XNOR2())",
+    "lines": [
+     "AND2 n10",
+     "INV n14",
+     "INV n9",
+     "NAND2 n23",
+     "NAND3 n13",
+     "NOR2 n25",
+     "XNOR2 n21",
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_02",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7\n.arrival i3 1\n.arrival i5 6\n.arrival i7 6\n.node n1 INV i5\n.node n2 AND2 n1 i6\n.node n3 INV i6\n.node n4 AND2 n3 i5\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_03",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7 i8\n.arrival i0 2\n.arrival i1 6\n.arrival i2 3\n.arrival i4 0\n.node n1 INV i2\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 n3 i2\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 10"
+    ],
+    "signature": "INV(XOR2())",
+    "lines": [
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_04",
+   "source": "generated",
+   "nodes": 22,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7 i8 i9 i10\n.arrival i0 0\n.arrival i6 2\n.node n1 INV i9\n.node n2 AND2 n1 i9\n.node n3 INV i9\n.node n4 AND2 n3 i9\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 AND2 i4 i0\n.node n9 INV n8\n.node n10 INV n9\n.node n11 INV n10\n.node n12 INV n11\n.node n13 AND2 n7 n12\n.node n14 INV i6\n.node n15 AND2 i5 n14\n.node n16 INV i5\n.node n17 AND2 n16 i6\n.node n18 INV n15\n.node n19 INV n17\n.node n20 AND2 n19 n18\n.node n21 INV n20\n.node n22 AND2 n13 n21\n.root n22\n",
+   "map": {
+    "header": [
+     "AREA 33"
+    ],
+    "signature": "AND2(AND2(INV(INV(INV(NAND2()))),XNOR2()),XOR2())",
+    "lines": [
+     "AND2 n13",
+     "AND2 n22",
+     "INV n10",
+     "INV n11",
+     "INV n12",
+     "NAND2 n9",
+     "XNOR2 n7",
+     "XOR2 n21"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 33"
+    ],
+    "signature": "AND2(AND2(INV(INV(INV(NAND2()))),XNOR2()),XOR2())",
+    "lines": [
+     "AND2 n13",
+     "AND2 n22",
+     "INV n10",
+     "INV n11",
+     "INV n12",
+     "NAND2 n9",
+     "XNOR2 n7",
+     "XOR2 n21"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_05",
+   "source": "generated",
+   "nodes": 10,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7 i8 i9\n.arrival i1 4\n.arrival i2 5\n.arrival i6 2\n.arrival i8 6\n.node n1 INV i8\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 i8 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.node n9 INV n8\n.node n10 INV n9\n.root n10\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 11",
+     "AREA 12"
+    ],
+    "signature": "INV(INV(XOR2()))",
+    "lines": [
+     "INV n10",
+     "INV n9",
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_06",
+   "source": "generated",
+   "nodes": 17,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7\n.arrival i1 1\n.arrival i2 2\n.arrival i3 5\n.arrival i5 0\n.arrival i7 6\n.node n1 AND2 i1 i1\n.node n2 AND2 n1 i6\n.node n3 INV n2\n.node n4 AND2 i0 n3\n.node n5 INV i4\n.node n6 INV n5\n.node n7 INV n6\n.node n8 INV n7\n.node n9 AND2 n4 n8\n.node n10 INV i7\n.node n11 AND2 i3 n10\n.node n12 INV i3\n.node n13 AND2 n12 i7\n.node n14 INV n11\n.node n15 INV n13\n.node n16 AND2 n14 n15\n.node n17 AND2 n9 n16\n.root n17\n",
+   "map": {
+    "header": [
+     "AREA 32"
+    ],
+    "signature": "AND2(AND2(AND2(NAND3()),INV(INV(INV(INV())))),XNOR2())",
+    "lines": [
+     "AND2 n17",
+     "AND2 n4",
+     "AND2 n9",
+     "INV n5",
+     "INV n6",
+     "INV n7",
+     "INV n8",
+     "NAND3 n3",
+     "XNOR2 n16"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 11",
+     "AREA 32"
+    ],
+    "signature": "AND2(AND2(AND2(NAND3()),INV(INV(INV(INV())))),XNOR2())",
+    "lines": [
+     "AND2 n17",
+     "AND2 n4",
+     "AND2 n9",
+     "INV n5",
+     "INV n6",
+     "INV n7",
+     "INV n8",
+     "NAND3 n3",
+     "XNOR2 n16"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_07",
+   "source": "generated",
+   "nodes": 22,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7 i8 i9\n.arrival i2 4\n.arrival i3 3\n.arrival i6 3\n.arrival i9 1\n.node n1 INV i0\n.node n2 INV n1\n.node n3 INV i7\n.node n4 AND2 n3 i3\n.node n5 INV i3\n.node n6 AND2 n5 i7\n.node n7 INV n4\n.node n8 INV n6\n.node n9 AND2 n7 n8\n.node n10 INV n9\n.node n11 AND2 i9 i0\n.node n12 INV n11\n.node n13 INV i2\n.node n14 INV n13\n.node n15 INV n14\n.node n16 AND2 i3 n15\n.node n17 INV n16\n.node n18 INV n17\n.node n19 AND2 n12 n18\n.node n20 INV n19\n.node n21 AND2 n10 n20\n.node n22 AND2 n2 n21\n.root n22\n",
+   "map": {
+    "header": [
+     "AREA 32"
+    ],
+    "signature": "AND2(INV(INV()),NOR2(AOI21(NAND2(INV(INV(INV())))),XNOR2()))",
+    "lines": [
+     "AND2 n22",
+     "AOI21 n19",
+     "INV n1",
+     "INV n13",
+     "INV n14",
+     "INV n15",
+     "INV n2",
+     "NAND2 n17",
+     "NOR2 n21",
+     "XNOR2 n9"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 13",
+     "AREA 34"
+    ],
+    "signature": "AND2(AOI21(INV(NAND2(INV(INV(INV())))),NAND2(),XNOR2()),INV(INV()))",
+    "lines": [
+     "AND2 n22",
+     "AOI21 n21",
+     "INV n1",
+     "INV n13",
+     "INV n14",
+     "INV n15",
+     "INV n18",
+     "INV n2",
+     "NAND2 n12",
+     "NAND2 n17",
+     "XNOR2 n9"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_08",
+   "source": "generated",
+   "nodes": 28,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7 i8 i9 i10 i11\n.arrival i1 3\n.arrival i2 5\n.arrival i4 5\n.arrival i5 5\n.arrival i6 2\n.arrival i7 1\n.arrival i10 5\n.arrival i11 6\n.node n1 AND2 i11 i5\n.node n2 AND2 i5 i10\n.node n3 AND2 n1 n2\n.node n4 INV n3\n.node n5 INV n4\n.node n6 INV n5\n.node n7 INV n6\n.node n8 INV i0\n.node n9 AND2 n7 n8\n.node n10 INV n9\n.node n11 INV n10\n.node n12 INV i8\n.node n13 AND2 n11 n12\n.node n14 AND2 i5 i0\n.node n15 INV n14\n.node n16 INV n15\n.node n17 INV n16\n.node n18 AND2 i4 i0\n.node n19 INV n18\n.node n20 INV n19\n.node n21 AND2 n17 n20\n.node n22 INV n21\n.node n23 AND2 n13 n22\n.node n24 INV n23\n.node n25 INV n24\n.node n26 INV i3\n.node n27 INV n26\n.node n28 AND2 n25 n27\n.root n28\n",
+   "map": {
+    "header": [
+     "AREA 37"
+    ],
+    "signature": "NOR2(INV(),OAI21(INV(NAND2()),NAND2(),NOR2(INV(NOR2(INV(INV(NAND3(AND2()))))))))",
+    "lines": null
+   },
+   "delay": {
+    "header": [
+     "DELAY 18",
+     "AREA 43"
+    ],
+    "signature": "NOR2(INV(),NAND2(INV(NOR2(INV(NAND2()),NAND2())),NOR2(NAND2(INV(),INV(INV(INV(NAND3(AND2()))))))))",
+    "lines": [
+     "AND2 n2",
+     "INV n16",
+     "INV n22",
+     "INV n26",
+     "INV n5",
+     "INV n6",
+     "INV n7",
+     "INV n8",
+     "NAND2 n10",
+     "NAND2 n15",
+     "NAND2 n19",
+     "NAND2 n24",
+     "NAND3 n4",
+     "NOR2 n13",
+     "NOR2 n21",
+     "NOR2 n28"
+    ]
+   }
+  },
+  {
+   "name": "gen/many_inputs_09",
+   "source": "generated",
+   "nodes": 27,
+   "text": ".inputs i0 i1 i2 i3 i4 i5 i6 i7 i8 i9 i10 i11\n.arrival i2 4\n.arrival i4 6\n.arrival i5 3\n.arrival i6 6\n.arrival i7 0\n.arrival i9 6\n.arrival i10 3\n.node n1 AND2 i11 i10\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV i0\n.node n6 AND2 i5 i11\n.node n7 INV n6\n.node n8 AND2 i6 n7\n.node n9 INV n8\n.node n10 INV n9\n.node n11 AND2 n5 n10\n.node n12 AND2 n4 n11\n.node n13 INV n12\n.node n14 INV i5\n.node n15 AND2 n13 n14\n.node n16 INV i10\n.node n17 AND2 n16 i3\n.node n18 INV i3\n.node n19 AND2 i10 n18\n.node n20 INV n17\n.node n21 INV n19\n.node n22 AND2 n20 n21\n.node n23 INV n22\n.node n24 INV i3\n.node n25 INV n24\n.node n26 AND2 n23 n25\n.node n27 AND2 n15 n26\n.root n27\n",
+   "map": {
+    "header": [
+     "AREA 37"
+    ],
+    "signature": "AND2(AOI21(INV(INV(NAND2())),NOR2(NAND2(NAND2()))),NOR2(INV(),XNOR2()))",
+    "lines": [
+     "AND2 n27",
+     "AOI21 n15",
+     "INV n24",
+     "INV n3",
+     "INV n4",
+     "NAND2 n2",
+     "NAND2 n7",
+     "NAND2 n9",
+     "NOR2 n11",
+     "NOR2 n26",
+     "XNOR2 n22"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 13",
+     "AREA 37"
+    ],
+    "signature": "AND2(AOI21(INV(INV(NAND2())),NOR2(NAND2(NAND2()))),NOR2(INV(),XNOR2()))",
+    "lines": [
+     "AND2 n27",
+     "AOI21 n15",
+     "INV n24",
+     "INV n3",
+     "INV n4",
+     "NAND2 n2",
+     "NAND2 n7",
+     "NAND2 n9",
+     "NOR2 n11",
+     "NOR2 n26",
+     "XNOR2 n22"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_00",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.arrival i0 0\n.arrival i2 4\n.node n1 INV i1\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_01",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i0 4\n.arrival i1 1\n.node n1 INV i2\n.node n2 AND2 i3 n1\n.node n3 INV i3\n.node n4 AND2 i2 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_02",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i0 1\n.arrival i4 3\n.node n1 INV i4\n.node n2 AND2 i3 n1\n.node n3 INV i3\n.node n4 AND2 i4 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_03",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i1\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_04",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i0 4\n.arrival i1 6\n.arrival i3 1\n.arrival i4 5\n.node n1 INV i4\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 i4 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_05",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2\n.arrival i0 0\n.node n1 INV i1\n.node n2 AND2 i0 n1\n.node n3 INV i0\n.node n4 AND2 n3 i1\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_06",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i1\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_07",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i0 5\n.node n1 INV i1\n.node n2 AND2 n1 i0\n.node n3 INV i0\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_08",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i0 6\n.arrival i1 0\n.arrival i2 2\n.node n1 INV i1\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_09",
+   "source": "generated",
+   "nodes": 12,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 4\n.arrival i1 3\n.node n1 INV i2\n.node n2 INV n1\n.node n3 AND2 i0 n2\n.node n4 AND2 i1 n3\n.node n5 INV i1\n.node n6 AND2 n5 i2\n.node n7 INV i2\n.node n8 AND2 i1 n7\n.node n9 INV n6\n.node n10 INV n8\n.node n11 AND2 n9 n10\n.node n12 AND2 n4 n11\n.root n12\n",
+   "map": {
+    "header": [
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(AND2(INV(INV()))),XNOR2())",
+    "lines": [
+     "AND2 n12",
+     "AND2 n3",
+     "AND2 n4",
+     "INV n1",
+     "INV n2",
+     "XNOR2 n11"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 10",
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(AND2(INV(INV()))),XNOR2())",
+    "lines": [
+     "AND2 n12",
+     "AND2 n3",
+     "AND2 n4",
+     "INV n1",
+     "INV n2",
+     "XNOR2 n11"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_10",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i0 2\n.arrival i1 0\n.node n1 INV i2\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 i2 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_11",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i0 0\n.arrival i1 4\n.node n1 INV i0\n.node n2 AND2 i1 n1\n.node n3 INV i1\n.node n4 AND2 i0 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_12",
+   "source": "generated",
+   "nodes": 14,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i2\n.node n2 AND2 i2 i1\n.node n3 AND2 n1 n2\n.node n4 INV n3\n.node n5 INV i1\n.node n6 INV i1\n.node n7 AND2 i2 n6\n.node n8 INV i2\n.node n9 AND2 n8 i1\n.node n10 INV n7\n.node n11 INV n9\n.node n12 AND2 n10 n11\n.node n13 AND2 n5 n12\n.node n14 AND2 n4 n13\n.root n14\n",
+   "map": {
+    "header": [
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(INV(),XNOR2()),NAND3(INV()))",
+    "lines": [
+     "AND2 n13",
+     "AND2 n14",
+     "INV n1",
+     "INV n5",
+     "NAND3 n4",
+     "XNOR2 n12"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(INV(),XNOR2()),NAND3(INV()))",
+    "lines": [
+     "AND2 n13",
+     "AND2 n14",
+     "INV n1",
+     "INV n5",
+     "NAND3 n4",
+     "XNOR2 n12"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_13",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2\n.arrival i0 2\n.arrival i1 2\n.node n1 INV i2\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 i2 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/thirty_xor_timing_14",
+   "source": "generated",
+   "nodes": 25,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 6\n.arrival i2 6\n.node n1 INV i2\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV n4\n.node n6 INV n5\n.node n7 INV i1\n.node n8 INV n7\n.node n9 AND2 n6 n8\n.node n10 INV i2\n.node n11 AND2 i3 n10\n.node n12 INV i3\n.node n13 AND2 n12 i2\n.node n14 INV n11\n.node n15 INV n13\n.node n16 AND2 n15 n14\n.node n17 INV i3\n.node n18 AND2 i2 n17\n.node n19 INV i2\n.node n20 AND2 i3 n19\n.node n21 INV n18\n.node n22 INV n20\n.node n23 AND2 n21 n22\n.node n24 AND2 n16 n23\n.node n25 AND2 n9 n24\n.root n25\n",
+   "map": {
+    "header": [
+     "AREA 39"
+    ],
+    "signature": "AND2(AND2(XNOR2(),XNOR2()),NOR2(INV(),INV(INV(INV(INV(INV()))))))",
+    "lines": [
+     "AND2 n24",
+     "AND2 n25",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5",
+     "INV n7",
+     "NOR2 n9",
+     "XNOR2 n16",
+     "XNOR2 n23"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 15",
+     "AREA 39"
+    ],
+    "signature": "AND2(AND2(XNOR2(),XNOR2()),NOR2(INV(),INV(INV(INV(INV(INV()))))))",
+    "lines": [
+     "AND2 n24",
+     "AND2 n25",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5",
+     "INV n7",
+     "NOR2 n9",
+     "XNOR2 n16",
+     "XNOR2 n23"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_00_mirrored",
+   "source": "generated",
+   "nodes": 2,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i0\n.node n2 INV n1\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_01_mirrored",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i3 2\n.node n1 INV i0\n.node n2 INV n1\n.node n3 AND2 i0 n2\n.node n4 INV i0\n.node n5 INV n4\n.node n6 AND2 n5 n3\n.node n7 INV n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 12"
+    ],
+    "signature": "NAND3(INV(INV()),INV(INV()))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n4",
+     "INV n5",
+     "NAND3 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 12"
+    ],
+    "signature": "NAND3(INV(INV()),INV(INV()))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n4",
+     "INV n5",
+     "NAND3 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_02_mirrored",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i1\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV n4\n.node n6 AND2 i0 n5\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 14"
+    ],
+    "signature": "AND2(INV(INV(INV(INV(INV())))))",
+    "lines": [
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 14"
+    ],
+    "signature": "AND2(INV(INV(INV(INV(INV())))))",
+    "lines": [
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_03_mirrored",
+   "source": "generated",
+   "nodes": 1,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i1 4\n.node n1 INV i3\n.root n1\n",
+   "map": {
+    "header": [
+     "AREA 2"
+    ],
+    "signature": "INV()",
+    "lines": [
+     "INV n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 1",
+     "AREA 2"
+    ],
+    "signature": "INV()",
+    "lines": [
+     "INV n1"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_04_mirrored",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i2 5\n.node n1 AND2 i1 i0\n.node n2 INV n1\n.node n3 INV n2\n.node n4 AND2 i1 i3\n.node n5 AND2 n4 i0\n.node n6 AND2 n5 n3\n.node n7 AND2 i3 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 21"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),INV(NAND2())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "INV n3",
+     "NAND2 n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 21"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),INV(NAND2())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "INV n3",
+     "NAND2 n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_05_mirrored",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i2 1\n.arrival i3 3\n.node n1 INV i3\n.node n2 AND2 i1 i3\n.node n3 AND2 n2 n1\n.node n4 INV n3\n.node n5 INV i3\n.node n6 INV n5\n.node n7 INV n6\n.node n8 AND2 n7 n4\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 14"
+    ],
+    "signature": "AOI21(AND2(),INV(),INV(INV()))",
+    "lines": [
+     "AND2 n2",
+     "AOI21 n8",
+     "INV n1",
+     "INV n5",
+     "INV n6"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 14"
+    ],
+    "signature": "AOI21(AND2(),INV(),INV(INV()))",
+    "lines": [
+     "AND2 n2",
+     "AOI21 n8",
+     "INV n1",
+     "INV n5",
+     "INV n6"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_06_mirrored",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i3 0\n.node n1 AND2 i1 i3\n.node n2 AND2 n1 i3\n.node n3 INV n2\n.node n4 AND2 n3 i2\n.node n5 AND2 i2 i3\n.node n6 AND2 i0 n5\n.node n7 AND2 n6 n4\n.node n8 AND2 i1 n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),AND2(NAND3())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "AND2 n8",
+     "NAND3 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 24"
+    ],
+    "signature": "AND2(AND2(AND2(AND2()),AND2(NAND3())))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "AND2 n7",
+     "AND2 n8",
+     "NAND3 n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_07_mirrored",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i3 5\n.node n1 INV i0\n.node n2 AND2 i0 i1\n.node n3 AND2 i2 n2\n.node n4 AND2 n3 n1\n.node n5 AND2 i3 i1\n.node n6 AND2 i1 n5\n.node n7 AND2 n6 n4\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 22"
+    ],
+    "signature": "NAND3(AND2(),AND2(AND2(AND2()),INV()))",
+    "lines": [
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4",
+     "AND2 n5",
+     "INV n1",
+     "NAND3 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 22"
+    ],
+    "signature": "NAND3(AND2(),AND2(AND2(AND2()),INV()))",
+    "lines": [
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4",
+     "AND2 n5",
+     "INV n1",
+     "NAND3 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_08_mirrored",
+   "source": "generated",
+   "nodes": 3,
+   "text": ".inputs i0 i1\n.arrival i0 0\n.arrival i1 0\n.node n1 INV i0\n.node n2 INV n1\n.node n3 AND2 i0 n2\n.root n3\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "AND2(INV(INV()))",
+    "lines": [
+     "AND2 n3",
+     "INV n1",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 8"
+    ],
+    "signature": "AND2(INV(INV()))",
+    "lines": [
+     "AND2 n3",
+     "INV n1",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_09_mirrored",
+   "source": "generated",
+   "nodes": 1,
+   "text": ".inputs i0 i1 i2\n.node n1 AND2 i2 i0\n.root n1\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "AND2()",
+    "lines": [
+     "AND2 n1"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_10_mirrored",
+   "source": "generated",
+   "nodes": 2,
+   "text": ".inputs i0 i1 i2\n.arrival i1 4\n.arrival i2 5\n.node n1 INV i0\n.node n2 AND2 n1 i0\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 6"
+    ],
+    "signature": "AND2(INV())",
+    "lines": [
+     "AND2 n2",
+     "INV n1"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 6"
+    ],
+    "signature": "AND2(INV())",
+    "lines": [
+     "AND2 n2",
+     "INV n1"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_11_mirrored",
+   "source": "generated",
+   "nodes": 2,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 4\n.arrival i2 6\n.node n1 INV i1\n.node n2 INV n1\n.root n2\n",
+   "map": {
+    "header": [
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 4"
+    ],
+    "signature": "INV(INV())",
+    "lines": [
+     "INV n1",
+     "INV n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_12_mirrored",
+   "source": "generated",
+   "nodes": 4,
+   "text": ".inputs i0 i1 i2\n.arrival i2 2\n.node n1 AND2 i1 i1\n.node n2 AND2 n1 i0\n.node n3 AND2 n2 i2\n.node n4 AND2 n3 i0\n.root n4\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "AND2(AND2(AND2(AND2())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 16"
+    ],
+    "signature": "AND2(AND2(AND2(AND2())))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n4"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_13_mirrored",
+   "source": "generated",
+   "nodes": 3,
+   "text": ".inputs i0 i1 i2\n.arrival i0 4\n.arrival i2 6\n.node n1 AND2 i1 i1\n.node n2 INV n1\n.node n3 INV n2\n.root n3\n",
+   "map": {
+    "header": [
+     "AREA 5"
+    ],
+    "signature": "INV(NAND2())",
+    "lines": [
+     "INV n3",
+     "NAND2 n2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 2",
+     "AREA 5"
+    ],
+    "signature": "INV(NAND2())",
+    "lines": [
+     "INV n3",
+     "NAND2 n2"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_14_mirrored",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2\n.node n1 AND2 i2 i2\n.node n2 AND2 i0 n1\n.node n3 INV n2\n.node n4 INV i2\n.node n5 AND2 i2 n4\n.node n6 AND2 i2 i2\n.node n7 INV n6\n.node n8 AND2 n7 n5\n.node n9 AND2 n8 n3\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 21"
+    ],
+    "signature": "AND2(AND2(AND2(INV()),NAND2()),NAND3())",
+    "lines": [
+     "AND2 n5",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n4",
+     "NAND2 n7",
+     "NAND3 n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 21"
+    ],
+    "signature": "AND2(AND2(AND2(INV()),NAND2()),NAND3())",
+    "lines": [
+     "AND2 n5",
+     "AND2 n8",
+     "AND2 n9",
+     "INV n4",
+     "NAND2 n7",
+     "NAND3 n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_15_mirrored",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1\n.arrival i0 5\n.arrival i1 2\n.node n1 INV i0\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_16_mirrored",
+   "source": "generated",
+   "nodes": 5,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 1\n.arrival i1 0\n.arrival i2 4\n.node n1 INV i0\n.node n2 AND2 n1 i2\n.node n3 AND2 i0 i3\n.node n4 INV n3\n.node n5 AND2 n4 n2\n.root n5\n",
+   "map": {
+    "header": [
+     "AREA 13"
+    ],
+    "signature": "AND2(AND2(INV()),NAND2())",
+    "lines": [
+     "AND2 n2",
+     "AND2 n5",
+     "INV n1",
+     "NAND2 n4"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 13"
+    ],
+    "signature": "AND2(AND2(INV()),NAND2())",
+    "lines": [
+     "AND2 n2",
+     "AND2 n5",
+     "INV n1",
+     "NAND2 n4"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_17_mirrored",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1 i2\n.arrival i1 2\n.node n1 INV i2\n.node n2 INV n1\n.node n3 INV n2\n.node n4 AND2 n3 i1\n.node n5 AND2 i2 i2\n.node n6 AND2 n5 n4\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 18"
+    ],
+    "signature": "AND2(AND2(),AND2(INV(INV(INV()))))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 18"
+    ],
+    "signature": "AND2(AND2(),AND2(INV(INV(INV()))))",
+    "lines": [
+     "AND2 n4",
+     "AND2 n5",
+     "AND2 n6",
+     "INV n1",
+     "INV n2",
+     "INV n3"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_18_mirrored",
+   "source": "generated",
+   "nodes": 6,
+   "text": ".inputs i0 i1\n.arrival i0 0\n.arrival i1 1\n.node n1 AND2 i1 i0\n.node n2 AND2 i1 i0\n.node n3 AND2 n2 n1\n.node n4 INV i0\n.node n5 INV n4\n.node n6 AND2 n5 n3\n.root n6\n",
+   "map": {
+    "header": [
+     "AREA 20"
+    ],
+    "signature": "AND2(AND2(AND2(),AND2()),INV(INV()))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n6",
+     "INV n4",
+     "INV n5"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 20"
+    ],
+    "signature": "AND2(AND2(AND2(),AND2()),INV(INV()))",
+    "lines": [
+     "AND2 n1",
+     "AND2 n2",
+     "AND2 n3",
+     "AND2 n6",
+     "INV n4",
+     "INV n5"
+    ]
+   }
+  },
+  {
+   "name": "gen/small_19_mirrored",
+   "source": "generated",
+   "nodes": 9,
+   "text": ".inputs i0 i1 i2\n.node n1 INV i0\n.node n2 INV n1\n.node n3 INV n2\n.node n4 INV n3\n.node n5 INV i2\n.node n6 INV n5\n.node n7 AND2 i0 n6\n.node n8 AND2 n7 n4\n.node n9 INV n8\n.root n9\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "NAND3(INV(INV()),INV(INV(INV(INV()))))",
+    "lines": [
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5",
+     "INV n6",
+     "NAND3 n9"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 19"
+    ],
+    "signature": "NAND2(AND2(INV(INV())),INV(INV(INV(INV()))))",
+    "lines": [
+     "AND2 n7",
+     "INV n1",
+     "INV n2",
+     "INV n3",
+     "INV n4",
+     "INV n5",
+     "INV n6",
+     "NAND2 n9"
+    ]
+   }
+  },
+  {
+   "name": "gen/large_00",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i3 1\n.node n1 INV i0\n.node n2 AND2 n1 i3\n.node n3 INV i3\n.node n4 AND2 n3 i0\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 4",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "gen/large_01",
+   "source": "generated",
+   "nodes": 48,
+   "text": ".inputs i0 i1 i2 i3 i4\n.arrival i0 3\n.arrival i4 6\n.node n1 INV i3\n.node n2 AND2 i3 n1\n.node n3 INV i3\n.node n4 AND2 n3 i3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.node n9 INV n8\n.node n10 INV i1\n.node n11 AND2 n10 i4\n.node n12 AND2 i1 i4\n.node n13 AND2 n11 n12\n.node n14 AND2 n13 i0\n.node n15 INV n14\n.node n16 AND2 n9 n15\n.node n17 AND2 i2 i3\n.node n18 AND2 i3 i0\n.node n19 AND2 n17 n18\n.node n20 INV n19\n.node n21 AND2 n16 n20\n.node n22 INV i1\n.node n23 AND2 i2 n22\n.node n24 INV i2\n.node n25 AND2 n24 i1\n.node n26 INV n23\n.node n27 INV n25\n.node n28 AND2 n26 n27\n.node n29 INV n28\n.node n30 INV i3\n.node n31 AND2 i2 i4\n.node n32 AND2 n30 n31\n.node n33 AND2 n29 n32\n.node n34 INV n33\n.node n35 AND2 n21 n34\n.node n36 INV i0\n.node n37 AND2 n36 i1\n.node n38 INV n37\n.node n39 AND2 n35 n38\n.node n40 INV i3\n.node n41 AND2 i1 n40\n.node n42 INV i1\n.node n43 AND2 n42 i3\n.node n44 INV n41\n.node n45 INV n43\n.node n46 AND2 n44 n45\n.node n47 INV n46\n.node n48 AND2 n39 n47\n.root n48\n",
+   "map": {
+    "header": [
+     "AREA 81"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(AOI21(AND2(AND2(),AND2(INV())),XOR2()),NAND3(AND2())),NAND3(AND2(),INV(),XOR2())),NAND2(INV())),XOR2())",
+    "lines": null
+   },
+   "delay": {
+    "header": [
+     "DELAY 20",
+     "AREA 81"
+    ],
+    "signature": "AND2(AND2(AND2(AND2(AOI21(AND2(AND2(),AND2(INV())),XOR2()),NAND3(AND2())),NAND3(AND2(),INV(),XOR2())),NAND2(INV())),XOR2())",
+    "lines": null
+   }
+  },
+  {
+   "name": "gen/large_02",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i0 4\n.arrival i1 0\n.node n1 INV i3\n.node n2 AND2 n1 i1\n.node n3 INV i1\n.node n4 AND2 i3 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 3",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/huge_00",
+   "source": "generated",
+   "nodes": 7,
+   "text": ".inputs i0 i1 i2 i3 i4 i5\n.arrival i4 5\n.arrival i5 3\n.node n1 INV i4\n.node n2 AND2 i5 n1\n.node n3 INV i5\n.node n4 AND2 i4 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n6 n5\n.root n7\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 8",
+     "AREA 8"
+    ],
+    "signature": "XNOR2()",
+    "lines": [
+     "XNOR2 n7"
+    ]
+   }
+  },
+  {
+   "name": "gen/huge_01",
+   "source": "generated",
+   "nodes": 8,
+   "text": ".inputs i0 i1 i2 i3\n.arrival i2 4\n.arrival i3 1\n.node n1 INV i1\n.node n2 AND2 i2 n1\n.node n3 INV i2\n.node n4 AND2 i1 n3\n.node n5 INV n2\n.node n6 INV n4\n.node n7 AND2 n5 n6\n.node n8 INV n7\n.root n8\n",
+   "map": {
+    "header": [
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 8"
+    ],
+    "signature": "XOR2()",
+    "lines": [
+     "XOR2 n8"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_no_arrivals",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_cin_late",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 5\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_a_late",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival a 4\n.arrival cin 1\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 9",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_inverted_out",
+   "source": "edge",
+   "nodes": 13,
+   "text": ".inputs a b cin\n.arrival cin 2\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.root o3\n",
+   "map": {
+    "header": [
+     "AREA 16"
+    ],
+    "signature": "AOI21(AND2(),XOR2())",
+    "lines": [
+     "AND2 k1",
+     "AOI21 o3",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 16"
+    ],
+    "signature": "AOI21(AND2(),XOR2())",
+    "lines": [
+     "AND2 k1",
+     "AOI21 o3",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_majority_form",
+   "source": "edge",
+   "nodes": 10,
+   "text": ".inputs a b cin\n.arrival cin 3\n.node k1 AND2 a b\n.node na INV a\n.node nb INV b\n.node o0 AND2 na nb\n.node orab INV o0\n.node k2 AND2 cin orab\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 10"
+    ],
+    "signature": "NAND2(NAND2(),OAI21())",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "OAI21 o2"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 14"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(INV(NOR2())))",
+    "lines": [
+     "INV orab",
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "NOR2 o0"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_order_0",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 3\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_order_1",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 3\n.node k1 AND2 b a\n.node b1 INV b\n.node h1 AND2 b1 a\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o2 o1\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_order_2",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 3\n.node k1 AND2 b a\n.node b1 INV b\n.node h1 AND2 b1 a\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 xr cin\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o2 o1\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_order_3",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 3\n.node k1 AND2 b a\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g2 g1\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o2 o1\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_order_4",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 3\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 b1 a\n.node a1 INV a\n.node h2 AND2 b a1\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 xr cin\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o2 o1\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_order_5",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 3\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 b a1\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_cin_late_order_0",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 5\n.node k1 AND2 b a\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o2 o1\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_cin_late_order_1",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 5\n.node k1 AND2 b a\n.node b1 INV b\n.node h1 AND2 b1 a\n.node a1 INV a\n.node h2 AND2 b a1\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g2 g1\n.node xr INV xn\n.node k2 AND2 xr cin\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_cin_late_order_2",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 5\n.node k1 AND2 b a\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 b a1\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g2 g1\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o2 o1\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/full_adder_carry_cin_late_order_3",
+   "source": "edge",
+   "nodes": 14,
+   "text": ".inputs a b cin\n.arrival cin 5\n.node k1 AND2 b a\n.node b1 INV b\n.node h1 AND2 b1 a\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g2 g1\n.node xr INV xn\n.node k2 AND2 cin xr\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o2 o1\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 7",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XOR2 xr"
+    ]
+   }
+  },
+  {
+   "name": "shape/carry_with_direct_xnor",
+   "source": "edge",
+   "nodes": 13,
+   "text": ".inputs a b cin\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node k2 AND2 cin xn\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XNOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XNOR2 xn"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 5",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XNOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XNOR2 xn"
+    ]
+   }
+  },
+  {
+   "name": "shape/carry_with_direct_xnor_cin_late",
+   "source": "edge",
+   "nodes": 13,
+   "text": ".inputs a b cin\n.arrival cin 4\n.node k1 AND2 a b\n.node b1 INV b\n.node h1 AND2 a b1\n.node a1 INV a\n.node h2 AND2 a1 b\n.node g1 INV h1\n.node g2 INV h2\n.node xn AND2 g1 g2\n.node k2 AND2 cin xn\n.node o1 INV k1\n.node o2 INV k2\n.node o3 AND2 o1 o2\n.node cout INV o3\n.root cout\n",
+   "map": {
+    "header": [
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XNOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XNOR2 xn"
+    ]
+   },
+   "delay": {
+    "header": [
+     "DELAY 6",
+     "AREA 17"
+    ],
+    "signature": "NAND2(NAND2(),NAND2(XNOR2()))",
+    "lines": [
+     "NAND2 cout",
+     "NAND2 o1",
+     "NAND2 o2",
+     "XNOR2 xn"
+    ]
+   }
+  }
+ ]
+}

@@ -1,76 +1,35 @@
-"""Regression tests for the four review issues.
-
-    python tests/test_fixes.py            # tests the working tree (tracked files only)
-    COVER_TEST_HEAD=1 python tests/test_fixes.py   # tests the last commit, via git clone
-
-Every test runs run.py in a throwaway copy of the repository that holds only the
-files git tracks, the way the grader sees a fresh clone, so nothing left over in
-your working folder (tests/my_tests/out, __pycache__, ...) can hide a failure.
+"""Regression tests for the issues found in review, one class per issue.
+Run with the rest of the suite:  python tests/run_all.py
 
 1. Fresh clone: run.py must not write files or need folders git doesn't track.
-2. Signature tie-break: equal-area covers are decided by the smaller signature.
-3. XOR2/XNOR2 must match in every AND2 input order.
+2. Signature tie-break: equal-cost covers are decided by the smaller signature
+   (area mode, delay mode, and ties decided deeper in the tree).
+3. XOR2/XNOR2: every AND2 input order, same input twice, no false matches.
 4. '#' starts a comment anywhere on a line.
 """
 import itertools
 import json
 import os
-import shutil
-import subprocess
-import sys
-import tempfile
 import unittest
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TIMEOUT = 30
-
-
-def make_fresh_copy(dest):
-    if os.environ.get("COVER_TEST_HEAD"):
-        subprocess.run(["git", "clone", "-q", REPO, dest], check=True)
-        return
-    files = subprocess.run(["git", "ls-files", "-z"], cwd=REPO, check=True,
-                           capture_output=True, text=True).stdout.split("\0")
-    for rel in filter(None, files):
-        src = os.path.join(REPO, rel)
-        if "__pycache__" in rel or not os.path.isfile(src):
-            continue
-        dst = os.path.join(dest, rel)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(src, dst)
+from harness import fresh_repo, run_cover, write_case
 
 
 class FreshRepo(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.tmp = tempfile.mkdtemp(prefix="cover_test_")
-        cls.sub = os.path.join(cls.tmp, "repo")
-        os.makedirs(cls.sub)
-        make_fresh_copy(cls.sub)
-        # worst case for issue 1: the output folder does not exist
-        shutil.rmtree(os.path.join(cls.sub, "tests", "my_tests", "out"), ignore_errors=True)
-        cls.case_dir = os.path.join(cls.tmp, "cases")
-        os.makedirs(cls.case_dir)
-        cls.n = 0
+    """Runs run.py in the shared fresh-clone copy (see harness.py)."""
 
-    @classmethod
-    def tearDownClass(cls):
-        shutil.rmtree(cls.tmp, ignore_errors=True)
+    @property
+    def sub(self):
+        return fresh_repo()
 
     def run_py(self, mode, path):
-        p = subprocess.run([sys.executable, "run.py", mode, path], cwd=self.sub,
-                           capture_output=True, text=True, timeout=TIMEOUT)
-        if p.returncode != 0:
-            err = (p.stderr.strip().splitlines() or ["(no stderr)"])[-1]
-            self.fail(f"run.py {mode} {path} exited {p.returncode}: {err}")
-        return [l.rstrip() for l in p.stdout.strip().splitlines()]
+        r = run_cover(mode, path)
+        if r.rc != 0:
+            self.fail(f"run.py {mode} {path} exited {r.rc}: {r.error_line()}")
+        return r.lines
 
     def run_text(self, mode, text):
-        type(self).n += 1
-        path = os.path.join(self.case_dir, f"case{self.n}.txt")
-        with open(path, "w") as f:
-            f.write(text)
-        return self.run_py(mode, path)
+        return self.run_py(mode, write_case(text, "regression"))
 
 
 # ------------------------------------------------------------------ issue 1
@@ -468,7 +427,3 @@ class Issue4InlineComments(FreshRepo):
     def test_comments_everywhere(self):
         self.assertEqual(self.run_text("map", COMMENTED), ["AREA 8", "XOR2 r"])
         self.assertEqual(self.run_text("delay", COMMENTED), ["DELAY 5", "AREA 8", "XOR2 r"])
-
-
-if __name__ == "__main__":
-    unittest.main(verbosity=2)

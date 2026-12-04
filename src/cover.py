@@ -100,6 +100,7 @@ class AIG:
         with open(self.fileName, 'r') as file:
             data = file.read()
             for line in data.splitlines():
+                line = line.strip()
                 if line.startswith('#'):
                     continue
                 line = line.split('#')[0]
