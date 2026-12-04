@@ -413,5 +413,6 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/my_tests/notxor_2.txt")
-    # print(aig.area_mode)
+    aig = AIG("tests/my_tests/test_area_2.txt")
+    print(aig.area_mode)
+    print(aig.delay_mode)

@@ -42,8 +42,7 @@ HEAD = 112             # space for the title block
 
 class _Subject(AIG):
     """cover.AIG with only its parse() and match_graph(): AIG.__init__ also runs
-    both solvers and write_output(), which draw must not do (it draws the given
-    MAPPING, and must not write files)."""
+    both solvers, which draw does not need when it is given a MAPPING."""
 
     def __init__(self, fileName):
         self.fileName = fileName
@@ -94,7 +93,7 @@ def assign_covers(aig, pats):
         if pick is None and cands:
             pick = cands[0]
         cov = covered_nodes(aig, rnode, pick) if pick is not None else [rnode]
-        instances.append((pname, rnode, cov))
+        instances.append((pname, rnode, cov, pick or []))
         for n in cov:
             cover_of.setdefault(n, rnode)
     return instances, cover_of
@@ -118,13 +117,23 @@ def mix(hex_color, t, base=BG):
     return "#%02X%02X%02X" % tuple(round(x * t + y * (1 - t)) for x, y in zip(a, b))
 
 
-def badge_parts(pname):
-    cost = "A:%d D:%d" % (masks[pname]["area"], masks[pname]["delay"])
-    nw, cw = mono_w(pname, 11), mono_w(cost, 10)
-    return cost, nw, cw, 10 + nw + 7 + cw + 10
+def arr_text(t):
+    return "(%s)" % t
 
 
-def layout(aig, cover_of, pname_of_root, r):
+def badge_parts(pname, arr):
+    """Widths of the cell-name badge: name, gap, arrival tag."""
+    nw, aw = mono_w(pname, 11), mono_w(arr_text(arr), 11)
+    return nw, 10 + nw + 7 + aw + 10
+
+
+def pi_parts(name, arr):
+    """Widths of a primary-input pill: name, gap, arrival tag."""
+    nw, aw = mono_w(name, 11.5), mono_w(arr_text(arr), 11.5)
+    return nw, max(30.0, 10 + nw + 5 + aw + 10)
+
+
+def layout(aig, cover_of, pname_of_root, r, arrival):
     """Contour-based tidy tree (Reingold-Tilford style).
 
     Each depth d owns two contour rows: 2d for the nodes and 2d-1 for whatever
@@ -159,7 +168,7 @@ def layout(aig, cover_of, pname_of_root, r):
 
     def half_w(n):
         if n in pi_name:
-            return max(30.0, mono_w(pi_name[n], 11.5) + 20) / 2
+            return pi_parts(pi_name[n], arrival[pi_name[n]])[1] / 2
         return R if n in cover_of else r + 6
 
     def gap(row):
@@ -200,7 +209,7 @@ def layout(aig, cover_of, pname_of_root, r):
         hw = half_w(n)
         put(cont, 2 * d, -hw, hw)
         if n in pname_of_root:
-            bw = badge_parts(pname_of_root[n])[3]
+            bw = badge_parts(pname_of_root[n], arrival[n])[1]
             s = side[n]
             lo = BADGE_OFF if s == "R" else -BADGE_OFF - bw if s == "L" else -bw / 2
             put(cont, 2 * d - 1, lo, lo + bw)
@@ -214,7 +223,7 @@ def layout(aig, cover_of, pname_of_root, r):
         y = depth[n] * ROW
         pos[n] = (x, y, pi_name.get(n))
         if n in pname_of_root:
-            bw = badge_parts(pname_of_root[n])[3]
+            bw = badge_parts(pname_of_root[n], arrival[n])[1]
             s = side[n]
             bx = x + BADGE_OFF if s == "R" else x - BADGE_OFF - bw if s == "L" else x - bw / 2
             badge[n] = (bx, y - R - BADGE_LIFT - BADGE_H, bw)
@@ -233,15 +242,54 @@ def bez(x0, y0, x1, y1):
 
 # ---------------------------------------------------------------- render
 
-def draw(subject_path, mapping_path):
+def arrivals(aig, instances):
+    """Arrival time at every primary input and every cell output (cell root):
+    each cell adds its delay to its latest input."""
+    ins_of = {rn: (pn, leaves) for pn, rn, _, leaves in instances}
+    memo = {}
+
+    def arr(n):
+        if n not in ins_of:
+            return aig.arrival_times.get(n, 0)
+        if n not in memo:
+            pn, leaves = ins_of[n]
+            memo[n] = masks[pn]["delay"] + max((arr(l) for l in leaves), default=0)
+        return memo[n]
+
+    out = {i: aig.arrival_times.get(i, 0) for i in aig.inputs}
+    for rn in ins_of:
+        out[rn] = arr(rn)
+    return out
+
+
+def solve(subject_path, mode):
+    """Run the solver in `mode` ('map' or 'delay'); return (head, pats) like read_mapping."""
+    aig = AIG(subject_path)
+    if mode == "delay":
+        area, path, delay = aig.delay_mode
+        head = {"AREA": str(area), "DELAY": str(delay)}
+    else:
+        area, path = aig.area_mode
+        head = {"AREA": str(area)}
+    return head, [(p, n) for p, n in path]
+
+
+def draw(subject_path, mapping_path=None, mode=None):
+    """SVG of the cover.  Give either mapping_path (output of map/delay) or
+    mode ('map' or 'delay'), in which case the solver is run here."""
     aig = _Subject(subject_path)
-    head, pats = read_mapping(mapping_path)
+    if mode is not None:
+        head, pats = solve(subject_path, mode)
+    else:
+        head, pats = read_mapping(mapping_path)
+        mode = "delay" if "DELAY" in head else "map"
     instances, cover_of = assign_covers(aig, pats)
-    pname_of_root = {rn: pn for pn, rn, _ in instances}
+    pname_of_root = {rn: pn for pn, rn, _, _ in instances}
 
     r = max(22.0, max(mono_w(n, 11.5) for n in aig.nodes) / 2 + 7)
     R = r + HULL_PAD
-    pos, edges, badge, intra, half_w = layout(aig, cover_of, pname_of_root, r)
+    arrival = arrivals(aig, instances)
+    pos, edges, badge, intra, half_w = layout(aig, cover_of, pname_of_root, r, arrival)
 
     # Tree bounding box, then shift it under the title block.
     boxes = []
@@ -261,32 +309,30 @@ def draw(subject_path, mapping_path):
         return COLORS.get(pname_of_root.get(cover_of.get(n)), GREY)
 
     area = head.get("AREA", str(sum(masks[p]["area"] for p, _ in pats)))
+    delay = head.get("DELAY", str(arrival.get(aig.root, 0)))
     used = sorted({p for p, _ in pats}, key=lambda p: list(COLORS).index(p)
                   if p in COLORS else 99)
 
     # The tree sits in the horizontal centre of the canvas; the legend card lives in
     # the right margin (never over the tree) and the left margin mirrors it.
     LW, LP, LGAP = 252, 20, 64
-    title = "%s tree cover, total area %s" % (
-        os.path.splitext(os.path.basename(subject_path))[0], area)
-    sub = "%d %s over %d subject nodes, root %s" % (
-        len(pats), "cell" if len(pats) == 1 else "cells", len(aig.nodes), aig.root)
-    if "DELAY" in head:
-        sub += ", root arrival %s" % head["DELAY"]
+    design = os.path.splitext(os.path.basename(subject_path))[0]
+    title = design
+    sub_parts = ["%s mode" % ("delay" if mode == "delay" else "area"),
+                 "total area %s" % area, "delay %s" % delay]
+    sub = "   |   ".join(sub_parts)           # width estimate only
     side = PAD + LW + LGAP
-    side = max(side, (max(mono_w(title, 20), mono_w(sub, 12.5)) + 2 * PAD - tree_w) / 2)
+    side = max(side, (max(mono_w(title, 20), mono_w(sub, 13.5)) + 2 * PAD - tree_w) / 2)
     tx, ty = side - minx, HEAD - miny
     lx, ly = side + tree_w + LGAP, HEAD
 
     def xy(i):
         return pos[i][0] + tx, pos[i][1] + ty
 
-    stats = [("Total area", area)]
-    if "DELAY" in head:
-        stats.append(("Root arrival", head["DELAY"]))
-    stats += [("Cells", str(len(pats))), ("Subject nodes", str(len(aig.nodes))),
-              ("Primary inputs", str(len(aig.inputs)))]
-    LH = 2 * LP + 218 + 24 * (len(used) + len(stats))   # matches the rows drawn below
+    stats = [("Total area", area), ("Delay", delay),
+             ("Cells", str(len(pats))), ("Subject nodes", str(len(aig.nodes))),
+             ("Primary inputs", str(len(aig.inputs)))]
+    LH = 2 * LP + 92 + 24 * (len(used) + len(stats))   # matches the rows drawn below
 
     W = int(round(2 * side + tree_w))
     H = int(round(max(HEAD + tree_h, ly + LH) + PAD))
@@ -313,8 +359,9 @@ def draw(subject_path, mapping_path):
     # Title block.
     w('<text x="%.1f" y="%d" font-size="20" font-weight="600" text-anchor="middle" '
       'fill="%s">%s</text>' % (W / 2, 58, INK, escape(title)))
-    w('<text x="%.1f" y="%d" font-size="12.5" text-anchor="middle" fill="%s">%s</text>'
-      % (W / 2, 80, INK_3, escape(sub)))
+    w('<text x="%.1f" y="%d" font-size="13.5" font-weight="500" text-anchor="middle" '
+      'fill="%s">%s</text>' % (W / 2, 82, INK_2,
+                                '&#160;&#160;&#183;&#160;&#160;'.join(map(escape, sub_parts))))
 
     # Cell hulls: one stroked path per cell (node dots + centre-to-centre curves);
     # a wide border stroke under a slightly narrower tinted stroke gives a rounded
@@ -386,20 +433,26 @@ def draw(subject_path, mapping_path):
         w('<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="%d" fill="#FFFFFF" '
           'stroke="#C9CED6" stroke-width="1" filter="url(#lift)"/>'
           % (x - pw / 2, y - PI_H / 2, pw, PI_H, PI_H // 2))
-        w('<text x="%.1f" y="%.1f" font-family="%s" font-size="11.5" text-anchor="middle" '
-          'fill="%s">%s</text>' % (x, y + 4, MONO, INK, escape(name)))
+        nw, _ = pi_parts(name, arrival[name])
+        w('<text x="%.1f" y="%.1f" font-family="%s" font-size="11.5" '
+          'fill="%s">%s</text>' % (x - pw / 2 + 10, y + 4, MONO, INK, escape(name)))
+        w('<text x="%.1f" y="%.1f" font-family="%s" font-size="11.5" font-weight="600" '
+          'fill="%s">%s</text>' % (x - pw / 2 + 10 + nw + 5, y + 4, MONO, INK_2,
+                                   arr_text(arrival[name])))
 
-    # Pattern badges: name + (area, delay), on the hull's top, away from the incoming edge.
+    # Pattern badges: the cell name and the arrival time at its output, on the hull's
+    # top, away from the incoming edge (the spec asks for the pattern name at its root).
     for n, (bx, by, bw) in badge.items():
         pn = pname_of_root[n]
-        cost, nw, _, _ = badge_parts(pn)
+        nw, _ = badge_parts(pn, arrival[n])
         bx, by = bx + tx, by + ty
         w('<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="%d" fill="%s" '
           'filter="url(#lift)"/>' % (bx, by, bw, BADGE_H, BADGE_H // 2, COLORS.get(pn, GREY)))
         w('<text x="%.1f" y="%.1f" font-family="%s" font-size="11" font-weight="600" '
           'fill="#FFFFFF">%s</text>' % (bx + 10, by + 15, MONO, escape(pn)))
-        w('<text x="%.1f" y="%.1f" font-family="%s" font-size="10" fill="#FFFFFF" '
-          'fill-opacity="0.8">%s</text>' % (bx + 10 + nw + 7, by + 15, MONO, cost))
+        w('<text x="%.1f" y="%.1f" font-family="%s" font-size="11" font-weight="600" '
+          'fill="#FFFFFF" fill-opacity="0.85">%s</text>' % (bx + 10 + nw + 7, by + 15, MONO,
+                                            arr_text(arrival[n])))
 
     # Legend card.
     w('<rect x="%d" y="%d" width="%d" height="%d" rx="14" fill="#FFFFFF" stroke="%s" '
@@ -429,30 +482,6 @@ def draw(subject_path, mapping_path):
     cy += 22
     w('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s"/>' % (cx, cy - 6, right, cy - 6, HAIR))
     cy += 24
-    section(cy, "Edges")
-    cy += 26
-    w('<path d="M%d %dh28" stroke="%s" stroke-width="4" stroke-linecap="round"/>'
-      % (cx + 2, cy - 4, INK_2))
-    w('<text x="%d" y="%d" font-size="11.5" fill="%s">Inside one cell</text>'
-      % (cx + 44, cy, INK))
-    cy += 26
-    w('<path d="M%d %dh22" stroke="%s" stroke-width="1.4" stroke-dasharray="4 4" '
-      'stroke-linecap="round"/>' % (cx + 2, cy - 4, EDGE))
-    w('<circle cx="%d" cy="%d" r="3" fill="%s" stroke="%s" stroke-width="1.4"/>'
-      % (cx + 28, cy - 4, BG, EDGE))
-    w('<text x="%d" y="%d" font-size="11.5" fill="%s">Cell boundary (cut)</text>'
-      % (cx + 44, cy, INK))
-    cy += 26
-    w('<rect x="%d" y="%d" width="30" height="18" rx="9" fill="#FFFFFF" stroke="#C9CED6"/>'
-      % (cx, cy - 13))
-    w('<text x="%d" y="%d" font-family="%s" font-size="11" text-anchor="middle" '
-      'fill="%s">x</text>' % (cx + 15, cy, MONO, INK))
-    w('<text x="%d" y="%d" font-size="11.5" fill="%s">Primary input</text>'
-      % (cx + 44, cy, INK))
-
-    cy += 22
-    w('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s"/>' % (cx, cy - 6, right, cy - 6, HAIR))
-    cy += 24
     section(cy, "Summary")
     for label, val in stats:
         cy += 24
@@ -469,5 +498,8 @@ def draw(subject_path, mapping_path):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        sys.exit("usage: draw.py FILE MAPPING")
-    sys.stdout.write(draw(sys.argv[1], sys.argv[2]))
+        sys.exit("usage: draw.py FILE (map|delay|MAPPING)")
+    if sys.argv[2] in ("map", "area", "delay"):
+        sys.stdout.write(draw(sys.argv[1], mode="delay" if sys.argv[2] == "delay" else "map"))
+    else:
+        sys.stdout.write(draw(sys.argv[1], sys.argv[2]))
