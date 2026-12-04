@@ -175,107 +175,6 @@ class AIG:
         path.sort()
         return area, path
 
-    # def dp_delay(self):
-    #     # pprint(self.matches)
-    #     cost_info = {}
-    #     for i in self.inputs:
-    #         cost_info[i] = [["", [], 0, self.arrival_times[i]]]
-
-    #     for node in self.nodes:
-    #         for option in self.matches[node]:
-    #             print(f"option: {option}")
-    
-    #     for node in self.nodes:
-    #         print(f"node: {node}")
-    #         cost_info[node] = []
-    #         # print(self.matches[node])
-    #         pprint(cost_info)
-    #         for option in self.matches[node]:
-    #             print(f"option: {option}")
-    #             cell_name = option[0]
-    #             cell_inputs = option[1]
-    #             cell_area = masks[cell_name]["area"]
-    #             cell_delay = masks[cell_name]["delay"]
-    #             # print(f"Cell area: {cell_area}")
-    #             inputs_area_cost = 0
-    #             input_delay_costs = []
-    #             print("CELL INPUTS", cell_inputs)
-
-    #             # For each input, get all options and find the one with the lowest delay, then get the maximum of them which is the critical path
-    #             for _input in cell_inputs: 
-    #                 temp_delay = 9999999
-    #                 print("COST INFO IN ", cost_info[_input])
-    #                 for cell_input_option in cost_info[_input]:
-    #                     # print("CELL IN OPTION ", cell_input_option)
-    #                     temp_delay = (min(temp_delay, cell_input_option[3]))
-    #                 input_delay_costs.append(temp_delay)
-
-    #             print("INPUT COSTS", input_delay_costs)
-    #             critical_path = max(input_delay_costs)
-    #             print("CRIT PATH", critical_path)
-
-    #             # For each input, find the option with the smallest area while having an arrival time less than or equal to the critical path
-    #             input_cost_infos = []
-    #             # print(f"CELL INPUTS: {cell_inputs}")
-    #             for _input in cell_inputs:
-    #                 print(f"INPUT: {_input}")
-    #                 temp_cost_info = cost_info[_input][0]
-    #                 for cell_input_option in cost_info[_input]:
-    #                     # print(f"CELL INPUT OPTION: {cell_input_option}")
-    #                     if cell_input_option[3] <= critical_path and cell_input_option[2] <= temp_cost_info[2]:
-    #                         print(f"Choosing {cell_input_option}")
-    #                         temp_cost_info = cell_input_option
-    #                 input_cost_infos.append(temp_cost_info)
-
-    #             print("INPUT COST INFOS")
-    #             pprint(input_cost_infos)
-    #             for i in input_cost_infos:
-    #                 inputs_area_cost += i[2]
-                    
-    #             cell_area_cost = cell_area + inputs_area_cost
-    #             cell_delay_cost = cell_delay + critical_path
-    #             # print(f"Choosing between {cost_info[node][3]} () and {cell_delay_cost} for node {node}")
-                
-
-    #             for entry in cost_info[node]:
-    #                 print("AAAAA", entry)
-    #                 found = False
-    #                 if entry[3] == cell_delay_cost:
-    #                     found = True
-    #                     if entry[2] > cell_area_cost:
-    #                         cost_info[node].remove(entry)
-    #                         cost_info[node].append([cell_name, cell_inputs, int(cell_area_cost), int(cell_delay_cost)])
-    #                         print(f"{cell_name} with area {cell_area_cost} and delay {cell_delay_cost} for node {node}")
-    #                         print(f"Replaced {entry[0]} with {cell_name} for node {node} due to lower area cost ({cell_area_cost} < {entry[2]})")
-    #                     else:
-    #                         print(f"Kept {entry[0]} for node {node} due to lower area cost ({entry[2]} < {cell_area_cost})")
-    #                 if not found:
-    #                     cost_info[node].append([cell_name, cell_inputs, int(cell_area_cost), int(cell_delay_cost)])
-    #                     print(f"Added {cell_name} with area {cell_area_cost} and delay {cell_delay_cost} for node {node}")
-    #             # cost_info[node].append([cell_name, cell_inputs, int(cell_area_cost), int(cell_delay_cost)])
-    #             # print(f"Added {cell_name} with area {cell_area_cost} and delay {cell_delay_cost} for node {node}")
-                
-
-    #         # print(f"Node cost is {cost[node]}")
-    #     pprint(cost_info)
-    #     area = cost_info[self.root][2]
-    #     delay = cost_info[self.root][3]
-    #     # print(f"AREA {area}")
-    #     path = []
-    #     stack = [self.root]
-    #     while stack:
-    #         current_node = stack.pop()
-    #         current = cost_info[current_node]
-    #         # print(current)
-    #         for i in current[1]:
-    #             # print(i)
-    #             if cost_info[i][0]:
-    #                 stack.append(i) 
-    #         current_formatted = [current[0], current_node]
-    #         path.append(current_formatted)
-    #     path.sort()
-    #     return delay, area, path
-
     def _combine_input_metadata(self, input_metadata):
         permutations = list(itertools.product(*input_metadata))
         actual_metadata = []
@@ -299,10 +198,6 @@ class AIG:
         for i in self.inputs:
             cost_info[i] = [["", [], 0, self.arrival_times[i]]]
 
-        # for node in self.nodes:
-        #     for option in self.matches[node]:
-        #         print(f"option: {option}")
-    
         for node in self.nodes:
             print(f"node: {node}")
             cost_info[node] = []
@@ -343,28 +238,43 @@ class AIG:
                         input_options.append(o)
                         # print(f"{o} is slower but smaller than {(critical_path_area, critical_path)}")
 
-                # print("COST INFO UPDATE")
-                # print(input_options)
+                print("COST INFO UPDATE")
+                print(input_options)
                 for i in input_options:
-                    print(i)
-                    cost_info[node].append([cell_name, cell_inputs, cell_area + i[0], cell_delay + i[1]])
-                    print(f"Added permutation {[cell_name, cell_inputs, cell_area + i[0], cell_delay + i[1]]}")
+                    option_delay = cell_delay + i[1]
+                    option_area = cell_area + i[0]
+                    print(f"COST INFO {cost_info[node]}")
+                    found = False
+                    for cost_info_option in cost_info[node]:
+                        print(f"cost_info_option: {cost_info_option} and {[cell_name, cell_inputs, option_area, option_delay]}")
+                        print(f"compare {cost_info_option[3]} < {option_delay} and {cost_info_option[2]} >= {option_area}")
+                        if cost_info_option[3] == option_delay:
+                            if cost_info_option[2] >= option_area:
+                                found = True
+                                print(f"Replacing {cost_info_option} with {[cell_name, cell_inputs, option_area, option_delay]}")
+                                cost_info[node].remove(cost_info_option)
+                                cost_info[node].append([cell_name, cell_inputs, option_area, option_delay])
+                            else:
+                                found = True
+                                print(f"Not adding {[cell_name, cell_inputs, option_area, option_delay]} to {node} because {cost_info_option} is better")
+                    if not found:
+                        print(f"Adding {[cell_name, cell_inputs, option_area, option_delay]} to {node}")
+                        cost_info[node].append([cell_name, cell_inputs, option_area, option_delay])
 
 
-        #         # Clean cost_info 
                 
 
-        # print("BACKTRACK")
-        # pprint(cost_info)
-        # root = cost_info[self.root][0]
-        # for opt in cost_info[self.root]:
-        #     if opt[3] < root[3]:
-        #         root = opt
+        print("BACKTRACK")
+        pprint(cost_info)
+        root = cost_info[self.root][0]
+        for opt in cost_info[self.root]:
+            if opt[3] < root[3]:
+                root = opt
 
-        # area = root[2]
-        # delay = root[3]
-        # print(f"AREA {area}")
-        # print(f"DELAY {delay}")
+        area = root[2]
+        delay = root[3]
+        print(f"AREA {area}")
+        print(f"DELAY {delay}")
         # # path = []
         # # stack = [root]
         # # while stack:
