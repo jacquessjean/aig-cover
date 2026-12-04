@@ -1,0 +1,27 @@
+# Timing-mode test with XOR2, XNOR2, late input a=3, and ties
+.inputs a b c d e f
+.arrival a 3
+.node u1 INV b
+.node u2 AND2 a u1
+.node u3 INV u2
+.node u4 INV a
+.node u5 AND2 u4 b
+.node u6 INV u5
+.node u7 AND2 u3 u6
+.node u8 INV u7
+.node v1 INV c
+.node v2 AND2 v1 d
+.node v3 INV v2
+.node v4 INV d
+.node v5 AND2 c v4
+.node v6 INV v5
+.node v7 AND2 v3 v6
+.node w1 INV e
+.node w2 INV f
+.node w3 AND2 w1 w2
+.node w4 INV w3
+.node w5 AND2 u8 v7
+.node w6 INV w5
+.node w7 AND2 w6 w4
+.node w8 INV w7
+.root w8

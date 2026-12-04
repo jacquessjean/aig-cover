@@ -1,0 +1,12 @@
+# Small XOR2 test case
+.inputs a b
+.arrival a 2
+.node x1 INV b
+.node x2 AND2 a x1
+.node x3 INV x2
+.node x4 INV a
+.node x5 AND2 x4 b
+.node x6 INV x5
+.node x7 AND2 x3 x6
+.node x8 INV x7
+.root x8

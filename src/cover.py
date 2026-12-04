@@ -192,20 +192,18 @@ class AIG:
 
 
     def dp_delay(self):
-        print("MATCHES")
-        pprint(self.matches)
         cost_info = {}
         for i in self.inputs:
             cost_info[i] = [["", [], 0, self.arrival_times[i]]]
 
         for node in self.nodes:
-            print(f"node: {node}")
+            # print(f"node: {node}")
             cost_info[node] = []
             # print(self.matches[node])
             for option in self.matches[node]:
                 # ('AND2', ['s1', 's2'])
-                pprint(cost_info)
-                print(f"option: {option}")
+                # pprint(cost_info)
+                # print(f"option: {option}")
                 cell_name = option[0]
                 cell_inputs = option[1]
                 cell_area = masks[cell_name]["area"]
@@ -238,27 +236,27 @@ class AIG:
                         input_options.append(o)
                         # print(f"{o} is slower but smaller than {(critical_path_area, critical_path)}")
 
-                print("COST INFO UPDATE")
-                print(input_options)
+                # print("COST INFO UPDATE")
+                # print(input_options)
                 for i in input_options:
                     option_delay = cell_delay + i[1]
                     option_area = cell_area + i[0]
-                    print(f"COST INFO {cost_info[node]}")
+                    # print(f"COST INFO {cost_info[node]}")
                     found = False
                     for cost_info_option in cost_info[node]:
-                        print(f"cost_info_option: {cost_info_option} and {[cell_name, cell_inputs, option_area, option_delay]}")
-                        print(f"compare {cost_info_option[3]} < {option_delay} and {cost_info_option[2]} >= {option_area}")
+                        # print(f"cost_info_option: {cost_info_option} and {[cell_name, cell_inputs, option_area, option_delay]}")
+                        # print(f"compare {cost_info_option[3]} < {option_delay} and {cost_info_option[2]} >= {option_area}")
                         if cost_info_option[3] == option_delay:
                             if cost_info_option[2] >= option_area:
                                 found = True
-                                print(f"Replacing {cost_info_option} with {[cell_name, cell_inputs, option_area, option_delay]}")
+                                # print(f"Replacing {cost_info_option} with {[cell_name, cell_inputs, option_area, option_delay]}")
                                 cost_info[node].remove(cost_info_option)
                                 cost_info[node].append([cell_name, cell_inputs, option_area, option_delay])
                             else:
                                 found = True
-                                print(f"Not adding {[cell_name, cell_inputs, option_area, option_delay]} to {node} because {cost_info_option} is better")
+                                # print(f"Not adding {[cell_name, cell_inputs, option_area, option_delay]} to {node} because {cost_info_option} is better")
                     if not found:
-                        print(f"Adding {[cell_name, cell_inputs, option_area, option_delay]} to {node}")
+                        # print(f"Adding {[cell_name, cell_inputs, option_area, option_delay]} to {node}")
                         cost_info[node].append([cell_name, cell_inputs, option_area, option_delay])
 
 
@@ -318,5 +316,5 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/my_tests/test_delay_2.txt")
+    aig = AIG("tests/my_tests/test_map_xor.txt")
     aig.dp_delay()
