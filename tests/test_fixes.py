@@ -250,6 +250,122 @@ class Issue2SignatureTieBreak(FreshRepo):
         self.check("delay", DELAY_TIES)
 
 
+# Delay-mode ties that are decided below the child's cell name, so they need each
+# child's full signature (e.g. NAND3(AND2(),INV()) vs NAND3(AND2(INV()))).
+# Expected outputs were checked to be the same for many AND2 operand orders.
+DELAY_DEEP_TIES = [
+    (""".inputs i0 i1 i2 i3
+.arrival i2 1
+.arrival i3 5
+.node n1 AND2 i3 i2
+.node n2 AND2 i0 n1
+.node n3 AND2 n2 i3
+.node n4 AND2 i0 i0
+.node n5 INV n4
+.node n6 AND2 i2 i1
+.node n7 INV n6
+.node n8 AND2 n5 n7
+.node n9 AND2 n3 n8
+.root n9
+""", ['DELAY 13', 'AREA 24', 'AND2 n1', 'AND2 n2', 'AND2 n3', 'AND2 n4', 'AND2 n9', 'AOI21 n8']),
+    (""".inputs i0 i1 i2 i3
+.arrival i0 2
+.node n1 AND2 i2 i1
+.node n2 INV n1
+.node n3 AND2 i2 i1
+.node n4 INV n3
+.node n5 AND2 n2 n4
+.node n6 INV i0
+.node n7 AND2 i1 n6
+.node n8 INV n7
+.node n9 INV i0
+.node n10 AND2 n8 n9
+.node n11 AND2 n5 n10
+.root n11
+""", ['DELAY 7', 'AREA 18', 'AND2 n1', 'AND2 n11', 'AOI21 n10', 'AOI21 n5', 'INV n6']),
+    (""".inputs i0 i1 i2 i3
+.arrival i3 0
+.node n1 INV i2
+.node n2 AND2 i2 i2
+.node n3 AND2 n1 n2
+.node n4 INV n3
+.node n5 AND2 i2 i2
+.node n6 AND2 i3 i0
+.node n7 AND2 n5 n6
+.node n8 INV n7
+.node n9 AND2 n8 i3
+.node n10 INV n9
+.node n11 AND2 n4 n10
+.root n11
+""", ['DELAY 6', 'AREA 22', 'AND2 n2', 'AND2 n3', 'AND2 n5', 'AOI21 n11', 'INV n1', 'NAND3 n8']),
+    (""".inputs i0 i1 i2 i3
+.arrival i0 4
+.arrival i2 0
+.arrival i3 2
+.node n1 INV i0
+.node n2 INV n1
+.node n3 AND2 i1 n2
+.node n4 INV n3
+.node n5 AND2 i2 i1
+.node n6 AND2 i1 i2
+.node n7 AND2 n5 n6
+.node n8 INV n7
+.node n9 AND2 i1 i1
+.node n10 AND2 n8 n9
+.node n11 AND2 n4 n10
+.root n11
+""", ['DELAY 9', 'AREA 27', 'AND2 n10', 'AND2 n11', 'AND2 n6', 'AND2 n9', 'INV n1', 'INV n2', 'NAND2 n4', 'NAND3 n8']),
+]
+
+DELAY_SAME_ARRIVAL = [
+    (""".inputs i0 i1
+.arrival i1 5
+.node n1 AND2 i1 i1
+.node n2 AND2 n1 i0
+.node n3 INV n2
+.node n4 INV n3
+.node n5 INV n4
+.node n6 AND2 i0 i1
+.node n7 INV n6
+.node n8 AND2 i0 n7
+.node n9 INV n8
+.node n10 AND2 n5 n9
+.root n10
+""", ['DELAY 10', 'AREA 13', 'AOI21 n10', 'INV n4', 'NAND2 n7', 'NAND3 n3']),
+    (""".inputs i0 i1
+.arrival i0 1
+.node n1 AND2 i1 i0
+.node n2 INV n1
+.node n3 AND2 i0 n2
+.node n4 INV n3
+.node n5 INV i0
+.node n6 AND2 i1 n5
+.node n7 INV n6
+.node n8 INV n7
+.node n9 INV n8
+.node n10 INV n9
+.node n11 AND2 n4 n10
+.root n11
+""", ['DELAY 7', 'AREA 16', 'AOI21 n11', 'INV n5', 'INV n8', 'INV n9', 'NAND2 n2', 'NAND2 n7']),
+]
+
+
+class Issue2bDelaySignatureDeep(FreshRepo):
+    def test_delay_deep_signature_ties(self):
+        for k, (text, exp) in enumerate(DELAY_DEEP_TIES):
+            for label, t in (("as written", text), ("AND2 operands swapped", mirror(text))):
+                with self.subTest(case=k + 1, order=label):
+                    self.assertEqual(self.run_text("delay", t), exp)
+
+    def test_delay_one_entry_per_arrival(self):
+        # Not a tie-break: a node ends up with two entries for the same arrival time,
+        # and the root takes the costlier one, so AREA is too high.
+        for k, (text, exp) in enumerate(DELAY_SAME_ARRIVAL):
+            for label, t in (("as written", text), ("AND2 operands swapped", mirror(text))):
+                with self.subTest(case=k + 1, order=label):
+                    self.assertEqual(self.run_text("delay", t), exp)
+
+
 # ------------------------------------------------------------------ issue 3
 
 def xor_tree(order, root_inv=True, second_b="b"):

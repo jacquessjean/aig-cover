@@ -46,13 +46,13 @@ masks = {
         "delay": 2
     },
     "XNOR2": {
-        "patterns": [[2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0], [2, 1, 2, 1, 0, 0, 1, 2, 1, 0, 0], [2, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0], [2, 1, 2, 1, 0, 0, 1, 2, 0, 1, 0]],
+        "patterns": [[2, 1, 2, 3, 1, 4, 1, 2, 1, 3, 4], [2, 1, 2, 1, 3, 4, 1, 2, 1, 4, 3], [2, 1, 2, 3, 1, 4, 1, 2, 4, 1, 3], [2, 1, 2, 1, 3, 4, 1, 2, 3, 1, 4]],
         "input_size": 4,
         "area": 8,
         "delay": 3
     },
     "XOR2": {
-        "patterns": [[1, 2, 1, 2, 0, 1, 0, 1, 2, 1, 0, 0], [1, 2, 1, 2, 1, 0, 0, 1, 2, 1, 0, 0], [1, 2, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0], [1, 2, 1, 2, 1, 0, 0, 1, 2, 0, 1, 0]],
+        "patterns": [[1, 2, 1, 2, 3, 1, 4, 1, 2, 1, 3, 4], [1, 2, 1, 2, 1, 3, 4, 1, 2, 1, 4, 3], [1, 2, 1, 2, 3, 1, 4, 1, 2, 4, 1, 3], [1, 2, 1, 2, 1, 3, 4, 1, 2, 3, 1, 4]],
         "input_size": 4,
         "area": 8,
         "delay": 3
@@ -125,6 +125,9 @@ class AIG:
         stack = [root]
         out = []
 
+        threes = []
+        fours = []
+
         for node in mask_sequence:
             if not stack:
                 break
@@ -135,6 +138,18 @@ class AIG:
             if node == 0:
                 out.append(current)
                 # print(f"appended {current}")
+            
+            if node == 3:
+                out.append(current)
+                threes.append(current)
+            #     if threes and current != threes[0]:
+            #         return None
+
+            if node == 4:
+                out.append(current)
+                fours.append(current)
+            #     if fours and current != fours[0]:
+            #         return None
 
             if children and len(children) != node:
                 # print("continue")
@@ -144,9 +159,7 @@ class AIG:
         if masks[mask]["input_size"] == 4:
             if len(out) != 4:
                 return None
-            if out[0] != out[2]:
-                return None
-            if out[1] != out[3]:
+            if len(set(threes)) > 1 or len(set(fours)) > 1:
                 return None
             out = list(set(out))
             if len(out) > 2:
@@ -232,7 +245,8 @@ class AIG:
             for i in p:
                 area += i[0]
                 delay = max(delay, i[1])
-                signature_parts.append(i[2] + "()")
+                if i[2]:
+                    signature_parts.append(i[2] + "()")
             signature_parts.sort()
             string = ",".join(signature_parts)
             actual_metadata.append((area, delay, string))
@@ -292,12 +306,16 @@ class AIG:
                 # print("COST INFO UPDATE")
                 # print(input_options)
                 for i in input_options:
+                    # print(i)
                     option_delay = cell_delay + i[1]
                     option_area = cell_area + i[0]
                     option_signature = cell_name + "(" + i[2] + ")"
+                    # print(i)
+                    # print(option_signature)
                     # print(f"COST INFO {cost_info[node]}")
+
                     found = False
-                    for cost_info_option in cost_info[node]:
+                    for cost_info_option in list(cost_info[node]):
                         # print(f"cost_info_option: {cost_info_option} and {[cell_name, cell_inputs, option_area, option_delay, option_signature]}")
                         # print(f"compare {cost_info_option[3]} < {option_delay} and {cost_info_option[2]} >= {option_area}")
                         if cost_info_option[3] == option_delay:
@@ -389,4 +407,4 @@ class AIG:
 
 if __name__ == "__main__":
     aig = AIG("tests/my_tests/notxor_2.txt")
-    print(aig.area_mode)
+    # print(aig.area_mode)
