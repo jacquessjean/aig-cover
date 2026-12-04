@@ -328,14 +328,15 @@ class AIG:
                             if cost_info_option[2] == option_area and cost_info_option[4] > option_signature:
                                 cost_info[node].remove(cost_info_option)
                                 cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
+                                found = True
                             elif cost_info_option[2] > option_area:
                                 found = True
                                 # print(f"Replacing {cost_info_option} with {[cell_name, cell_inputs, option_area, option_delay, option_signature]}")
                                 cost_info[node].remove(cost_info_option)
                                 cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
-                            else:
-                                found = True
-                                # print(f"Not adding {[cell_name, cell_inputs, option_area, option_delay, option_signature]} to {node} because {cost_info_option} is better")
+                            # else:
+                            #     found = True
+                            #     # print(f"Not adding {[cell_name, cell_inputs, option_area, option_delay, option_signature]} to {node} because {cost_info_option} is better")
                     if not found:
                         # print(f"Adding {[cell_name, cell_inputs, option_area, option_delay, option_signature]} to {node}")
                         cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
