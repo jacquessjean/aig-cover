@@ -9,7 +9,7 @@ size written to experiments/trees/ (timing mode uses copies with random input
 arrivals). Per-tree results go to experiments/results/greedy_area.csv and
 greedy_timing.csv; Markdown tables are printed for the slides.
 
-    python experiments/compare_greedy.py              # sizes 10 .. 100, 5 seeds each
+    python experiments/compare_greedy.py              # sizes 10 .. 2000, 5 seeds each
     python experiments/compare_greedy.py --quick      # fewer sizes and seeds
 
 Times are in milliseconds. t_parse_match_ms is reading + parsing the file and
@@ -100,7 +100,7 @@ def table(header, rows):
 
 def main():
     quick = "--quick" in sys.argv
-    sizes = [10, 50] if quick else [10, 25, 50, 100]
+    sizes = [10, 50, 100, 500, 1000] if quick else [10, 25, 50, 100, 250, 500, 1000, 2000]
     seeds = range(2) if quick else range(5)
 
     TREES.mkdir(exist_ok=True)
@@ -140,8 +140,7 @@ def main():
            "parse+match ms", "DP ms", "greedy ms"], rows)
 
     # ---- timing mode -----------------------------------------------------
-    # run.py's delay DP does not finish on test_500_nodes yet; keep it out of this pass.
-    fixed_timing = [run_timing(p) for p in fixed if p.stem != "test_500_nodes"]
+    fixed_timing = [run_timing(p) for p in fixed]
     rand_timing = {n: [run_timing(p) for p in ps] for n, ps in random_timing.items()}
     out_t = write_csv("greedy_timing.csv", fixed_timing + [r for rs in rand_timing.values() for r in rs])
 
