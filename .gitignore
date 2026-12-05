@@ -1,3 +1,4 @@
 tests/my_tests/out/*.out
 .claude
 __pycache__/
+experiments/trees

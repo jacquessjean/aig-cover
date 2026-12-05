@@ -334,9 +334,8 @@ class AIG:
                                 # print(f"Replacing {cost_info_option} with {[cell_name, cell_inputs, option_area, option_delay, option_signature]}")
                                 cost_info[node].remove(cost_info_option)
                                 cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
-                            # else:
-                            #     found = True
-                            #     # print(f"Not adding {[cell_name, cell_inputs, option_area, option_delay, option_signature]} to {node} because {cost_info_option} is better")
+                            else:
+                                found = True
                     if not found:
                         # print(f"Adding {[cell_name, cell_inputs, option_area, option_delay, option_signature]} to {node}")
                         cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
@@ -413,6 +412,6 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/my_tests/test_area_2.txt")
+    aig = AIG("tests/my_tests/test_500_nodes.txt")
     print(aig.area_mode)
     print(aig.delay_mode)

@@ -1,0 +1,511 @@
+# random tree: 500 nodes, seed 1
+.inputs i0 i1 i2 i3 i4 i5 i6 i7
+.arrival i0 6
+.arrival i1 5
+.arrival i2 5
+.arrival i3 2
+.arrival i4 5
+.arrival i5 2
+.arrival i6 0
+.arrival i7 4
+.node n0 AND2 n109 n8
+.node n1 INV i3
+.node n2 AND2 i7 n1
+.node n3 INV n2
+.node n4 INV i7
+.node n5 AND2 n4 i3
+.node n6 INV n5
+.node n7 AND2 n3 n6
+.node n8 AND2 n7 n9
+.node n9 INV n18
+.node n10 INV i4
+.node n11 AND2 i6 n10
+.node n12 INV n11
+.node n13 INV i6
+.node n14 AND2 n13 i4
+.node n15 INV n14
+.node n16 AND2 n12 n15
+.node n17 INV n16
+.node n18 AND2 n17 n26
+.node n19 INV i4
+.node n20 AND2 i3 n19
+.node n21 INV n20
+.node n22 INV i3
+.node n23 AND2 n22 i4
+.node n24 INV n23
+.node n25 AND2 n21 n24
+.node n26 AND2 n25 n27
+.node n27 INV n36
+.node n28 INV i5
+.node n29 AND2 i6 n28
+.node n30 INV n29
+.node n31 INV i6
+.node n32 AND2 n31 i5
+.node n33 INV n32
+.node n34 AND2 n30 n33
+.node n35 INV n34
+.node n36 AND2 n37 n35
+.node n37 INV n38
+.node n38 AND2 n46 n39
+.node n39 AND2 n44 n40
+.node n40 INV n41
+.node n41 INV n42
+.node n42 AND2 n43 i0
+.node n43 AND2 i4 i2
+.node n44 INV n45
+.node n45 INV i6
+.node n46 AND2 n97 n47
+.node n47 AND2 n66 n48
+.node n48 AND2 n65 n49
+.node n49 AND2 n53 n50
+.node n50 AND2 i1 n51
+.node n51 INV n52
+.node n52 AND2 i7 i1
+.node n53 AND2 n59 n54
+.node n54 INV n55
+.node n55 AND2 n56 i0
+.node n56 INV n57
+.node n57 AND2 n58 i2
+.node n58 INV i3
+.node n59 AND2 n64 n60
+.node n60 AND2 n63 n61
+.node n61 AND2 n62 i5
+.node n62 AND2 i6 i0
+.node n63 AND2 i6 i3
+.node n64 AND2 i3 i5
+.node n65 AND2 i5 i7
+.node n66 INV n67
+.node n67 AND2 n87 n68
+.node n68 INV n69
+.node n69 INV n70
+.node n70 AND2 n79 n71
+.node n71 INV n72
+.node n72 AND2 i2 n73
+.node n73 INV n74
+.node n74 INV n75
+.node n75 INV n76
+.node n76 AND2 i1 n77
+.node n77 INV n78
+.node n78 AND2 i4 i5
+.node n79 INV n80
+.node n80 AND2 n86 n81
+.node n81 AND2 n84 n82
+.node n82 AND2 n83 i7
+.node n83 AND2 i6 i4
+.node n84 INV n85
+.node n85 AND2 i4 i1
+.node n86 AND2 i0 i6
+.node n87 INV n96
+.node n88 INV i5
+.node n89 AND2 i7 n88
+.node n90 INV n89
+.node n91 INV i7
+.node n92 AND2 n91 i5
+.node n93 INV n92
+.node n94 AND2 n90 n93
+.node n95 INV n94
+.node n96 AND2 n95 i6
+.node n97 INV n98
+.node n98 AND2 n101 n99
+.node n99 AND2 i6 n100
+.node n100 INV i5
+.node n101 INV n102
+.node n102 INV n103
+.node n103 AND2 i7 n104
+.node n104 INV n105
+.node n105 AND2 n107 n106
+.node n106 AND2 i6 i2
+.node n107 AND2 i3 n108
+.node n108 INV i0
+.node n109 AND2 n148 n110
+.node n110 INV n111
+.node n111 INV n112
+.node n112 AND2 n129 n113
+.node n113 INV n114
+.node n114 AND2 n118 n115
+.node n115 AND2 i3 n116
+.node n116 INV n117
+.node n117 AND2 i2 i0
+.node n118 AND2 n121 n119
+.node n119 INV n120
+.node n120 INV i1
+.node n121 AND2 i3 i7
+.node n122 INV i1
+.node n123 AND2 i2 n122
+.node n124 INV n123
+.node n125 INV i2
+.node n126 AND2 n125 i1
+.node n127 INV n126
+.node n128 AND2 n124 n127
+.node n129 AND2 n130 n128
+.node n130 INV n131
+.node n131 AND2 n136 n132
+.node n132 INV n133
+.node n133 INV n134
+.node n134 INV n135
+.node n135 AND2 i1 i2
+.node n136 INV n137
+.node n137 AND2 n139 n138
+.node n138 AND2 i5 i2
+.node n139 INV i6
+.node n140 INV i2
+.node n141 AND2 i1 n140
+.node n142 INV n141
+.node n143 INV i1
+.node n144 AND2 n143 i2
+.node n145 INV n144
+.node n146 AND2 n142 n145
+.node n147 INV n146
+.node n148 AND2 n149 n147
+.node n149 AND2 n442 n150
+.node n150 INV n151
+.node n151 AND2 n436 n152
+.node n152 INV n153
+.node n153 AND2 n416 n154
+.node n154 AND2 n201 n155
+.node n155 AND2 n158 n156
+.node n156 INV n157
+.node n157 AND2 i6 i6
+.node n158 AND2 n183 n159
+.node n159 AND2 n173 n160
+.node n160 AND2 i3 n169
+.node n161 INV i5
+.node n162 AND2 i4 n161
+.node n163 INV n162
+.node n164 INV i4
+.node n165 AND2 n164 i5
+.node n166 INV n165
+.node n167 AND2 n163 n166
+.node n168 INV n167
+.node n169 AND2 n168 n170
+.node n170 AND2 n172 n171
+.node n171 INV i1
+.node n172 AND2 i4 i1
+.node n173 AND2 n175 n174
+.node n174 AND2 i4 i5
+.node n175 INV n176
+.node n176 INV n177
+.node n177 INV n178
+.node n178 INV n179
+.node n179 AND2 i5 n180
+.node n180 AND2 n182 n181
+.node n181 INV i5
+.node n182 AND2 i0 i4
+.node n183 AND2 n192 n184
+.node n184 INV n185
+.node n185 INV n186
+.node n186 AND2 n188 n187
+.node n187 INV i3
+.node n188 INV n189
+.node n189 INV n190
+.node n190 INV n191
+.node n191 AND2 i0 i1
+.node n192 INV n193
+.node n193 AND2 n194 i7
+.node n194 AND2 n200 n195
+.node n195 INV n196
+.node n196 AND2 n198 n197
+.node n197 INV i2
+.node n198 INV n199
+.node n199 INV i2
+.node n200 AND2 i1 i4
+.node n201 AND2 n262 n202
+.node n202 AND2 n253 n203
+.node n203 AND2 n204 i5
+.node n204 AND2 n210 n205
+.node n205 AND2 n209 n206
+.node n206 INV n207
+.node n207 AND2 i4 n208
+.node n208 INV i3
+.node n209 AND2 i4 i6
+.node n210 AND2 n224 n219
+.node n211 INV i7
+.node n212 AND2 i2 n211
+.node n213 INV n212
+.node n214 INV i2
+.node n215 AND2 n214 i7
+.node n216 INV n215
+.node n217 AND2 n213 n216
+.node n218 INV n217
+.node n219 AND2 n220 n218
+.node n220 AND2 n221 i0
+.node n221 INV n222
+.node n222 INV n223
+.node n223 INV i2
+.node n224 AND2 n245 n225
+.node n225 AND2 n226 i1
+.node n226 INV n227
+.node n227 AND2 n231 n228
+.node n228 AND2 n229 i3
+.node n229 INV n230
+.node n230 AND2 i6 i3
+.node n231 AND2 n234 n232
+.node n232 AND2 n233 i3
+.node n233 INV i1
+.node n234 AND2 n240 n235
+.node n235 INV n236
+.node n236 AND2 n239 n237
+.node n237 INV n238
+.node n238 AND2 i7 i2
+.node n239 AND2 i2 i6
+.node n240 INV n241
+.node n241 AND2 i1 n242
+.node n242 AND2 n244 n243
+.node n243 AND2 i2 i6
+.node n244 AND2 i4 i1
+.node n245 INV n246
+.node n246 AND2 n252 n247
+.node n247 AND2 n248 i1
+.node n248 AND2 n251 n249
+.node n249 AND2 n250 i6
+.node n250 INV i5
+.node n251 AND2 i1 i3
+.node n252 AND2 i4 i1
+.node n253 INV n254
+.node n254 AND2 n259 n255
+.node n255 AND2 i3 n256
+.node n256 INV n257
+.node n257 AND2 i2 n258
+.node n258 AND2 i4 i2
+.node n259 INV n260
+.node n260 AND2 n261 i7
+.node n261 AND2 i7 i5
+.node n262 INV n263
+.node n263 AND2 n364 n264
+.node n264 INV n265
+.node n265 INV n266
+.node n266 AND2 n278 n267
+.node n267 AND2 n276 n268
+.node n268 INV n269
+.node n269 INV n270
+.node n270 AND2 n273 n271
+.node n271 AND2 n272 i5
+.node n272 INV i7
+.node n273 AND2 n275 n274
+.node n274 INV i6
+.node n275 INV i7
+.node n276 INV n277
+.node n277 AND2 i0 i3
+.node n278 AND2 n306 n279
+.node n279 AND2 n280 i6
+.node n280 AND2 n290 n281
+.node n281 AND2 n282 i3
+.node n282 INV n283
+.node n283 INV n284
+.node n284 INV n285
+.node n285 AND2 n287 n286
+.node n286 INV i1
+.node n287 AND2 n288 i3
+.node n288 AND2 n289 i0
+.node n289 AND2 i4 i6
+.node n290 AND2 i5 n291
+.node n291 INV n292
+.node n292 INV n293
+.node n293 AND2 n294 i4
+.node n294 INV n295
+.node n295 AND2 n296 i2
+.node n296 AND2 i1 n297
+.node n297 INV n298
+.node n298 INV i6
+.node n299 INV i4
+.node n300 AND2 i2 n299
+.node n301 INV n300
+.node n302 INV i2
+.node n303 AND2 n302 i4
+.node n304 INV n303
+.node n305 AND2 n301 n304
+.node n306 AND2 n305 n307
+.node n307 INV n308
+.node n308 INV n309
+.node n309 AND2 n349 n310
+.node n310 INV n319
+.node n311 INV i3
+.node n312 AND2 i5 n311
+.node n313 INV n312
+.node n314 INV i5
+.node n315 AND2 n314 i3
+.node n316 INV n315
+.node n317 AND2 n313 n316
+.node n318 INV n317
+.node n319 AND2 n318 n320
+.node n320 INV n321
+.node n321 AND2 n323 n322
+.node n322 AND2 i6 i3
+.node n323 INV n324
+.node n324 AND2 n339 n325
+.node n325 INV n326
+.node n326 INV n327
+.node n327 AND2 n330 n328
+.node n328 AND2 n329 i3
+.node n329 AND2 i2 i1
+.node n330 AND2 n337 n331
+.node n331 AND2 n335 n332
+.node n332 AND2 i5 n333
+.node n333 INV n334
+.node n334 INV i7
+.node n335 INV n336
+.node n336 AND2 i4 i3
+.node n337 INV n338
+.node n338 INV i5
+.node n339 INV n340
+.node n340 INV n341
+.node n341 AND2 n346 n342
+.node n342 AND2 n343 i7
+.node n343 INV n344
+.node n344 AND2 i6 n345
+.node n345 AND2 i3 i1
+.node n346 INV n347
+.node n347 AND2 i6 n348
+.node n348 AND2 i7 i4
+.node n349 AND2 n359 n350
+.node n350 INV n351
+.node n351 INV n352
+.node n352 INV n353
+.node n353 INV n354
+.node n354 INV n355
+.node n355 AND2 n356 i4
+.node n356 AND2 n358 n357
+.node n357 INV i2
+.node n358 AND2 i6 i0
+.node n359 INV n360
+.node n360 AND2 i0 n361
+.node n361 AND2 n363 n362
+.node n362 INV i7
+.node n363 AND2 i0 i0
+.node n364 INV n365
+.node n365 AND2 n389 n366
+.node n366 INV n367
+.node n367 AND2 n368 i3
+.node n368 INV n369
+.node n369 AND2 n382 n370
+.node n370 AND2 n373 n371
+.node n371 INV n372
+.node n372 AND2 i6 i5
+.node n373 AND2 n374 i6
+.node n374 AND2 n381 n375
+.node n375 AND2 n376 i1
+.node n376 INV n377
+.node n377 AND2 n380 n378
+.node n378 INV n379
+.node n379 INV i6
+.node n380 AND2 i7 i1
+.node n381 AND2 i0 i5
+.node n382 INV n383
+.node n383 INV n384
+.node n384 AND2 n386 n385
+.node n385 AND2 i4 i0
+.node n386 INV n387
+.node n387 AND2 i0 n388
+.node n388 INV i6
+.node n389 INV n390
+.node n390 AND2 n391 i1
+.node n391 INV n392
+.node n392 INV n393
+.node n393 INV n394
+.node n394 AND2 n398 n395
+.node n395 AND2 i5 n396
+.node n396 AND2 n397 i0
+.node n397 AND2 i3 i2
+.node n398 INV n399
+.node n399 INV n407
+.node n400 INV i3
+.node n401 AND2 i5 n400
+.node n402 INV n401
+.node n403 INV i5
+.node n404 AND2 n403 i3
+.node n405 INV n404
+.node n406 AND2 n402 n405
+.node n407 AND2 n408 n406
+.node n408 INV n409
+.node n409 INV n410
+.node n410 AND2 n412 n411
+.node n411 INV i1
+.node n412 INV n413
+.node n413 AND2 n415 n414
+.node n414 AND2 i4 i7
+.node n415 AND2 i1 i6
+.node n416 AND2 n432 n424
+.node n417 INV i6
+.node n418 AND2 i4 n417
+.node n419 INV n418
+.node n420 INV i4
+.node n421 AND2 n420 i6
+.node n422 INV n421
+.node n423 AND2 n419 n422
+.node n424 AND2 n425 n423
+.node n425 AND2 n430 n426
+.node n426 INV n427
+.node n427 AND2 n428 i5
+.node n428 AND2 n429 i5
+.node n429 AND2 i2 i0
+.node n430 INV n431
+.node n431 INV i2
+.node n432 AND2 n435 n433
+.node n433 AND2 i4 n434
+.node n434 AND2 i3 i1
+.node n435 INV i1
+.node n436 AND2 n441 n437
+.node n437 AND2 n440 n438
+.node n438 AND2 n439 i0
+.node n439 AND2 i3 i4
+.node n440 AND2 i6 i3
+.node n441 AND2 i7 i3
+.node n442 AND2 n484 n443
+.node n443 INV n444
+.node n444 INV n445
+.node n445 INV n446
+.node n446 AND2 n455 i6
+.node n447 INV i0
+.node n448 AND2 i7 n447
+.node n449 INV n448
+.node n450 INV i7
+.node n451 AND2 n450 i0
+.node n452 INV n451
+.node n453 AND2 n449 n452
+.node n454 INV n453
+.node n455 AND2 n456 n454
+.node n456 AND2 i4 n457
+.node n457 AND2 n468 n458
+.node n458 AND2 n460 n459
+.node n459 AND2 i6 i6
+.node n460 AND2 n464 n461
+.node n461 AND2 i0 n462
+.node n462 AND2 i6 n463
+.node n463 AND2 i0 i4
+.node n464 INV n465
+.node n465 AND2 n466 i0
+.node n466 AND2 i4 n467
+.node n467 AND2 i7 i4
+.node n468 INV n469
+.node n469 AND2 n479 n470
+.node n470 AND2 n472 n471
+.node n471 INV i6
+.node n472 INV n473
+.node n473 AND2 n477 n474
+.node n474 INV n475
+.node n475 INV n476
+.node n476 AND2 i4 i4
+.node n477 AND2 n478 i6
+.node n478 INV i7
+.node n479 INV n480
+.node n480 AND2 n481 i6
+.node n481 INV n482
+.node n482 INV n483
+.node n483 AND2 i1 i0
+.node n484 AND2 n497 n485
+.node n485 AND2 i4 n486
+.node n486 AND2 i2 n487
+.node n487 AND2 n492 n488
+.node n488 INV n489
+.node n489 AND2 i0 n490
+.node n490 AND2 n491 i1
+.node n491 AND2 i7 i2
+.node n492 AND2 i3 n493
+.node n493 AND2 i6 n494
+.node n494 AND2 n496 n495
+.node n495 AND2 i1 i6
+.node n496 AND2 i2 i1
+.node n497 AND2 n498 i4
+.node n498 AND2 i0 n499
+.node n499 AND2 i1 i7
+.root n0
