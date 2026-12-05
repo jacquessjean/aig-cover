@@ -258,10 +258,15 @@ def report(rows):
                 sum(r["tree_and2"] - r["abc_and_after_strash"] for r in rs)]
                + [gap_cell([pct(r[f"{f}_area"], r["dp_area"]) for r in rs]) for f in flows]
                for n, rs in sorted(by_n.items())])
-        print(f"\n## {NAMES[family]}, delay mode (mean delay; mean % area over "
-              "run.py delay at that delay)\n")
-        table(["nodes", "run.py delay", "abc_map", "abc_dch_map", "abc_map area %",
-               "abc_dch_map area %"],
+        # The covers compared here usually have different delays (ABC is often faster), so
+        # the area column is not an area at equal delay.
+        print(f"\n## {NAMES[family]}, delay mode (mean root delay; mean % area vs. "
+              "run.py delay's area, worst in brackets)\n")
+        print("ABC's covers usually have a different (smaller) delay than run.py delay's, "
+              "so these areas are not at equal delay.\n")
+        table(["nodes", "run.py delay", "abc_map", "abc_dch_map",
+               "abc_map: % area vs. run.py delay's area",
+               "abc_dch_map: % area vs. run.py delay's area"],
               [[n, mean([r["dp_delay"] for r in rs]),
                 mean([r["abc_map_delay"] for r in rs]), mean([r["abc_dch_map_delay"] for r in rs]),
                 gap_cell([pct(r["abc_map_area"], r["dp_delay_area"]) for r in rs]),

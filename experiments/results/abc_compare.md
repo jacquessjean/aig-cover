@@ -42,9 +42,11 @@ Delay baseline: run.py delay (the Pareto DP).
 | 2000 | 5 | 5 | 3722 | -76.0 (-96.6) | -74.1 (-96.0) | -76.0 (-96.5) | -100.0 (-100.0) |
 
 
-## Random trees, delay mode (mean delay; mean % area over run.py delay at that delay)
+## Random trees, delay mode (mean root delay; mean % area vs. run.py delay's area, worst in brackets)
 
-| nodes | run.py delay | abc_map | abc_dch_map | abc_map area % | abc_dch_map area % |
+ABC's covers usually have a different (smaller) delay than run.py delay's, so these areas are not at equal delay.
+
+| nodes | run.py delay | abc_map | abc_dch_map | abc_map: % area vs. run.py delay's area | abc_dch_map: % area vs. run.py delay's area |
 |---|---|---|---|---|---|
 | 10 | 8.0 | 5.0 | 1.0 | -38.8 (-66.7) | -92.6 (-100.0) |
 | 25 | 9.8 | 7.4 | 4.0 | -28.9 (-46.2) | -61.0 (-100.0) |
@@ -69,9 +71,11 @@ Delay baseline: run.py delay (the Pareto DP).
 | 2000 | 5 | 5 | 1948 | -39.0 (-39.7) | -39.6 (-40.4) | -37.3 (-38.0) | -100.0 (-100.0) |
 
 
-## Trap trees, delay mode (mean delay; mean % area over run.py delay at that delay)
+## Trap trees, delay mode (mean root delay; mean % area vs. run.py delay's area, worst in brackets)
 
-| nodes | run.py delay | abc_map | abc_dch_map | abc_map area % | abc_dch_map area % |
+ABC's covers usually have a different (smaller) delay than run.py delay's, so these areas are not at equal delay.
+
+| nodes | run.py delay | abc_map | abc_dch_map | abc_map: % area vs. run.py delay's area | abc_dch_map: % area vs. run.py delay's area |
 |---|---|---|---|---|---|
 | 20 | 5.0 | 5.0 | 4.8 | +7.6 (+9.5) | -13.3 (-66.7) |
 | 40 | 6.0 | 6.0 | 5.6 | +4.0 (+6.7) | -23.6 (-62.2) |
@@ -96,9 +100,11 @@ Delay baseline: run.py delay (the Pareto DP).
 | 2000 | 5 | 0 | 0 | -17.5 (-18.8) | -16.9 (-18.3) | -17.4 (-18.8) | -18.3 (-19.2) |
 
 
-## Read-once trees, delay mode (mean delay; mean % area over run.py delay at that delay)
+## Read-once trees, delay mode (mean root delay; mean % area vs. run.py delay's area, worst in brackets)
 
-| nodes | run.py delay | abc_map | abc_dch_map | abc_map area % | abc_dch_map area % |
+ABC's covers usually have a different (smaller) delay than run.py delay's, so these areas are not at equal delay.
+
+| nodes | run.py delay | abc_map | abc_dch_map | abc_map: % area vs. run.py delay's area | abc_dch_map: % area vs. run.py delay's area |
 |---|---|---|---|---|---|
 | 10 | 7.4 | 6.0 | 5.2 | -18.6 (-28.0) | -19.1 (-28.0) |
 | 25 | 9.6 | 8.2 | 7.2 | -7.8 (-14.8) | -9.6 (-15.7) |
