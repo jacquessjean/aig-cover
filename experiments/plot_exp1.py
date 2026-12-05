@@ -124,7 +124,12 @@ FAMILIES = [
      "Trap trees (common.trap_tree), all input arrivals 0: built so that DP's "
      "delay-mode area estimate is wrong at every motif copy."),
 ]
-ALL3 = ("greedy", "dp", "pareto")
+ALL = tuple(key for key, *_ in METHODS)
+
+
+def has(data, column):
+    """True if the rows of this panel have the column (some columns exist in one mode only)."""
+    return column in next(iter(data.values()))[0]
 
 
 def figure(name, note, panels, log_y=False):
@@ -144,7 +149,8 @@ def figure(name, note, panels, log_y=False):
             ax.text(0.5, 0.5, "all methods reach the baseline: 0% at every size",
                     transform=ax.transAxes, ha="center", fontsize=9, color=MUTED)
         lines(ax, sizes, drawn)
-    axes[0].legend(frameon=False, loc="best")
+    # The legend goes on the graph with the most methods.
+    max(axes, key=lambda ax: len(ax.get_lines())).legend(frameon=False, loc="best")
     fig.text(0.01, 0.01, note, fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 0.96, 1), w_pad=4)
     out = RESULTS / f"exp1_{name}.png"
@@ -153,14 +159,15 @@ def figure(name, note, panels, log_y=False):
     return out
 
 
-def gaps(metric, methods=ALL3):
+def gaps(metric, methods=ALL):
     return lambda data, sizes: [(label, c, m, [pct_over_pareto(data[n], key, metric) for n in sizes])
-                                for key, label, c, m in METHODS if key in methods]
+                                for key, label, c, m in METHODS
+                                if key in methods and has(data, f"{key}_{metric}")]
 
 
 def times(data, sizes):
     return [(label, c, m, [mean(data[n], f"t_{key}_ms") for n in sizes])
-            for key, label, c, m in METHODS]
+            for key, label, c, m in METHODS if has(data, f"t_{key}_ms")]
 
 
 def plot_family(family, area_regex, delay_regex, note):

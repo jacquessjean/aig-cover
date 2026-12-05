@@ -285,6 +285,7 @@ def main():
                          f"{m('t_greedy_ms'):.3f}", f"{m('t_dp_ms'):.3f}", f"{m('t_pareto_ms'):.3f}"])
         table(["nodes"] + delay_header, rows)
 
+
     problems = checks(all_area, all_delay)
     print("\n".join("WARNING " + p for p in problems) if problems else "Sanity checks passed.")
     print(f"wrote {out_a.relative_to(REPO)} and {out_d.relative_to(REPO)}")

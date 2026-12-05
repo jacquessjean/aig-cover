@@ -12,6 +12,8 @@ except `plot_exp1.py`, which uses [matplotlib](https://matplotlib.org).
 | `common.py` | Loads a tree (parse + match, no DP), checks that a cover is legal, scores a cover (area, root arrival), rebuilds a cover from a `dp_area`/`dp_delay` path, generates random subject trees and trap trees |
 | `greedy.py` | Greedy covers: largest matching pattern first (area mode), fastest cover per node (delay mode) |
 | `dp_delay.py` | Delay mode with a normal one-value-per-node DP plus top-down area recovery |
+| `slack_dp.py` | Delay mode with a two-pass slack-budgeted DP: forward min-delay DP, then area recovery in reverse topological order under a target delay |
+| `compare_slack_dp.py` | Slack DP against DP only (same trees as experiment 1): same cover?, area, delay, run time |
 | `pareto.py` | Pareto fronts of (area, arrival) per node; area mode or delay mode |
 | `experiment1.py` | Experiment 1: greedy vs. DP vs. Pareto in both modes, on all test trees and random trees of 10 to 2000 nodes |
 | `plot_exp1.py` | Plots of experiment 1 (quality and run time against tree size), from its CSV files |
@@ -54,6 +56,26 @@ uses 17-24% more area than Pareto at every size, more than greedy (about 9%). Wi
 arrivals most copies get slack and the gap falls to about 4%, and on the random trees it is
 almost always 0. The mistake needs tight timing.
 
+**Slack DP, delay mode (`slack_dp.map_slack_budgeted_dp`).** Stage 1 is a forward
+min-delay DP (earliest arrival per node, fastest match kept). The target delay is the
+minimum root arrival, or a given `target_delay` if larger. Stages 2 and 3 walk every node in
+reverse topological order with a required time (inf except at the root): each node takes
+the smallest-area match (cell area plus the inputs' minimum subtree areas, the area-mode DP's
+metric) whose earliest arrival meets its required time, then tightens its inputs' required
+times. Stage 4 rebuilds the cover and checks its delay against the target. In a tree, nodes
+inside a pattern keep an infinite required time and change nothing, so at the minimum delay
+this makes the same choices as `dp_delay.py`: same cover on all 128 trees of experiment 1,
+at about 1.8 times DP's run time because it visits every node, not only the cover's. This is
+not because the library has no area/delay trade-offs (it has: INV over NOR2 is area 5, delay
+3, and NAND2 over two INVs is area 7, delay 2; the root's Pareto front has more than one
+point on 115 of 168 trees). It is because the method's extra machinery (required times
+merged over several fanouts) only matters in a DAG, and every subject graph here is a tree.
+`compare_slack_dp.py` compares it with DP alone and writes
+`experiments/results/slack_vs_dp.csv` and `slack_vs_dp.png`; it is kept out of
+experiment 1. Its own use is
+a looser `target_delay`, which trades delay for area (on `late.txt`: target 8 gives area 14,
+target 9 gives 11, the area-mode cover).
+
 **Pareto, area mode.** Each node keeps every (area, arrival) pair that no other cover beats
 on both. At a match, for each arrival `d` in the input fronts, each input takes its
 smallest-area point with arrival ≤ `d`. This makes at most one candidate per input front
@@ -67,6 +89,8 @@ python experiments/experiment1.py --quick     # fewer sizes and seeds
 python experiments/plot_exp1.py               # plots, after experiment1.py
 python experiments/greedy.py [map|delay] FILE # one tree, in run.py's output format plus DELAY
 python experiments/dp_delay.py FILE
+python experiments/slack_dp.py FILE [TARGET_DELAY]
+python experiments/compare_slack_dp.py       # slack DP vs. DP (about 3 s)
 python experiments/pareto.py [map|delay] FILE
 ```
 
