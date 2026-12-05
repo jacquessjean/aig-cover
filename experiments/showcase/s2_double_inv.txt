@@ -1,0 +1,7 @@
+# Double inversion: f = INV(INV(a.b)) . c = a.b.c. strash removes the INV pair.
+.inputs a b c
+.node n1 AND2 a b
+.node n2 INV n1
+.node n3 INV n2
+.node n4 AND2 n3 c
+.root n4

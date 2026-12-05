@@ -1,0 +1,7 @@
+# Constant: f = (a.b) . (!a.c) = 0. strash does not see it (a and !a are in different ANDs); dch proves it.
+.inputs a b c
+.node n1 AND2 a b
+.node n2 INV a
+.node n3 AND2 n2 c
+.node n4 AND2 n1 n3
+.root n4

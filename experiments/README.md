@@ -17,6 +17,10 @@ except `plot_exp1.py`, which uses [matplotlib](https://matplotlib.org).
 | `pareto.py` | Pareto fronts of (area, arrival) per node; area mode or delay mode |
 | `experiment1.py` | Experiment 1: greedy vs. DP vs. Pareto in both modes, on all test trees and random trees of 10 to 2000 nodes |
 | `plot_exp1.py` | Plots of experiment 1 (quality and run time against tree size), from its CSV files |
+| `abc_compare.py` | Experiment 2: our DP against ABC's mappers on the same trees and the same 9 cells |
+| `abc/lib9.genlib` | The 9 cells as an ABC genlib library (same areas and delays, fanout delay 0) |
+| `plot_abc.py` | Plots of experiment 2, from `results/abc_compare.csv` |
+| `abc_showcase.py`, `showcase/` | Worked examples for experiment 2: tiny trees, one mechanism each, our cover next to ABC's gates (`results/abc_showcase.md`) |
 
 ## Experiment 1: greedy vs. DP vs. Pareto
 
@@ -132,3 +136,81 @@ any of these fails:
 - In delay mode, no method may have less area than `run.py delay`.
 - `run.py delay` must give the same result as `pareto.py delay`, which serves as an
   independent reference while `dp_delay` changes.
+
+## Experiment 2: our DP vs. ABC
+
+[ABC](https://github.com/berkeley-abc/abc) (here `yosys-abc`, run under WSL/Linux) gets the
+9 cells as `abc/lib9.genlib` and each subject tree as BLIF (one `.names` per AND2/INV). The
+trees are experiment 1's fixed trees and its random and trap trees with all arrivals 0
+(same generators, seeds and file names), plus read-once trees (`common.clean_tree`, files
+`clean_<nodes>_s<seed>.txt`): every leaf is a new primary input and no INV sits on an INV,
+so there is no `x · !x`, no constant, no repeated subtree and no double inversion for ABC to
+remove. Per tree, four flows:
+
+| Flow | ABC commands | What it is |
+|---|---|---|
+| `abc_map_a` | `read_library; read_blif; strash; map -a` | area-only mapping on the tree's structure |
+| `abc_amap` | `... strash; amap` | ABC's area-oriented mapper |
+| `abc_map` | `... strash; map` | delay mapping with area recovery |
+| `abc_dch_map` | `... strash; dch; map` | the same after structural choices (restructuring) |
+
+`strash` first stops `map` from balancing the AIG (`map` alone strashes and balances).
+Every ABC netlist is checked with `cec` against the input, and its area and delay are
+recomputed from the netlist ABC writes. ABC's own `print_stats` area can be larger: `map`
+without `-s` leaves gates that drive nothing, which `write_blif` drops.
+
+**Baselines.** Area: the minimum tree-cover area. `run.py map` (dp_area) and Pareto
+(`pareto.py map`) both reach it; the script checks this on every tree and stops if they
+differ (Pareto only breaks ties toward the fastest minimum-area cover). Delay: `run.py
+delay`, which is the Pareto DP.
+
+**Limit.** This ABC build skips `.input_arrival` lines, so ABC always sees every input at 0.
+Delay is compared only on trees with all arrivals 0 (126 of 133); the others on area only.
+
+**Why ABC can beat the exact tree-covering minimum.** Our DP is optimal *for covering the
+given tree with structural matches*. ABC is not restricted to that:
+
+1. *Sharing.* `strash` merges identical AND nodes and treats inverters as edge attributes,
+   so repeated subtrees and repeated `INV x` become one gate (a DAG). On `rand_10_s0` the
+   two `INV i1` nodes become one inverter.
+2. *Boolean matching with free polarity.* ABC matches cut functions in both phases. On
+   `rand_10_s0` it builds `n0 = n4 · !n2` as `AOI21(i5·i7, i6, NAND3(...))`, making `!n4`
+   directly; our structural AOI21 matches only where the INV nodes appear in the tree.
+   Area 18 against our 28.
+3. *Logic optimization (`dch`).* SAT sweeping proves redundancy: 35 of 133 trees compute a
+   constant (27 of the 40 random trees, and `test_500_nodes`: area 0). The random generator
+   draws leaves from 8 inputs, so `x · !x` appears often (`rand_10_s0` is constant 0); this
+   is a property of the generator, not of the covering algorithm.
+
+**Where our DP wins.** On small trees with no sharing ABC's mappers are heuristics and our
+DP is exact: on trap trees of 20 to 40 nodes `map -a` uses 13-17% more area and `amap` up
+to 5% more; on the fixed trees `late` (`map -a` 14 vs. 11), `test_match_2` (49 vs. 40),
+`test_area_1` (37 vs. 32), `test_delay_2` (12 vs. 10). Once strash can merge subtrees (trap
+trees from about 100 nodes, where copies share primary inputs) ABC pulls ahead.
+
+**Read-once trees: matching alone.** Nothing to simplify (0 constants, 0 ANDs merged by
+strash, and `dch; map` is no better than `map`), yet ABC uses 17-19% less area at every
+size from 100 nodes (39 of 40 trees smaller) and `map` has 20-25% less delay (39 of 40
+faster). The cause is polarity. On `clean_10_s0` the tree has
+`n4 = AND( INV(AND(i7,i6)), AND(i5, AND(INV i4, i3)) )`; the cover must pay for three AND2
+cells (area 4, delay 2 each), because AOI21 needs an INV above its third input and `n5` has
+none. ABC builds `n4 = AOI21(i7, i6, NAND3(i5, !i4, i3))`: it reads `n5` as
+`INV(INV(n5))` = `INV(NAND3)`. Area 18 against our 25. The known fix within tree covering
+(Rudell; Keutzer's DAGON) is to put an INV-INV pair on every edge of the subject graph and
+add a zero-area `INV(INV(x))` wire pattern, so the matcher can pick each signal's polarity.
+
+**Delay.** On trap trees `strash; map` reaches exactly `run.py delay` at every size: both
+are delay-optimal for the same structure. ABC is never slower (126 trees: faster on 80, the
+same on 46); it is faster where polarity, sharing or redundancy change the structure.
+`dch; map` is faster on 109.
+
+```bash
+python3 experiments/abc_compare.py            # in WSL/Linux, needs yosys-abc or abc (about 5 s)
+python3 experiments/abc_compare.py --quick
+python experiments/plot_abc.py                # needs matplotlib
+```
+
+Writes `results/abc_compare.csv` (per tree: our area and delay, each flow's area, delay and
+cell counts, ANDs before and after strash, whether the function is constant),
+`results/abc_area.png` and `results/abc_delay.png`; `results/abc_compare.md` holds the
+printed tables.

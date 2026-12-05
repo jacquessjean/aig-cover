@@ -1,0 +1,7 @@
+# Polarity: f = !(a.b) . (c.d). AOI21 needs an INV above c.d, which the tree does not have.
+.inputs a b c d
+.node n1 AND2 a b
+.node n2 INV n1
+.node n3 AND2 c d
+.node n4 AND2 n2 n3
+.root n4

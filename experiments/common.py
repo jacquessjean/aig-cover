@@ -223,6 +223,63 @@ def random_tree(n_nodes, n_inputs=8, p_inv=0.4, p_xor=0.08, max_arrival=0, seed=
     return "\n".join(lines) + "\n"
 
 
+def clean_tree(n_nodes, p_inv=0.4, p_xor=0.08, seed=0):
+    """Text of a read-once random tree with exactly n_nodes AND2/INV nodes.
+
+    Like random_tree, but every leaf is a new primary input (an XOR2/XNOR2 gadget gets its
+    own new pair) and no INV sits directly on an INV. So the tree has no x AND NOT x, no
+    constant function, no two identical subtrees and no double inversion: nothing that
+    ABC's strash or dch can simplify or share. What differs between a tree cover and ABC
+    on it is only the matching (structural vs. Boolean, with free polarity).
+    """
+    rng = random.Random(seed)
+    inputs = []
+    nodes = []
+
+    def new(kind, children):
+        name = f"n{len(nodes)}"
+        nodes.append((name, kind, children))
+        return name
+
+    def fresh():
+        inputs.append(f"i{len(inputs)}")
+        return inputs[-1]
+
+    root_holder = [None]
+    jobs = [(root_holder, 0, n_nodes, False)]  # (holder, index, budget, parent is INV)
+    while jobs:
+        holder, index, budget, under_inv = jobs.pop()
+        if budget == 0:
+            holder[index] = fresh()
+            continue
+        if budget >= 9 and rng.random() < p_xor:
+            xnor = rng.random() < 0.5
+            size = 7 if xnor else 8
+            children = [_xor_gadget(new, fresh(), fresh(), xnor), None]
+            if rng.random() < 0.5:
+                children.reverse()
+            holder[index] = new("AND2", children)
+            jobs.append((children, children.index(None), budget - 1 - size, False))
+            continue
+        if not under_inv and rng.random() < p_inv:
+            children = [None]
+            holder[index] = new("INV", children)
+            jobs.append((children, 0, budget - 1, True))
+        else:
+            children = [None, None]
+            holder[index] = new("AND2", children)
+            left = rng.randint(0, budget - 1)
+            jobs.append((children, 0, left, False))
+            jobs.append((children, 1, budget - 1 - left, False))
+
+    lines = [f"# read-once random tree: {n_nodes} nodes, seed {seed}",
+             ".inputs " + " ".join(inputs)]
+    for name, kind, children in nodes:
+        lines.append(f".node {name} {kind} {' '.join(children)}")
+    lines.append(f".root {root_holder[0]}")
+    return "\n".join(lines) + "\n"
+
+
 def trap_tree(n_nodes, n_inputs=8, max_arrival=0, seed=0):
     """Text of a tree built to show where dp_delay.py loses area: about n_nodes nodes.
 

@@ -1,0 +1,17 @@
+# The project's 9 cells (src/cover.py masks) for ABC's standard-cell mapper.
+# GATE <name> <area> <function>;
+# PIN <pin> <phase> <input_load> <max_load> <rise_delay> <rise_fanout> <fall_delay> <fall_fanout>
+# Fanout delay is 0, so every cell has one fixed delay: the project's unit-delay model.
+GATE ZERO  0 O=CONST0;
+GATE ONE   0 O=CONST1;
+GATE INV   2 O=!a;              PIN * INV     1 999 1 0 1 0
+GATE NAND2 3 O=!(a*b);          PIN * INV     1 999 1 0 1 0
+GATE AND2  4 O=a*b;             PIN * NONINV  1 999 2 0 2 0
+GATE NOR2  3 O=!(a+b);          PIN * INV     1 999 2 0 2 0
+GATE NAND3 4 O=!(a*b*c);        PIN * INV     1 999 2 0 2 0
+GATE AOI21 4 O=!(a*b+c);        PIN * INV     1 999 2 0 2 0
+GATE OAI21 4 O=!((a+b)*c);      PIN * INV     1 999 2 0 2 0
+GATE XNOR2 8 O=a*b+!a*!b;       PIN * UNKNOWN 1 999 3 0 3 0
+GATE XOR2  8 O=a*!b+!a*b;       PIN * UNKNOWN 1 999 3 0 3 0
+GATE BUF   1000 O=a;            PIN * NONINV  1 999 1 0 1 0
+# BUF only silences ABC's "cannot detect the buffer gate" warning; its area keeps it unused.
