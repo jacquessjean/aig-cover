@@ -95,11 +95,7 @@ python run.py delay tests/cover/visible/late.txt > late.out
 python run.py draw tests/cover/visible/late.txt late.out > late.svg
 ```
 
-> **Windows PowerShell 5.1** (the blue "Windows PowerShell" window) saves `>` output as UTF-16, so
-> browsers may not open the SVG. Use the one-step form (`draw FILE map`), which writes the file
-> itself, or run the command in PowerShell 7, cmd.exe or Git Bash.
 
----
 
 ## Input format
 
@@ -173,15 +169,3 @@ on your disk but not in the repository. Commit a new file before you rely on the
 | `AI_USE.md` | Record of AI tool use, as the course policy requires. |
 | `CSCE3304_Project_Option5_cover.md` | The project handout. |
 
----
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `ModuleNotFoundError: No module named 'src'` | You are not in the repository root. `cd` to the folder that contains `run.py`. |
-| `python: command not found` (macOS/Linux) | Use `python3`. |
-| `SyntaxError` or `TypeError` at start-up | Python is older than 3.10. Check `python --version`. |
-| `usage: run.py <map\|delay\|draw> ...` | A command or file argument is missing. See [Commands](#commands). |
-| The SVG is blank or won't open | See the PowerShell 5.1 note under [Drawing a saved mapping](#drawing-a-saved-mapping). |
-| `FileNotFoundError` | Paths are relative to the current folder. Run from the repository root, or give a full path. |

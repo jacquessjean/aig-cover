@@ -159,20 +159,6 @@ check, saving and drawing.
 
 ---
 
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `experiments.py: error: argument -a/--algo: invalid choice: 'tests/...'` | Put `FILE` first, before `-a` and `-m`. Those two options take several values, so a file name after them is read as one more value. |
-| `ModuleNotFoundError: No module named 'matplotlib'` | `python -m pip install matplotlib`. Only the plotting scripts need it. |
-| `ERROR: no ABC binary (yosys-abc, abc) on PATH` | Run experiment 2 in Linux or WSL after `sudo apt install yosys`. Check with `which yosys-abc`. |
-| `FileNotFoundError` for `exp1_*.csv` or `abc_compare.csv` | Run `experiment1.py` or `abc_compare.py` first, or restore the files with `git checkout experiments/results`. |
-| `FileNotFoundError` for the tree you gave | The `FILE` path is relative to the folder you are in. From the repository root it is `tests/...`. |
-| A line starting with `ERROR` | A cover was illegal, or `run.py` printed an `AREA`/`DELAY` that doesn't match its own cover. The run stops because its tables would be wrong. Report it as a bug. |
-| A line starting with `WARNING` | A sanity check between methods failed (see [Experiment 1](#experiment-1-greedy-vs-dp-vs-pareto)). The run finishes, but look at the numbers before you use them. |
-
----
-
 # Methods and findings
 
 ## Experiment 1: greedy vs. DP vs. Pareto
