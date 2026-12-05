@@ -59,6 +59,24 @@ def evaluate(aig, cover):
     return area, arrival[aig.root]
 
 
+def cover_from_path(aig, path):
+    """Rebuild a cover {node: (pattern, inputs)} from a [[pattern, node], ...] path
+    as returned by dp_area / dp_delay.
+
+    A node can have several matches of the same pattern (NAND3, AOI21, ...). In a tree
+    exactly one of them has every non-input pin on another pattern root of the cover.
+    """
+    roots = {node for _, node in path}
+    cover = {}
+    for pattern, node in path:
+        options = [ins for p, ins in aig.matches[node]
+                   if p == pattern and all(s in roots or s in aig.inputs for s in ins)]
+        if not options:
+            raise ValueError(f"{pattern} at {node} does not match the rest of the cover")
+        cover[node] = (pattern, options[0])
+    return cover
+
+
 def format_cover(cover, area, delay=None):
     lines = []
     if delay is not None:
