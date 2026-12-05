@@ -59,6 +59,39 @@ def evaluate(aig, cover):
     return area, arrival[aig.root]
 
 
+def check_cover(aig, cover):
+    """Raise ValueError unless cover is a legal cover of the whole tree.
+
+    Every entry must be one of the node's matches, every subject node under the root
+    must be covered by exactly one pattern, and every pattern input that is a subject
+    node must itself be a pattern root of the cover.
+    """
+    owner = {}
+    stack = [aig.root]
+    while stack:
+        node = stack.pop()
+        if node not in cover:
+            raise ValueError(f"{node} is a pattern input but has no cover")
+        pattern, inputs = cover[node]
+        if (pattern, inputs) not in aig.matches[node]:
+            raise ValueError(f"{pattern} {inputs} is not a match at {node}")
+        pins = set(inputs)
+        inner = [node]
+        while inner:  # the subject nodes this pattern covers: walk down to its pins
+            n = inner.pop()
+            if n in owner:
+                raise ValueError(f"{n} is covered by both {owner[n]} and {node}")
+            owner[n] = node
+            inner += [c for c in aig.graph[n] if c not in pins and c not in aig.inputs]
+        stack += [s for s in pins if s not in aig.inputs]
+    extra = [n for n in cover if owner.get(n) != n]
+    if extra:
+        raise ValueError(f"cover has patterns that are not used: {sorted(extra)}")
+    missing = set(aig.nodes) - set(owner)
+    if missing:
+        raise ValueError(f"nodes left uncovered: {sorted(missing)}")
+
+
 def cover_from_path(aig, path):
     """Rebuild a cover {node: (pattern, inputs)} from a [[pattern, node], ...] path
     as returned by dp_area / dp_delay.
@@ -99,6 +132,35 @@ def _xor_gadget(new, a, b, xnor):
     right = new("INV", [new("AND2", [new("INV", [a]), b])])
     top = new("AND2", [left, right])
     return top if xnor else new("INV", [top])
+
+
+# Nodes in the DP trap motif below (8 for the XOR2 side, 10 for the rest).
+TRAP_SIZE = 18
+
+
+def _trap(new, a, b):
+    """The motif where one-value-per-node delay DP (dp_delay.py) loses area.
+
+        AND2( XOR2(a,b),  INV(AND2( INV(AND2(INV c, INV d)),  INV(AND2(AND2(f,g), h)) )) )
+
+    a and b are primary inputs; c, d, f, g, h are left open for the caller to fill.
+    One copy alone: dp_delay.py gives area 26, the exact minimum is 21, both at delay 5.
+    At the top AND2 the delay DP compares AND2(XOR2, NAND2(...)) against
+    AOI21(XNOR2, ., NAND3), using each input's minimum area. The c/d branch is cheapest
+    as INV over NOR2 (area 5, delay 3), but under the AND2 it must arrive a level earlier
+    and pays for NAND2 over two INVs (area 7, delay 2). The DP's estimate does not see
+    that, so it can take the AND2 side; the AOI21 side leaves the slow, small cover legal.
+    Returns the motif's root and the five slots to fill, as (holder, index) pairs.
+    """
+    xor = _xor_gadget(new, a, b, xnor=False)
+    n9, n10 = [None], [None]
+    n9_name, n10_name = new("INV", n9), new("INV", n10)
+    n12 = new("INV", [new("AND2", [n9_name, n10_name])])
+    n13 = [None, None]
+    n14 = [new("AND2", n13), None]
+    n15 = new("INV", [new("AND2", n14)])
+    root = new("AND2", [xor, new("INV", [new("AND2", [n12, n15])])])
+    return root, [(n9, 0), (n10, 0), (n13, 0), (n13, 1), (n14, 1)]
 
 
 def random_tree(n_nodes, n_inputs=8, p_inv=0.4, p_xor=0.08, max_arrival=0, seed=0):
@@ -158,4 +220,45 @@ def random_tree(n_nodes, n_inputs=8, p_inv=0.4, p_xor=0.08, max_arrival=0, seed=
     for name, kind, children in nodes:
         lines.append(f".node {name} {kind} {' '.join(children)}")
     lines.append(f".root {root_holder[0]}")
+    return "\n".join(lines) + "\n"
+
+
+def trap_tree(n_nodes, n_inputs=8, max_arrival=0, seed=0):
+    """Text of a tree built to show where dp_delay.py loses area: about n_nodes nodes.
+
+    k = round(n_nodes / 20) copies of the trap motif (_trap) on random primary inputs,
+    joined by a balanced tree of INV(AND2) nodes, so every copy reaches the root at the
+    same time and every copy is on a critical path. The tree has exactly 20k - 2 nodes
+    (each copy 18, each of the k - 1 joins 2). With max_arrival > 0 the inputs get
+    random arrivals, which takes most copies off the critical path again.
+    """
+    rng = random.Random(seed)
+    inputs = [f"i{k}" for k in range(n_inputs)]
+    copies = max(1, round(n_nodes / (TRAP_SIZE + 2)))
+    nodes = []
+
+    def new(kind, children):
+        name = f"n{len(nodes)}"
+        nodes.append((name, kind, children))
+        return name
+
+    level = []
+    for _ in range(copies):
+        root, slots = _trap(new, *rng.sample(inputs, 2))
+        for holder, index in slots:
+            holder[index] = rng.choice(inputs)
+        level.append(root)
+    while len(level) > 1:
+        joined = [new("INV", [new("AND2", level[k:k + 2])]) for k in range(0, len(level) - 1, 2)]
+        if len(level) % 2:
+            joined.append(level[-1])
+        level = joined
+
+    lines = [f"# trap tree: {copies} trap copies, seed {seed}", ".inputs " + " ".join(inputs)]
+    if max_arrival > 0:
+        for i in inputs:
+            lines.append(f".arrival {i} {rng.randint(0, max_arrival)}")
+    for name, kind, children in nodes:
+        lines.append(f".node {name} {kind} {' '.join(children)}")
+    lines.append(f".root {level[0]}")
     return "\n".join(lines) + "\n"
