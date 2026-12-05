@@ -143,14 +143,10 @@ class AIG:
             if node == 3:
                 out.append(current)
                 threes.append(current)
-            #     if threes and current != threes[0]:
-            #         return None
 
             if node == 4:
                 out.append(current)
                 fours.append(current)
-            #     if fours and current != fours[0]:
-            #         return None
 
             if children and len(children) != node:
                 # print("continue")
@@ -237,29 +233,68 @@ class AIG:
         return area, path
 
     def _combine_input_metadata(self, cell_name, input_metadata):
-        permutations = list(itertools.product(*input_metadata))
+        # pprint(input_metadata)
+        ds = []
+        for i in input_metadata:
+            for option in i:
+                ds.append(option[1])
+
         actual_metadata = []
-        for p in permutations:
+        for d in sorted(set(ds)):
             area = 0
-            delay = 0
+            delay = d
             signature_parts = []
             string = cell_name + "("
-            for i in p:
-                # print("i", i)
-                area += i[0]
-                delay = max(delay, i[1])
-                if i[2]:
-                    # print(i[2])
-                    signature_parts.append(i[2])
-            signature_parts.sort()
-            # print("SIGNATURE PARTS", signature_parts)
-            inputs_string = ",".join(signature_parts)
-            string += inputs_string + ")"
-            actual_metadata.append((area, delay, string))
-        # print("HELPER FN")
-        # print(input_metadata)
-        # print(actual_metadata)
-        return actual_metadata
+            for i in input_metadata:
+                #print("i", i)
+                temp = (99999999, d, "")
+                exists = False
+                for option in i:
+                    # print("option", option)
+                    if option[1] > d:
+                        continue
+                    if option[0] < temp[0] or (option[0] <= temp[0] and option[2] < temp[2]):
+                        temp = option
+                        exists = True
+
+                if not exists:
+                    break
+                if temp[2]:
+                    # print("SIGNATURE PART", temp[2])
+                    signature_parts.append(temp[2])
+                    # print(signature_parts)
+                area += temp[0]
+            if exists:
+                signature_parts.sort()
+                inputs_string = ",".join(signature_parts)
+                string += inputs_string + ")"
+                actual_metadata.append((area, delay, string))   
+        return actual_metadata             
+
+
+        # permutations = list(itertools.product(*input_metadata))
+        # actual_metadata = []
+        # for p in permutations:
+        #     area = 0
+        #     delay = 0
+        #     signature_parts = []
+        #     string = cell_name + "("
+        #     for i in p:
+        #         # print("i", i)
+        #         area += i[0]
+        #         delay = max(delay, i[1])
+        #         if i[2]:
+        #             # print(i[2])
+        #             signature_parts.append(i[2])
+        #     signature_parts.sort()
+        #     # print("SIGNATURE PARTS", signature_parts)
+        #     inputs_string = ",".join(signature_parts)
+        #     string += inputs_string + ")"
+        #     actual_metadata.append((area, delay, string))
+        # # print("HELPER FN")
+        # # print(input_metadata)
+        # # print(actual_metadata)
+        # return actual_metadata
 
 
     def dp_delay(self):
@@ -289,8 +324,9 @@ class AIG:
                         temp_metadata.append((i_option[2], i_option[3], i_option[4]))
 
                     input_metadata.append(temp_metadata)
-
+                
                 actual_metadata = self._combine_input_metadata(cell_name, input_metadata)
+                # print(actual_metadata)
                 # [(area1, delay1), (area2, delay2), ...]
                 critical_path = 9999999999
                 critical_path_area = 0
@@ -301,13 +337,15 @@ class AIG:
                 # print(critical_path)
                 input_options = []
                 for o in actual_metadata:
-                    if o[1] <= critical_path:
+                    if o[1] == critical_path and o[0] == critical_path_area and signature < o[2]:
+                        input_options.append(o)                    
+                    elif o[1] <= critical_path:
                         input_options.append(o)
                     elif o[0] < critical_path_area:
                         input_options.append(o)
                         # print(f"{o} is slower but smaller than {(critical_path_area, critical_path)}")
-                    elif o[1] == critical_path and o[0] == critical_path_area and signature < o[2]:
-                        input_options.append(o)
+                    
+
 
                 # print("COST INFO UPDATE")
                 # print(input_options)
@@ -320,6 +358,13 @@ class AIG:
                     # print(option_signature)
                     # print(f"COST INFO {cost_info[node]}")
 
+                    # if option[1] == temp[1] and option[0] == temp[0] and option[2] < temp[2]:
+                    #     temp = option
+                    # if option[1] < temp[1] or (option[1] == temp[1] and option[2] < temp[2]):
+                    #     temp = option
+                    # elif option[0] < temp[0] or (option[0] == temp[0] and option[2] < temp[2]):
+                    #     temp = option
+
                     found = False
                     for cost_info_option in list(cost_info[node]):
                         # print(f"cost_info_option: {cost_info_option} and {[cell_name, cell_inputs, option_area, option_delay, option_signature]}")
@@ -327,15 +372,27 @@ class AIG:
                         if cost_info_option[3] == option_delay:
                             if cost_info_option[2] == option_area and cost_info_option[4] > option_signature:
                                 cost_info[node].remove(cost_info_option)
-                                cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
+                                new_entry = [cell_name, cell_inputs, option_area, option_delay, option_signature]
+                                if new_entry not in cost_info[node]:
+                                    cost_info[node].append(new_entry)
                                 found = True
                             elif cost_info_option[2] > option_area:
                                 found = True
                                 # print(f"Replacing {cost_info_option} with {[cell_name, cell_inputs, option_area, option_delay, option_signature]}")
                                 cost_info[node].remove(cost_info_option)
-                                cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
+                                new_entry = [cell_name, cell_inputs, option_area, option_delay, option_signature]
+                                if new_entry not in cost_info[node]:
+                                    cost_info[node].append(new_entry)
                             else:
                                 found = True
+                        elif (cost_info_option[3] >= option_delay and cost_info_option[2] > option_area) or (cost_info_option[3] > option_delay and cost_info_option[2] >= option_area):
+                            cost_info[node].remove(cost_info_option)
+                            new_entry = [cell_name, cell_inputs, option_area, option_delay, option_signature]
+                            if new_entry not in cost_info[node]:
+                                cost_info[node].append(new_entry)
+                            found = True
+                        elif cost_info_option[3] < option_delay and cost_info_option[2] <= option_area:
+                            found = True                 
                     if not found:
                         # print(f"Adding {[cell_name, cell_inputs, option_area, option_delay, option_signature]} to {node}")
                         cost_info[node].append([cell_name, cell_inputs, option_area, option_delay, option_signature])
@@ -344,9 +401,13 @@ class AIG:
         # pprint(cost_info)
         root = cost_info[self.root][0]
         for opt in cost_info[self.root]:
-            if opt[3] < root[3]:
+            if opt[2] == root[2] and opt[3] == root[3] and opt[4] < root[4]:
                 root = opt
-
+            elif opt[3] == root[3] and opt[2] < root[2]:
+                            root = opt
+            elif opt[3] < root[3]:
+                root = opt
+            
         area = root[2]
         delay = root[3]
         # print(f"AREA {area}")
@@ -359,7 +420,7 @@ class AIG:
             # print("NODE" , current_node_name)
             # print("TIME BUDGET", time_budget)
             current = cost_info[current_node_name]
-            temp_option = ["", [], 999999999, 999999999, ""]
+            temp_option = ["", [], 999999999, 9999999999, ""]
             for i in current:
                 # print(i, time_budget, temp_option)
                 if i[3] <= time_budget and i[2] < temp_option[2]:
@@ -412,6 +473,6 @@ class AIG:
 
 
 if __name__ == "__main__":
-    aig = AIG("tests/my_tests/test_500_nodes.txt")
-    print(aig.area_mode)
-    print(aig.delay_mode)
+    aig = AIG("tests/my_tests/test_delay_3.txt")
+    # print(aig.area_mode)
+    # print(aig.delay_mode)
