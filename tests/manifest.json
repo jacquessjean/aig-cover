@@ -1,4 +1,525 @@
 {
+ "sasic": {
+  "core": [
+   {
+    "id": "f10x10_fabric",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": false,
+    "check": "fabric_exact",
+    "expected": "expected/f10x10.fabric"
+   },
+   {
+    "id": "cnt4_f10x10_report",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": false,
+    "check": "report_exact",
+    "input": "visible/cnt4",
+    "expected": "expected/cnt4_f10x10.rpt"
+   },
+   {
+    "id": "z80_f10x10_report",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": false,
+    "check": "report_exact",
+    "input": "visible/z80",
+    "expected": "expected/z80_f10x10.rpt"
+   },
+   {
+    "id": "cnt4_f10x10",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": false,
+    "check": "place_legal",
+    "input": "visible/cnt4"
+   },
+   {
+    "id": "arith_f10x10",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": false,
+    "check": "place_legal",
+    "input": "visible/arith"
+   },
+   {
+    "id": "arith_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": false,
+    "check": "place_legal",
+    "input": "visible/arith"
+   }
+  ],
+  "full": [
+   {
+    "id": "arith_f10x10",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": false,
+    "check": "place_clock",
+    "input": "visible/arith",
+    "expected": "expected/arith_f10x10.json",
+    "route": true
+   },
+   {
+    "id": "arith_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": false,
+    "check": "place_clock",
+    "input": "visible/arith",
+    "expected": "expected/arith_f20x20.json",
+    "route": false
+   },
+   {
+    "id": "m6502_f10x10",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": false,
+    "check": "place_clock",
+    "input": "visible/m6502",
+    "expected": "expected/m6502_f10x10.json",
+    "route": true
+   },
+   {
+    "id": "m6502_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": false,
+    "check": "place_clock",
+    "input": "visible/m6502",
+    "expected": "expected/m6502_f20x20.json",
+    "route": false
+   },
+   {
+    "id": "uart_spi_f10x10",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": false,
+    "check": "place_clock",
+    "input": "visible/uart_spi",
+    "expected": "expected/uart_spi_f10x10.json",
+    "route": true
+   },
+   {
+    "id": "uart_spi_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": false,
+    "check": "place_clock",
+    "input": "visible/uart_spi",
+    "expected": "expected/uart_spi_f20x20.json",
+    "route": false
+   },
+   {
+    "id": "warp_f10x10",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": false,
+    "check": "place_clock",
+    "input": "visible/warp",
+    "expected": "expected/warp_f10x10.json",
+    "route": true
+   },
+   {
+    "id": "warp_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": false,
+    "check": "place_clock",
+    "input": "visible/warp",
+    "expected": "expected/warp_f20x20.json",
+    "route": false
+   },
+   {
+    "id": "z80_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": false,
+    "check": "place_clock",
+    "input": "visible/z80",
+    "expected": "expected/z80_f20x20.json",
+    "route": false
+   },
+   {
+    "id": "acc16_f10x10",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": true,
+    "check": "place_clock",
+    "input": "hidden/acc16",
+    "expected": "expected/acc16_f10x10.json",
+    "route": true
+   },
+   {
+    "id": "acc16_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": true,
+    "check": "place_clock",
+    "input": "hidden/acc16",
+    "expected": "expected/acc16_f20x20.json",
+    "route": false
+   },
+   {
+    "id": "alu8p_f10x10",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": true,
+    "check": "place_clock",
+    "input": "hidden/alu8p",
+    "expected": "expected/alu8p_f10x10.json",
+    "route": true
+   },
+   {
+    "id": "alu8p_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": true,
+    "check": "place_clock",
+    "input": "hidden/alu8p",
+    "expected": "expected/alu8p_f20x20.json",
+    "route": false
+   },
+   {
+    "id": "serial_cpu_f10x10",
+    "fabric": "visible/fabrics/f10x10",
+    "hidden": true,
+    "check": "place_clock",
+    "input": "hidden/serial_cpu",
+    "expected": "expected/serial_cpu_f10x10.json",
+    "route": true
+   },
+   {
+    "id": "serial_cpu_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": true,
+    "check": "place_clock",
+    "input": "hidden/serial_cpu",
+    "expected": "expected/serial_cpu_f20x20.json",
+    "route": false
+   },
+   {
+    "id": "tiny_nn_f20x20",
+    "fabric": "visible/fabrics/f20x20",
+    "hidden": true,
+    "check": "place_clock",
+    "input": "hidden/tiny_nn",
+    "expected": "expected/tiny_nn_f20x20.json",
+    "route": false
+   },
+   {
+    "id": "f3x2_fabric",
+    "fabric": "hidden/fabrics/f3x2",
+    "hidden": true,
+    "check": "fabric_exact",
+    "expected": "expected/f3x2.fabric",
+    "item": "fabric"
+   },
+   {
+    "id": "m6502_f10x10_draw",
+    "input": "visible/m6502",
+    "hidden": false,
+    "check": "draw",
+    "fabric": "visible/fabrics/f10x10"
+   },
+   {
+    "id": "serial_cpu_f10x10_draw",
+    "input": "hidden/serial_cpu",
+    "hidden": true,
+    "check": "draw",
+    "fabric": "visible/fabrics/f10x10"
+   }
+  ]
+ },
+ "macro": {
+  "core": [
+   {
+    "id": "w2_pack",
+    "input": "visible/w2.fp",
+    "hidden": false,
+    "check": "pack_exact",
+    "expected": "expected/w2.pack",
+    "aux": "visible/w2.sp",
+    "student": "A"
+   },
+   {
+    "id": "w2_ok_eval",
+    "input": "visible/w2.fp",
+    "hidden": false,
+    "check": "eval_exact",
+    "expected": "expected/w2_ok.eval",
+    "aux": "visible/w2_ok.place",
+    "student": "A"
+   },
+   {
+    "id": "w2_bad_eval",
+    "input": "visible/w2.fp",
+    "hidden": false,
+    "check": "eval_exact",
+    "expected": "expected/w2_bad.eval",
+    "aux": "visible/w2_bad.place",
+    "student": "A"
+   },
+   {
+    "id": "w2_quad",
+    "input": "visible/w2.fp",
+    "hidden": false,
+    "check": "quad_bound",
+    "student": "B"
+   },
+   {
+    "id": "d4_pack",
+    "input": "visible/d4.fp",
+    "hidden": false,
+    "check": "pack_exact",
+    "expected": "expected/d4.pack",
+    "aux": "visible/d4.sp",
+    "student": "A"
+   },
+   {
+    "id": "d4_quad",
+    "input": "visible/d4.fp",
+    "hidden": false,
+    "check": "quad_bound",
+    "student": "B"
+   },
+   {
+    "id": "w4d4_pack",
+    "input": "hidden/w4d4.fp",
+    "hidden": true,
+    "check": "pack_exact",
+    "expected": "expected/w4d4.pack",
+    "aux": "hidden/w4d4.sp",
+    "student": "A"
+   },
+   {
+    "id": "w4d4_bad_eval",
+    "input": "hidden/w4d4.fp",
+    "hidden": true,
+    "check": "eval_exact",
+    "expected": "expected/w4d4_bad.eval",
+    "aux": "hidden/w4d4_bad.place",
+    "student": "A"
+   },
+   {
+    "id": "w4d4_quad",
+    "input": "hidden/w4d4.fp",
+    "hidden": true,
+    "check": "quad_bound",
+    "student": "B"
+   }
+  ],
+  "full": [
+   {
+    "id": "w2",
+    "input": "visible/w2.fp",
+    "hidden": false,
+    "check": "place_bound",
+    "expected": "expected/w2.json",
+    "student": "A"
+   },
+   {
+    "id": "d4_seed",
+    "input": "visible/d4.fp",
+    "hidden": false,
+    "check": "seed_exact",
+    "expected": "expected/d4.seed",
+    "aux": "visible/d4.pts",
+    "student": "B",
+    "item": "seed"
+   },
+   {
+    "id": "d4",
+    "input": "visible/d4.fp",
+    "hidden": false,
+    "check": "place_bound",
+    "expected": "expected/d4.json",
+    "student": "A"
+   },
+   {
+    "id": "w4d4_seed",
+    "input": "hidden/w4d4.fp",
+    "hidden": true,
+    "check": "seed_exact",
+    "expected": "expected/w4d4.seed",
+    "aux": "hidden/w4d4.pts",
+    "student": "B",
+    "item": "seed"
+   },
+   {
+    "id": "w4d4",
+    "input": "hidden/w4d4.fp",
+    "hidden": true,
+    "check": "place_bound",
+    "expected": "expected/w4d4.json",
+    "student": "A"
+   },
+   {
+    "id": "w2d2_seed",
+    "input": "hidden/w2d2.fp",
+    "hidden": true,
+    "check": "seed_exact",
+    "expected": "expected/w2d2.seed",
+    "aux": "hidden/w2d2.pts",
+    "student": "B",
+    "item": "seed"
+   },
+   {
+    "id": "w2d2",
+    "input": "hidden/w2d2.fp",
+    "hidden": true,
+    "check": "place_bound",
+    "expected": "expected/w2d2.json",
+    "student": "A"
+   },
+   {
+    "id": "d4_draw",
+    "input": "visible/d4.fp",
+    "hidden": false,
+    "check": "draw",
+    "student": "A"
+   },
+   {
+    "id": "w4d4_draw",
+    "input": "hidden/w4d4.fp",
+    "hidden": true,
+    "check": "draw",
+    "student": "A"
+   }
+  ]
+ },
+ "fm": {
+  "core": [
+   {
+    "id": "pass1",
+    "input": "visible/pass1.txt",
+    "hidden": false,
+    "check": "exact",
+    "expected": "expected/pass1.out",
+    "cmd": "pass"
+   },
+   {
+    "id": "pass2",
+    "input": "visible/pass2.txt",
+    "hidden": false,
+    "check": "exact",
+    "expected": "expected/pass2.out",
+    "cmd": "pass"
+   }
+  ],
+  "full": [
+   {
+    "id": "part12",
+    "input": "visible/part12.txt",
+    "hidden": false,
+    "check": "cut_bound",
+    "expected": "expected/part12.json",
+    "cmd": "part"
+   },
+   {
+    "id": "part40",
+    "input": "visible/part40.txt",
+    "hidden": false,
+    "check": "cut_bound",
+    "expected": "expected/part40.json",
+    "cmd": "part"
+   },
+   {
+    "id": "part16",
+    "input": "hidden/part16.txt",
+    "hidden": true,
+    "check": "cut_bound",
+    "expected": "expected/part16.json",
+    "cmd": "part"
+   },
+   {
+    "id": "skew55",
+    "input": "hidden/skew55.txt",
+    "hidden": true,
+    "check": "cut_bound",
+    "expected": "expected/skew55.json",
+    "cmd": "part"
+   },
+   {
+    "id": "part200",
+    "input": "hidden/part200.txt",
+    "hidden": true,
+    "check": "cut_bound",
+    "expected": "expected/part200.json",
+    "cmd": "part"
+   },
+   {
+    "id": "part12_draw",
+    "input": "visible/part12.txt",
+    "hidden": false,
+    "check": "draw"
+   },
+   {
+    "id": "part16_draw",
+    "input": "hidden/part16.txt",
+    "hidden": true,
+    "check": "draw"
+   }
+  ]
+ },
+ "maze": {
+  "core": [
+   {
+    "id": "open",
+    "input": "visible/open.txt",
+    "hidden": false,
+    "check": "exact",
+    "expected": "expected/open.out"
+   },
+   {
+    "id": "block",
+    "input": "visible/block.txt",
+    "hidden": false,
+    "check": "exact",
+    "expected": "expected/block.out"
+   },
+   {
+    "id": "tree",
+    "input": "visible/tree.txt",
+    "hidden": false,
+    "check": "exact",
+    "expected": "expected/tree.out"
+   }
+  ],
+  "full": [
+   {
+    "id": "multi",
+    "input": "visible/multi.txt",
+    "hidden": false,
+    "check": "route_bound",
+    "expected": "expected/multi.json"
+   },
+   {
+    "id": "bus",
+    "input": "visible/bus.txt",
+    "hidden": false,
+    "check": "route_bound",
+    "expected": "expected/bus.json"
+   },
+   {
+    "id": "wall",
+    "input": "hidden/wall.txt",
+    "hidden": true,
+    "check": "route_bound",
+    "expected": "expected/wall.json"
+   },
+   {
+    "id": "dense",
+    "input": "hidden/dense.txt",
+    "hidden": true,
+    "check": "route_bound",
+    "expected": "expected/dense.json"
+   },
+   {
+    "id": "channel",
+    "input": "hidden/channel.txt",
+    "hidden": true,
+    "check": "route_bound",
+    "expected": "expected/channel.json"
+   },
+   {
+    "id": "multi_draw",
+    "input": "visible/multi.txt",
+    "hidden": false,
+    "check": "draw"
+   },
+   {
+    "id": "wall_draw",
+    "input": "hidden/wall.txt",
+    "hidden": true,
+    "check": "draw"
+   }
+  ]
+ },
  "cover": {
   "core": [
    {
@@ -52,9 +573,47 @@
     "cmd": "delay"
    },
    {
+    "id": "mixed",
+    "input": "hidden/mixed.txt",
+    "hidden": true,
+    "check": "exact",
+    "expected": "expected/mixed.out",
+    "cmd": "map"
+   },
+   {
+    "id": "tie",
+    "input": "hidden/tie.txt",
+    "hidden": true,
+    "check": "exact",
+    "expected": "expected/tie.out",
+    "cmd": "map"
+   },
+   {
+    "id": "adder",
+    "input": "hidden/adder.txt",
+    "hidden": true,
+    "check": "exact",
+    "expected": "expected/adder.out",
+    "cmd": "map"
+   },
+   {
+    "id": "dmix",
+    "input": "hidden/dmix.txt",
+    "hidden": true,
+    "check": "exact",
+    "expected": "expected/dmix.out",
+    "cmd": "delay"
+   },
+   {
     "id": "aoi21_draw",
     "input": "visible/aoi21.txt",
     "hidden": false,
+    "check": "draw"
+   },
+   {
+    "id": "mixed_draw",
+    "input": "hidden/mixed.txt",
+    "hidden": true,
     "check": "draw"
    }
   ]
